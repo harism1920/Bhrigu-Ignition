@@ -1,0 +1,102 @@
+{
+  "custom": {},
+  "params": {
+    "tagName": "PLUMAT_2579"
+  },
+  "propConfig": {
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 200,
+      "width": 220
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Background"
+            },
+            "position": {
+              "height": 1,
+              "width": 1
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#3D3E40",
+                "borderBottomLeftRadius": 10,
+                "borderBottomRightRadius": 10,
+                "borderTopLeftRadius": 10,
+                "borderTopRightRadius": 10,
+                "opacity": 0.7,
+                "overflow": "visible",
+                "whiteSpace": "nowrap"
+              }
+            },
+            "type": "ia.container.coord"
+          },
+          {
+            "meta": {
+              "name": "CriticalWidgetLarge"
+            },
+            "position": {
+              "height": 1,
+              "width": 1
+            },
+            "propConfig": {
+              "props.params.tagName": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tagName"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Templates/Critical_Template/Critical_Large",
+              "style": {
+                "backgroundColor": "#FFFFFF00"
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "CoordinateContainer"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "props": {
+          "mode": "percent"
+        },
+        "type": "ia.container.coord"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "center",
+      "style": {
+        "borderBottomLeftRadius": "20px",
+        "borderBottomRightRadius": "20px",
+        "borderTopLeftRadius": "20px",
+        "borderTopRightRadius": "20px",
+        "classes": "Text/TinyText",
+        "color": "#FFFFFF",
+        "marginRight": 2,
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "custom": {},
+  "params": {
+    "CurrentUser": "admin",
+    "FromGatewayServer": "False",
+    "ReportName": "Audit Trail Report_New",
+    "TimeZoneID": "America/Los_Angeles",
+    "endDate": {
+      "$": [
+        "ts",
+        201,
+        1709938952500
+      ],
+      "$ts": 1709971199000
+    },
+    "selectedTags": "value",
+    "startDate": {
+      "$": [
+        "ts",
+        201,
+        1709938919219
+      ],
+      "$ts": 1709884800000
+    }
+  },
+  "propConfig": {
+    "params.CurrentUser": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.FromGatewayServer": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.ReportName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.TimeZoneID": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.endDate": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.feature": {
+      "paramDirection": "input"
+    },
+    "params.selectedTags": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.startDate": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tier1": {
+      "paramDirection": "input"
+    },
+    "params.tier2": {
+      "paramDirection": "input"
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 900
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "ReportViewer"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "propConfig": {
+          "props.params.CurrentUser": {
+            "binding": {
+              "config": {
+                "path": "view.params.CurrentUser"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.EndDate": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.endDate"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.FromGatewayServer": {
+            "binding": {
+              "config": {
+                "path": "view.params.FromGatewayServer"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.ReportName": {
+            "binding": {
+              "config": {
+                "path": "view.params.ReportName"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.StartDate": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.startDate"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.TimeZoneID": {
+            "binding": {
+              "config": {
+                "path": "view.params.TimeZoneID"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.selectedTags": {
+            "binding": {
+              "config": {
+                "path": "view.params.selectedTags"
+              },
+              "type": "property"
+            }
+          },
+          "props.source": {
+            "binding": {
+              "config": {
+                "path": "view.params.ReportName"
+              },
+              "type": "property"
+            },
+            "persistent": true
+          }
+        },
+        "props": {
+          "page": 1,
+          "pageCount": 2,
+          "source": "Historical Trends Report"
+        },
+        "type": "ia.reporting.report-viewer"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Page/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

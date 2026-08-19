@@ -1,0 +1,16 @@
+{
+  "scope": "A",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "data.bin"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "QVNBNB02",
+      "timestamp": "2026-08-05T15:42:11Z"
+    },
+    "lastModificationSignature": "28324710cfa14751341e496fce629a1c01e3087ecaa81df9b2ba7f0ae29b07be"
+  }
+}

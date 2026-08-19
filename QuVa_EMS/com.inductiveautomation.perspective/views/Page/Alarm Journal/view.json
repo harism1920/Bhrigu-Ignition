@@ -1,0 +1,221 @@
+{
+  "custom": {},
+  "params": {},
+  "propConfig": {
+    "params.feature": {
+      "paramDirection": "input"
+    },
+    "params.key": {
+      "paramDirection": "input"
+    },
+    "params.tier1": {
+      "paramDirection": "input"
+    },
+    "params.tier2": {
+      "paramDirection": "input"
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "56px",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "icon": "alarm",
+            "text": "Alarms"
+          },
+          "path": "Page/Embedded/Title"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "AlarmJournalTable"
+            },
+            "props": {
+              "columns": {
+                "Area": {
+                  "enabled": true,
+                  "order": 1,
+                  "sort": "none",
+                  "strictWidth": false,
+                  "width": ""
+                },
+                "displayPath": {
+                  "enabled": true,
+                  "order": 2
+                },
+                "source": {
+                  "enabled": false
+                }
+              },
+              "dateRange": {
+                "historical": {
+                  "endDate": {
+                    "$": [
+                      "ts",
+                      0,
+                      1778062991153
+                    ],
+                    "$ts": 1682098920000
+                  },
+                  "startDate": {
+                    "$": [
+                      "ts",
+                      0,
+                      1778063025496
+                    ],
+                    "$ts": 1682090340000
+                  }
+                },
+                "mode": "historical"
+              },
+              "name": "ImmPACT_Alarm_Journal"
+            },
+            "type": "ia.display.alarmjournaltable"
+          },
+          {
+            "meta": {
+              "name": "AlarmStatusTable"
+            },
+            "position": {
+              "tabIndex": 1
+            },
+            "propConfig": {
+              "props.enableAcknowledge": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/EMS Administrator\",\"Authenticated/Roles/EMS Engineering\", \"Authenticated/Roles/EMS Maintenance\", \"Authenticated/Roles/EMS Supervisor\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableShelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/EMS Administrator\",\"Authenticated/Roles/EMS Engineering\", \"Authenticated/Roles/EMS Maintenance\", \"Authenticated/Roles/EMS Supervisor\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableUnshelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/EMS Administrator\",\"Authenticated/Roles/EMS Engineering\", \"Authenticated/Roles/EMS Maintenance\", \"Authenticated/Roles/EMS Supervisor\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "columns": {
+                "active": {
+                  "Area": {
+                    "enabled": true,
+                    "order": 1,
+                    "sort": "none",
+                    "strictWidth": false,
+                    "width": ""
+                  }
+                }
+              },
+              "filters": {
+                "active": {
+                  "states": {
+                    "activeAcked": false,
+                    "activeUnacked": false,
+                    "clearUnacked": false
+                  },
+                  "text": "B2_1425_CO"
+                }
+              },
+              "rowStyles": {
+                "activeAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ActAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ActAck"
+                    }
+                  }
+                },
+                "activeUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Blinking_High__ActUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Blinking_Low__ActUnack"
+                    }
+                  }
+                },
+                "clearAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrAck"
+                    }
+                  }
+                },
+                "clearUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrUnack"
+                    }
+                  }
+                }
+              },
+              "style": {
+                "classes": "Page/Alarm/Alarm"
+              }
+            },
+            "type": "ia.display.alarmstatustable"
+          }
+        ],
+        "meta": {
+          "name": "TabContainer"
+        },
+        "position": {
+          "basis": "300px",
+          "grow": 1
+        },
+        "props": {
+          "tabSize": {
+            "width": 120
+          },
+          "tabs": [
+            "History",
+            "Alarm Status"
+          ]
+        },
+        "type": "ia.container.tab"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-start",
+      "direction": "column",
+      "style": {
+        "classes": "Page/Alarm/Page Page/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

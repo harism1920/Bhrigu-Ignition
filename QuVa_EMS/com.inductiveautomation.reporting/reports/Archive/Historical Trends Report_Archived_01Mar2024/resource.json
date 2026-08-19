@@ -1,0 +1,17 @@
+{
+  "scope": "A",
+  "documentation": "This report displays the historical information for tags.",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "data.bin"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "QVNBNB01",
+      "timestamp": "2024-03-01T18:08:16Z"
+    },
+    "lastModificationSignature": "4dd41e849118d80b98a43975fce2dddcdf1c530db4b93c24082438e684acb766"
+  }
+}

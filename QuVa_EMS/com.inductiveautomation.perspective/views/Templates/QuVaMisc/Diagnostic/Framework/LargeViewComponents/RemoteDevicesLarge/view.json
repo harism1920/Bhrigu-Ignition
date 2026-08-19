@@ -1,0 +1,155 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 708,
+      "width": 830
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Symbol"
+            },
+            "position": {
+              "basis": "25px",
+              "shrink": 0
+            },
+            "props": {
+              "color": "#808080",
+              "path": "material/compare_arrows",
+              "style": {
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "8px"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "100%"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/MediumText",
+                "color": "#808080",
+                "marginTop": "8px",
+                "textAlign": "left"
+              },
+              "text": "Remote Devices"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "RefreshTime"
+            },
+            "position": {
+              "basis": "280px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "color": "#808080",
+                "fontWeight": "normal",
+                "marginRight": "5px",
+                "marginTop": "7px",
+                "textAlign": "right"
+              },
+              "text": "Updated: 09Dec2025 00:40:43 Etc/UTC"
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "refreshTime",
+                  "pageScope": true,
+                  "script": "\t# implement your handler here\n\tself.props.text \u003d payload",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\t# Send a message to refresh the device table on another view when clicked\n\tsystem.perspective.sendMessage(\u0027refreshDeviceTable\u0027)"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Refresh"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "image": {
+                "icon": {
+                  "color": "#24263B",
+                  "path": "material/refresh"
+                }
+              },
+              "style": {
+                "backgroundColor": "#D3D3D3CC",
+                "marginRight": "15px",
+                "marginTop": "7px"
+              },
+              "text": ""
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "35px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "RemoteDevices"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "params": {
+            "DeviceTagPath": "[TL_WR_SCD_IOG_001_System]Gateway/Devices/Sample_Device"
+          },
+          "path": "QuVaMisc/Diagnostic/Framework/LargeViewComponents/OPCDeviceComponents/RemoteDevices"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

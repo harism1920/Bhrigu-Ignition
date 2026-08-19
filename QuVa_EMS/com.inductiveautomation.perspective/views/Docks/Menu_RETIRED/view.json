@@ -1,0 +1,311 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 260
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Features"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.items[0].style.fontWeight": {
+            "binding": {
+              "config": {
+                "path": "page.props.path"
+              },
+              "transforms": [
+                {
+                  "expression": "if ({value} \u003d {this.props.items[0].target}, \"bold\", \"normal\")",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.items[1].style.fontWeight": {
+            "binding": {
+              "config": {
+                "path": "page.props.path"
+              },
+              "transforms": [
+                {
+                  "expression": "if ({value} \u003d {this.props.items[1].target}, \"bold\", \"normal\")",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "backActionStyle": {
+            "backgroundColor": "#808080",
+            "classes": "Menu/All_Header"
+          },
+          "backActionText": "Previous Menu",
+          "itemStyle": {
+            "classes": "Menu/Item"
+          },
+          "items": [
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/home"
+                },
+                "text": "Home"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": ""
+              },
+              "target": "/"
+            },
+            {
+              "items": [
+                {
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "Floor Layout"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/Layout-BNB",
+                  "visible": true
+                },
+                {
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "Monitoring Summary"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/Summary-BNB",
+                  "visible": true
+                }
+              ],
+              "label": {
+                "icon": {
+                  "path": "material/personal_video"
+                },
+                "text": "Bloomsbury, NJ"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": ""
+              },
+              "target": ""
+            },
+            {
+              "items": [
+                {
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "Floor Layout"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/Layout-PHX",
+                  "visible": true
+                },
+                {
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "Monitoring Summary"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/Summary-PHX",
+                  "visible": true
+                }
+              ],
+              "label": {
+                "icon": {
+                  "path": "material/personal_video"
+                },
+                "text": "Phoenix, AZ"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": ""
+            },
+            {
+              "items": [
+                {
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "Floor Layout"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/Layout-TPL",
+                  "visible": true
+                },
+                {
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "Monitoring Summary"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/Summary-TPL",
+                  "visible": true
+                }
+              ],
+              "label": {
+                "icon": {
+                  "path": "material/personal_video"
+                },
+                "text": "Temple, TX"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": ""
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/show_chart"
+                },
+                "text": "Reports"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/Reports"
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/alarm"
+                },
+                "text": "Alarms"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/Alarms"
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/network_check"
+                },
+                "text": "Network Diagnostics"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/network-diagnostics"
+            }
+          ],
+          "style": {
+            "backgroundColor": "White"
+          }
+        },
+        "type": "ia.navigation.menutree"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Header/Header Menu/MenuBlueBackground"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

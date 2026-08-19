@@ -1,0 +1,2428 @@
+{
+  "custom": {
+    "Complete": true,
+    "Duration": "5:58:07",
+    "LotNumber": 30050710,
+    "Manual_EndDate": {
+      "$": [
+        "ts",
+        192,
+        1780466237691
+      ],
+      "$ts": 1780466237691
+    },
+    "Manual_StartDate": {
+      "$": [
+        "ts",
+        192,
+        1780466237691
+      ],
+      "$ts": 1779861437691
+    },
+    "batches": null,
+    "lots": null,
+    "parts": {
+      "$": [
+        "ds",
+        192,
+        1745353335346
+      ],
+      "$columns": [
+        {
+          "data": [
+            5911,
+            2947,
+            1184,
+            1506,
+            2966,
+            2974,
+            2977,
+            2921
+          ],
+          "name": "total parts",
+          "type": "Long"
+        },
+        {
+          "data": [
+            5886,
+            2923,
+            1177,
+            1499,
+            2950,
+            2958,
+            2953,
+            2905
+          ],
+          "name": "total good",
+          "type": "Long"
+        },
+        {
+          "data": [
+            15,
+            4,
+            1,
+            2,
+            6,
+            4,
+            12,
+            1
+          ],
+          "name": "total rejects",
+          "type": "Long"
+        },
+        {
+          "data": [
+            10,
+            20,
+            6,
+            5,
+            10,
+            12,
+            12,
+            15
+          ],
+          "name": "total purged",
+          "type": "Long"
+        },
+        {
+          "data": [
+            15,
+            4,
+            1,
+            2,
+            6,
+            2,
+            4,
+            1
+          ],
+          "name": "syringe rejects",
+          "type": "Long"
+        },
+        {
+          "data": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "name": "vision rejects",
+          "type": "Long"
+        },
+        {
+          "data": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            8,
+            0
+          ],
+          "name": "cap rejects",
+          "type": "Long"
+        }
+      ]
+    },
+    "rawdata": [
+      [
+        30045506,
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1744776694413
+        },
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1744786347022
+        },
+        "2:40:52",
+        true
+      ],
+      [
+        30045416,
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1744804377924
+        },
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1744848029251
+        },
+        "12:07:31",
+        true
+      ],
+      [
+        30045425,
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1744885225960
+        },
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1744907193883
+        },
+        "6:06:07",
+        true
+      ],
+      [
+        30045434,
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1744918187014
+        },
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1744937728407
+        },
+        "5:25:41",
+        true
+      ],
+      [
+        30045507,
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1744950425428
+        },
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1744963441407
+        },
+        "3:36:55",
+        true
+      ],
+      [
+        30045435,
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1744975232967
+        },
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1744996908232
+        },
+        "6:01:15",
+        true
+      ],
+      [
+        30045461,
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1745004452142
+        },
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1745026731691
+        },
+        "6:11:19",
+        true
+      ],
+      [
+        30045487,
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1745265097912
+        },
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1745293270561
+        },
+        "7:49:32",
+        true
+      ],
+      [
+        30045400,
+        {
+          "$": [
+            "ts",
+            192,
+            1745353394933
+          ],
+          "$ts": 1745350914570
+        },
+        null,
+        "0:41:20",
+        false
+      ]
+    ]
+  },
+  "params": {},
+  "propConfig": {
+    "custom.EndDate": {
+      "binding": {
+        "config": {
+          "path": "/root/FlexContainer_Batches/FlexContainer_Dates/DateTimeInput_EndDate.props.value"
+        },
+        "type": "property"
+      }
+    },
+    "custom.StartDate": {
+      "binding": {
+        "config": {
+          "path": "/root/FlexContainer_Batches/FlexContainer_Dates/DateTimeInput_StartDate.props.value"
+        },
+        "type": "property"
+      }
+    },
+    "custom.batches": {
+      "binding": {
+        "config": {
+          "path": "/root/FlexContainer_Batches/Dropdown_SFM.props.value"
+        },
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\ttotalGoodTag \u003d value[\"totalGoodTag\"]\n\ttotalRejectsTag \u003d value[\"totalRejectsTag\"]\n\ttotalPurgedTag \u003d value[\"totalPurgedTag\"]\n\tsyringeRejectTag \u003d value[\"syringeRejectTag\"]\n\tvisionRejectTag \u003d value[\"visionRejectTag\"]\n\tcapRejectTag \u003d value[\"capRejectTag\"]\n\tstartDate \u003d self.custom.StartDate\n\tendDate \u003d self.custom.EndDate\n\t\n\tself.view.custom.batches \u003d SFM.getData(batchTag, lotNumTag, startDate, endDate, totalPartsTag, totalGoodTag, \n\ttotalRejectsTag, totalPurgedTag, syringeRejectTag, visionRejectTag, capRejectTag)",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.lots": {
+      "binding": {
+        "config": {
+          "path": "/root/FlexContainer_Batches/Dropdown_SFM.props.value"
+        },
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\tstartDate \u003d self.custom.StartDate\n\tendDate \u003d self.custom.EndDate\n\t\n\tstartTimes, endTimes \u003d SFM.getBatchTimes(batchTag, startDate, endDate)\n\treturn SFM.getLotNumbers(lotNumTag, startTimes)\n\t\n\tbatch \u003d SFM.generateBatchData(startTimes, endTimes, lotNumbers)\n\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.parts": {
+      "binding": {
+        "config": {
+          "path": "/root/FlexContainer_Batches/Dropdown_SFM.props.value"
+        },
+        "enabled": false,
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\t\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\ttotalGoodTag \u003d value[\"totalGoodTag\"]\n\ttotalRejectsTag \u003d value[\"totalRejectsTag\"]\n\tpurgedPartsTag \u003d value[\"totalPurgedTag\"]\n\tsyringeRejectTag \u003d value[\"syringeRejectTag\"]\n\tvisionRejectTag \u003d value[\"visionRejectTag\"]\n\tcapRejectTag \u003d value[\"capRejectTag\"]\n\t\n\tstartDate \u003d self.custom.StartDate\n\tendDate \u003d self.custom.EndDate\n\t\n\tstartTimes, endTimes \u003d SFM.getBatchTimes(batchTag, startDate, endDate)\n\t\n\treturn SFM.getPartsCount(lotNumTag, totalPartsTag, totalGoodTag, totalRejectsTag, purgedPartsTag, syringeRejectTag, visionRejectTag, capRejectTag, endTimes)\n\t\n\t\n\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.rawdata": {
+      "binding": {
+        "config": {
+          "path": "/root/FlexContainer_Batches/Dropdown_SFM.props.value"
+        },
+        "enabled": false,
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\tstartDate \u003d self.custom.StartDate\n\tendDate \u003d self.custom.EndDate\n\t\n\tstartTimes, endTimes \u003d SFM.getBatchTimes(batchTag, startDate, endDate)\n\tlotNumbers \u003d SFM.getLotNumbers(lotNumTag, startTimes)\n\t\n\treturn SFM.generateBatchData(startTimes, endTimes, lotNumbers)\n\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 736,
+      "width": 1474
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_SFM"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "props": {
+              "style": {
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "Select SFM",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_SFM"
+            },
+            "position": {
+              "basis": "36px"
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "SFM01",
+                  "value": {
+                    "batchTag": "[USBMBEDGE01]NJ_SFM_0001_PROD_BatchRunning",
+                    "capRejectTag": "[USBMBEDGE01]PV_AutoScreen_Rejects_CapTorque_CNT/NJ_SFM_0001_PV_AutoScreen_Rejects_CapTorque_CNT/Present_Value",
+                    "lotNumTag": "[USBMBEDGE01]PROD_Setup_LOT_Number/NJ_SFM_0001_PROD_Setup_LOT_Number/Present_Value",
+                    "particulateCountTag": "[USBMBEDGE01]PV_EnvironmentScreen_ParticulateCounter/NJ_SFM_0001_PV_EnvironmentScreen_ParticulateCounter/Present_Value",
+                    "syringeRejectTag": "[USBMBEDGE01]PV_AutoScreen_Rejects_SyringeFill_CNT/NJ_SFM_0001_PV_AutoScreen_Rejects_SyringeFill_CNT/Present_Value",
+                    "totalGoodTag": "[USBMBEDGE01]PV_AutoScreen_GoodParts_CNT/NJ_SFM_0001_PV_AutoScreen_GoodParts_CNT/Present_Value",
+                    "totalPartsTag": "[USBMBEDGE01]PV_AutoScreen_TotalParts/NJ_SFM_0001_PV_AutoScreen_TotalParts/Present_Value",
+                    "totalPurgedTag": "[USBMBEDGE01]PV_AutoScreen_PurgedSyringeQTY/NJ_SFM_0001_PV_AutoScreen_PurgedSyringeQTY/Present_Value",
+                    "totalRejectsTag": "[USBMBEDGE01]PV_AutoScreen_RejectParts_CNT/NJ_SFM_0001_PV_AutoScreen_RejectParts_CNT/Present_Value",
+                    "visionRejectTag": "[USBMBEDGE01]PV_AutoScreen_Rejects_Vision_CNT/NJ_SFM_0001_PV_AutoScreen_Rejects_Vision_CNT/Present_Value"
+                  }
+                },
+                {
+                  "label": "SFM02",
+                  "value": {
+                    "batchTag": "[USBMBEDGE02]NJ_SFM_0002_PROD_BatchRunning",
+                    "capRejectTag": "[USBMBEDGE02]PV_AutoScreen_Rejects_CapTorque_CNT/NJ_SFM_0002_PV_AutoScreen_Rejects_CapTorque_CNT/Present_Value",
+                    "lotNumTag": "[USBMBEDGE02]PROD_Setup_LOT_Number/NJ_SFM_0002_PROD_Setup_LOT_Number/Present_Value",
+                    "particulateCountTag": "[USBMBEDGE02]PV_EnvironmentScreen_ParticulateCounter/NJ_SFM_0002_PV_EnvironmentScreen_ParticulateCounter/Present_Value",
+                    "syringeRejectTag": "[USBMBEDGE02]PV_AutoScreen_Rejects_SyringeFill_CNT/NJ_SFM_0002_PV_AutoScreen_Rejects_SyringeFill_CNT/Present_Value",
+                    "totalGoodTag": "[USBMBEDGE02]PV_AutoScreen_GoodParts_CNT/NJ_SFM_0002_PV_AutoScreen_GoodParts_CNT/Present_Value",
+                    "totalPartsTag": "[USBMBEDGE02]PV_AutoScreen_TotalParts/NJ_SFM_0002_PV_AutoScreen_TotalParts/Present_Value",
+                    "totalPurgedTag": "[USBMBEDGE02]PV_AutoScreen_PurgedSyringeQTY/NJ_SFM_0002_PV_AutoScreen_PurgedSyringeQTY/Present_Value",
+                    "totalRejectsTag": "[USBMBEDGE02]PV_AutoScreen_RejectParts_CNT/NJ_SFM_0002_PV_AutoScreen_RejectParts_CNT/Present_Value",
+                    "visionRejectTag": "[USBMBEDGE02]PV_AutoScreen_Rejects_Vision_CNT/NJ_SFM_0002_PV_AutoScreen_Rejects_Vision_CNT/Present_Value"
+                  }
+                },
+                {
+                  "label": "SFM03",
+                  "value": {
+                    "batchTag": "[USBMBEDGE03]NJ_SFM_0003_PROD_BatchRunning",
+                    "capRejectTag": "[USBMBEDGE03]PV_AutoScreen_Rejects_CapTorque_CNT/NJ_SFM_0003_PV_AutoScreen_Rejects_CapTorque_CNT/Present_Value",
+                    "lotNumTag": "[USBMBEDGE03]PROD_Setup_LOT_Number/NJ_SFM_0003_PROD_Setup_LOT_Number/Present_Value",
+                    "particulateCountTag": "[USBMBEDGE03]PV_EnvironmentScreen_ParticulateCounter/NJ_SFM_0003_PV_EnvironmentScreen_ParticulateCounter/Present_Value",
+                    "syringeRejectTag": "[USBMBEDGE03]PV_AutoScreen_Rejects_SyringeFill_CNT/NJ_SFM_0003_PV_AutoScreen_Rejects_SyringeFill_CNT/Present_Value",
+                    "totalGoodTag": "[USBMBEDGE03]PV_AutoScreen_GoodParts_CNT/NJ_SFM_0003_PV_AutoScreen_GoodParts_CNT/Present_Value",
+                    "totalPartsTag": "[USBMBEDGE03]PV_AutoScreen_TotalParts/NJ_SFM_0003_PV_AutoScreen_TotalParts/Present_Value",
+                    "totalPurgedTag": "[USBMBEDGE03]PV_AutoScreen_PurgedSyringeQTY/NJ_SFM_0003_PV_AutoScreen_PurgedSyringeQTY/Present_Value",
+                    "totalRejectsTag": "[USBMBEDGE03]PV_AutoScreen_RejectParts_CNT/NJ_SFM_0003_PV_AutoScreen_RejectParts_CNT/Present_Value",
+                    "visionRejectTag": "[USBMBEDGE03]PV_AutoScreen_Rejects_Vision_CNT/NJ_SFM_0003_PV_AutoScreen_Rejects_Vision_CNT/Present_Value"
+                  }
+                }
+              ],
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 5
+              },
+              "value": {
+                "batchTag": "[USBMBEDGE02]NJ_SFM_0002_PROD_BatchRunning",
+                "capRejectTag": "[USBMBEDGE02]PV_AutoScreen_Rejects_CapTorque_CNT/NJ_SFM_0002_PV_AutoScreen_Rejects_CapTorque_CNT/Present_Value",
+                "lotNumTag": "[USBMBEDGE02]PROD_Setup_LOT_Number/NJ_SFM_0002_PROD_Setup_LOT_Number/Present_Value",
+                "particulateCountTag": "[USBMBEDGE02]PV_EnvironmentScreen_ParticulateCounter/NJ_SFM_0002_PV_EnvironmentScreen_ParticulateCounter/Present_Value",
+                "syringeRejectTag": "[USBMBEDGE02]PV_AutoScreen_Rejects_SyringeFill_CNT/NJ_SFM_0002_PV_AutoScreen_Rejects_SyringeFill_CNT/Present_Value",
+                "totalGoodTag": "[USBMBEDGE02]PV_AutoScreen_GoodParts_CNT/NJ_SFM_0002_PV_AutoScreen_GoodParts_CNT/Present_Value",
+                "totalPartsTag": "[USBMBEDGE02]PV_AutoScreen_TotalParts/NJ_SFM_0002_PV_AutoScreen_TotalParts/Present_Value",
+                "totalPurgedTag": "[USBMBEDGE02]PV_AutoScreen_PurgedSyringeQTY/NJ_SFM_0002_PV_AutoScreen_PurgedSyringeQTY/Present_Value",
+                "totalRejectsTag": "[USBMBEDGE02]PV_AutoScreen_RejectParts_CNT/NJ_SFM_0002_PV_AutoScreen_RejectParts_CNT/Present_Value",
+                "visionRejectTag": "[USBMBEDGE02]PV_AutoScreen_Rejects_Vision_CNT/NJ_SFM_0002_PV_AutoScreen_Rejects_Vision_CNT/Present_Value"
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_StartDate"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Start Date",
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "DateTimeInput_StartDate"
+                },
+                "position": {
+                  "basis": "32px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "expression": "dateArithmetic({../DateTimeInput_EndDate.props.value},-7,\"days\")"
+                      },
+                      "type": "expr"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.Manual_StartDate \u003d self.props.value"
+                    }
+                  }
+                },
+                "props": {
+                  "format": "YYYY-MM-DD HH:mm:ss",
+                  "formattedValue": "2026-05-27 05:57:17",
+                  "style": {
+                    "borderBottomLeftRadius": 5,
+                    "borderBottomRightRadius": 5,
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": 5,
+                    "borderTopRightRadius": 5,
+                    "margin": 5
+                  }
+                },
+                "type": "ia.input.date-time-input"
+              },
+              {
+                "meta": {
+                  "name": "Label_EndDate"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "End Date",
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "DateTimeInput_EndDate"
+                },
+                "position": {
+                  "basis": "32px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "expression": "now(120000)"
+                      },
+                      "type": "expr"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.Manual_EndDate \u003d self.props.value"
+                    }
+                  }
+                },
+                "props": {
+                  "format": "YYYY-MM-DD HH:mm:ss",
+                  "formattedValue": "2026-06-03 05:57:17",
+                  "style": {
+                    "borderBottomLeftRadius": 5,
+                    "borderBottomRightRadius": 5,
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": 5,
+                    "borderTopRightRadius": 5,
+                    "margin": 5
+                  }
+                },
+                "type": "ia.input.date-time-input"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_Dates"
+            },
+            "position": {
+              "basis": "35px",
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Label_BatchList"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "props": {
+              "style": {
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "Batches",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Table"
+            },
+            "position": {
+              "basis": "480px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.batches"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\n    # Convert the incoming dataset to a Python dataset for easier manipulation\n    batches \u003d value\n    batches \u003d system.dataset.toPyDataSet(batches)\n    \n    # Assuming parts is another dataset or data structure (convert to Python dataset if necessary)\n    parts \u003d self.view.custom.parts\n    parts \u003d system.dataset.toPyDataSet(parts)  # Convert parts to a Python dataset if needed\n    \n    # Calculate the time between the end of the current batch and the start of the next batch\n    timeDiff_nextBatch \u003d []\n    \n    for i in range(batches.getRowCount()):\n        if i \u003c batches.getRowCount() - 1:\n            curr_endTime \u003d batches.getValueAt(i, \"EndTime\")\n            next_startTime \u003d batches.getValueAt(i + 1, \"StartTime\")\n            timeDiff \u003d system.date.minutesBetween(curr_endTime, next_startTime)\n            timeDiff_nextBatch.append(timeDiff)\n        else:\n            # For the last row, you can either append None or a default value\n            timeDiff_nextBatch.append(None)\n    \n    # Add the time difference column to the batches dataset\n    colIndex \u003d batches.getColumnCount()\n    colType \u003d int  # or float if timeDiff is fractional\n    colName \u003d \"minutesUntilNext\"\n    batches \u003d system.dataset.addColumn(batches, colIndex, timeDiff_nextBatch, colName, colType)\n    \n    \n    \n    \n    return batches\n",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.selection.data": {
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tif currentValue.value:\n\t\tself.view.custom.LotNumber \u003d self.props.selection.data[0].LotNum\n\t\tstartTime \u003d system.date.fromMillis(self.props.selection.data[0].StartTime)\n\t\tself.view.custom.StartDate \u003d startTime\n\t\ttry:\n\t\t\tendTime \u003d system.date.fromMillis(self.props.selection.data[0].EndTime)\n\t\texcept:\n\t\t\tendTime \u003d system.date.now()\n\t\tself.view.custom.EndDate \u003d endTime\n\t\tself.view.custom.Duration \u003d self.props.selection.data[0].Duration\n\t\tself.view.custom.Complete \u003d self.props.selection.data[0].Complete"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "LotNum",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "none",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "StartTime",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "EndTime",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Duration",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Complete",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "minutesUntilNext",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Time Until Next Run (min)"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": true,
+                    "nullFormatValue": "N/A",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Total Parts",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Total Parts"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Total Good",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Total Good"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Total Rejects",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Total Rejects"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Total Purged",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Total Purged"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Syringe Rejects",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Syringe Rejects"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Vision Rejects",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Vision Rejects"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Cap Rejects",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Cap Rejects"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                }
+              ],
+              "pager": {
+                "bottom": false,
+                "initialOption": 100
+              },
+              "rows": {
+                "subview": {
+                  "viewParams": {
+                    "value": {
+                      "LotNum": "value"
+                    }
+                  },
+                  "viewPath": "QuVa/BMB/partscount"
+                }
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "marginBottom": 5,
+                "marginLeft": 5,
+                "marginRight": 5,
+                "marginTop": 0,
+                "padding": 5,
+                "paddingTop": 0
+              }
+            },
+            "type": "ia.display.table"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "spacer"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tbatchTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.batchTag\n\tlotNumTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.lotNumTag\n\ttotalPartsTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.totalPartsTag\n\ttotalGoodTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.totalGoodTag\n\ttotalRejectsTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.totalRejectsTag\n\ttotalPurgedTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.totalPurgedTag\n\tsyringeRejectTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.syringeRejectTag\n\tvisionRejectTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.visionRejectTag\n\tcapRejectTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.capRejectTag\n\t\n\tstartDate \u003d self.parent.parent.getChild(\"FlexContainer_Dates\").getChild(\"DateTimeInput_StartDate\").props.value\n\tendDate \u003d self.parent.parent.getChild(\"FlexContainer_Dates\").getChild(\"DateTimeInput_EndDate\").props.value\n\t\n\t\n\tself.view.custom.batches \u003d SFM.getData(batchTag, lotNumTag, startDate, endDate, totalPartsTag, totalGoodTag, \n\ttotalRejectsTag, totalPurgedTag, syringeRejectTag, visionRejectTag, capRejectTag)\n\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_Refresh"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "props": {
+                  "style": {
+                    "margin": 5,
+                    "padding": 5
+                  },
+                  "text": "Refresh"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tdata \u003d self.parent.parent.getChild(\"Table\").props.data\n\tcsv \u003d system.dataset.toCSV(data)\n\tsystem.perspective.download(\"batches.csv\", csv)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_Download"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "props": {
+                  "style": {
+                    "margin": 5,
+                    "padding": 5
+                  },
+                  "text": "Export"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "meta": {
+                  "name": "spacer_0"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#000000",
+                    "fontWeight": "normal"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_Buttons"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_Batches"
+        },
+        "position": {
+          "basis": "800px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_BatchList"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "props": {
+              "style": {
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "Downtime Tracker (Total # of Parts not incrementing)",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Table"
+            },
+            "position": {
+              "basis": "600px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.batches"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tbatches \u003d system.dataset.toPyDataSet(value)\n\ttotalPartsTag \u003d self.parent.parent.getChild(\"FlexContainer_Batches\").getChild(\"Dropdown_SFM\").props.value.totalPartsTag\n\tdowntime_tracker \u003d []\n\tfor batch in batches:\n\t\tlotNum \u003d batch[0]\n\t\tstartDate \u003d batch[1]\n\t\tendDate \u003d batch[2]\n\t\ttagData \u003d system.tag.queryTagHistory([totalPartsTag], startDate, endDate)\n\t\t\n\t\ti \u003d 0\n\t\twhile i \u003c tagData.getRowCount()-1:\n\t\t\tval1 \u003d tagData.getValueAt(i,1)\n\t\t\tval2 \u003d tagData.getValueAt(i+1,1)\n\t\t\tdate1 \u003d tagData.getValueAt(i,0)\n\t\t\tj \u003d i\n\t\t\tif val1 \u003d\u003d val2:\n\t\t\t\twhile val1 \u003d\u003d val2 and j \u003c tagData.getRowCount()-1:\n\t\t\t\t\tj +\u003d 1\n\t\t\t\t\tval2 \u003d  tagData.getValueAt(j,1)\n\t\t\t\tdate2 \u003d tagData.getValueAt(j,0)\n\t\t\t\ti \u003d j\n\t\t\telse:\n\t\t\t\tdate2 \u003d tagData.getValueAt(i+1,0)\n\t\t\t\ti+\u003d1\n\t\t\t\n\t\t\ttimeDiff \u003d system.date.secondsBetween(date1, date2)\n\t\t\tif timeDiff \u003e 60:\n\t\t\t\tminutes \u003d int(timeDiff/60)\n\t\t\t\tseconds \u003d timeDiff % 60\n\t\t\t\tduration \u003d \"{} minutes\".format(minutes)\n\t\t\t\tdowntime_tracker.append([lotNum, date1, duration])\n\n\treturn system.dataset.toDataSet([\"lotNum\",\"down_tstamp\",\"duration\"], downtime_tracker)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "lotNum",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Lot Number"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "none",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "down_tstamp",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Equip. Down T_Stamp"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "duration",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Duration"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                }
+              ],
+              "pager": {
+                "bottom": false
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "marginLeft": 5,
+                "marginRight": 5
+              }
+            },
+            "type": "ia.display.table"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "spacer"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tdata \u003d self.parent.parent.getChild(\"Table\").props.data\n\tcsv \u003d system.dataset.toCSV(data)\n\tsystem.perspective.download(\"downtimes.csv\", csv)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_Download"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "props": {
+                  "style": {
+                    "margin": 5,
+                    "padding": 5
+                  },
+                  "text": "Export"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "meta": {
+                  "name": "spacer_0"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#000000",
+                    "fontWeight": "normal"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_Buttons"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_Downtimes"
+        },
+        "position": {
+          "basis": "500px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "custom": {
+    "LO": 40,
+    "LOLO": 20
+  },
+  "params": {
+    "tagFolder": "RM TEMP",
+    "tagName": "SL_WAP_130_AMB_TEMP02",
+    "tagProvider": "jso-quv-sl-ems-edge-01"
+  },
+  "propConfig": {
+    "custom.LO": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider}",
+            "2": "{view.params.tagFolder}",
+            "3": "{view.params.tagName}"
+          },
+          "tagPath": "[{1}]{2}/{3}/BatteryLevel/Alarms/LO.SetpointA"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.LOLO": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider}",
+            "2": "{view.params.tagFolder}",
+            "3": "{view.params.tagName}"
+          },
+          "tagPath": "[{1}]{2}/{3}/BatteryLevel/Alarms/LOLO.SetpointA"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.tagFolder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 415,
+      "width": 429
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "CoordinateContainer"
+            },
+            "position": {
+              "height": 0.0958,
+              "width": 0.0975,
+              "x": 0.8841,
+              "y": 0.4521
+            },
+            "propConfig": {
+              "props.style.backgroundColor": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagProvider}",
+                      "2": "{view.params.tagFolder}",
+                      "3": "{view.params.tagName}"
+                    },
+                    "tagPath": "[{1}]{2}/{3}/BatteryLevel"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 100,
+                          "output": "#FFFFFF"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "type": "ia.container.coord"
+          },
+          {
+            "meta": {
+              "name": "MovingAnalogIndicator"
+            },
+            "position": {
+              "height": 1,
+              "width": 1
+            },
+            "propConfig": {
+              "props.defaultRangeColor": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagProvider}",
+                      "2": "{view.params.tagFolder}",
+                      "3": "{view.params.tagName}"
+                    },
+                    "tagPath": "[{1}]{2}/{3}/BatteryLevel"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value \u003e self.view.custom.LO:\n\t\treturn \u0027white\u0027\n\telif self.view.custom.LOLO \u003c value \u003c self.view.custom.LO:\n\t\treturn \u0027yellow\u0027\n\telif value \u003c self.view.custom.LOLO:\n\t\treturn \u0027red\u0027\n\t",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.highAlarm": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagProvider}",
+                      "2": "{view.params.tagFolder}",
+                      "3": "{view.params.tagName}"
+                    },
+                    "tagPath": "[{1}]{2}/{3}/BatteryLevel"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "desiredHigh": 0,
+              "desiredLow": 0,
+              "highHighAlarm": null,
+              "highInterlock": null,
+              "indicatorColor": "#C0C0C000",
+              "level2AlarmColor": "#000000",
+              "lowAlarm": 0,
+              "lowInterlock": null,
+              "lowLowAlarm": null,
+              "processValue": 100,
+              "sectionOutline": {
+                "color": "#F7F0F000"
+              },
+              "setpointValue": "",
+              "style": {
+                "padding": "5px"
+              }
+            },
+            "type": "ia.display.moving-analog-indicator"
+          }
+        ],
+        "meta": {
+          "name": "CoordinateContainer"
+        },
+        "position": {
+          "grow": 1
+        },
+        "props": {
+          "mode": "percent"
+        },
+        "type": "ia.container.coord"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#000000AB",
+        "color": "--neutral-10"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

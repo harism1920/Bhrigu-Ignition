@@ -1,0 +1,35 @@
+{
+  "base": {
+    "style": {
+      "borderColor": "var(--neutral-50)",
+      "borderStyle": "solid",
+      "borderWidth": "1px",
+      "borderTopLeftRadius": "5px",
+      "borderTopRightRadius": "5px",
+      "borderBottomLeftRadius": "5px",
+      "borderBottomRightRadius": "5px",
+      "color": "var(--neutral-50)",
+      "cursor": "pointer",
+      "fontSize": "12px",
+      "fontWeight": "bold"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "hover",
+      "style": {
+        "borderColor": "var(--neutral-10)",
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "borderTopLeftRadius": "5px",
+        "borderTopRightRadius": "5px",
+        "borderBottomLeftRadius": "5px",
+        "borderBottomRightRadius": "5px",
+        "color": "var(--neutral-100)",
+        "cursor": "pointer",
+        "fontSize": "12px",
+        "fontWeight": "bold"
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 762,
+      "width": 1100
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Syringe Filler Header"
+        },
+        "position": {
+          "basis": "26%",
+          "grow": 1
+        },
+        "props": {
+          "params": {
+            "deviceName": "USBMBEDGE03",
+            "syringeName": "NJ-SFM-0003",
+            "syringeNumber": 3,
+            "tagPrecursor": "NJ_SFM_0003"
+          },
+          "path": "QuVa/Templates/Syringe Filler Header"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Syringe Filler Equipment"
+        },
+        "position": {
+          "basis": "55.5%",
+          "grow": 1,
+          "shrink": 3
+        },
+        "props": {
+          "params": {
+            "deviceName": "USBMBEDGE03",
+            "syringeName": "NJ-SFM-0003",
+            "syringeNumber": 3,
+            "tagPrecursor": "NJ_SFM_0003"
+          },
+          "path": "QuVa/Templates/Syringe Filler Equipment"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Syringe Filler Footer"
+        },
+        "position": {
+          "basis": "18.5%",
+          "grow": 1
+        },
+        "props": {
+          "params": {
+            "deviceName": "USBMBEDGE03",
+            "syringeName": "NJ-SFM-0003",
+            "syringeNumber": 3,
+            "tagPrecursor": "NJ_SFM_0003"
+          },
+          "path": "QuVa/Templates/Syringe Filler Footer"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "space-around"
+    },
+    "type": "ia.container.flex"
+  }
+}

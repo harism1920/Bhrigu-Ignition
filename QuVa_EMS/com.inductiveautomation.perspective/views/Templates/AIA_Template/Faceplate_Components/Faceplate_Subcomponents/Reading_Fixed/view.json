@@ -1,0 +1,122 @@
+{
+  "custom": {},
+  "params": {
+    "enabled": true,
+    "tagName": "value",
+    "tagValue": "value"
+  },
+  "propConfig": {
+    "params.enabled": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagValue": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 79,
+      "width": 150
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 38,
+          "rotate": {
+            "anchor": "50% 25%"
+          },
+          "width": 117,
+          "x": 2.81,
+          "y": 3.5
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.tagName"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "font-weight": "bold"
+          },
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "style": {
+            "classes": "TemplateStyles/Inputfield/DisabledNeutral",
+            "font-weight": "bold"
+          }
+        },
+        "meta": {
+          "name": "NumericEntryField"
+        },
+        "position": {
+          "height": 33,
+          "width": 121,
+          "x": 0.4,
+          "y": 42
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "path": "view.params.enabled"
+              },
+              "type": "property"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.tagValue"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "containerStyle": {
+            "classes": "TemplateStyles/Inputfield/ContainerStyle"
+          },
+          "format": "0,0.####",
+          "spinner": {
+            "enabled": false
+          },
+          "style": {
+            "backgroundColor": "#E0E0E0",
+            "borderStyle": "none",
+            "classes": "TemplateStyles/Inputfield/InputStyle",
+            "color": "#000000",
+            "font-weight": "bold"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}

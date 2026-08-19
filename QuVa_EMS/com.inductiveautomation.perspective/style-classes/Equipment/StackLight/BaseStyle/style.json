@@ -1,0 +1,16 @@
+{
+  "base": {
+    "style": {
+      "borderColor": "#4D4D4D",
+      "borderStyle": "solid",
+      "borderWidth": "1px",
+      "borderTopLeftRadius": "10px",
+      "borderTopRightRadius": "10px",
+      "borderBottomLeftRadius": "10px",
+      "borderBottomRightRadius": "10px",
+      "fontFamily": "Roboto",
+      "fontWeight": "bold",
+      "textAlign": "center"
+    }
+  }
+}

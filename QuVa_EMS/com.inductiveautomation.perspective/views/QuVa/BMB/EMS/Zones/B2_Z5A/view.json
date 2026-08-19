@@ -1,0 +1,431 @@
+{
+  "custom": {},
+  "params": {
+    "EMSBannerTags": [
+      {
+        "tagFolder": "INC",
+        "tagName": "B2_1500_INC0014_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "INC",
+        "tagName": "B2_1500_INC0015_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "INC",
+        "tagName": "B2_1500_INC0016_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "INC",
+        "tagName": "B2_1500_INC0034_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "INC",
+        "tagName": "B2_1500_INC0033_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "INC",
+        "tagName": "B2_1500_INC0019_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "B2_1503_RM_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM HUM",
+        "tagName": "B2_1503_RM_H_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      }
+    ],
+    "alarmTags": [],
+    "syncViewTags": false,
+    "viewTags": [
+      "B2_1500_INC0014_T_01",
+      "B2_1500_INC0015_T_01",
+      "B2_1500_INC0016_T_01",
+      "B2_1500_INC0034_T_01",
+      "B2_1500_INC0033_T_01",
+      "B2_1500_INC0019_T_01",
+      "B2_1503_RM_T_01",
+      "B2_1503_RM_H_01"
+    ]
+  },
+  "propConfig": {
+    "params.alarmTags": {
+      "paramDirection": "output"
+    },
+    "params.syncViewTags": {
+      "onChange": {
+        "enabled": null,
+        "script": "\tif currentValue.value:\n\t\tself.view.params.viewTags, self.view.params.alarmTags\u003d View_Functions.syncViewTags(self.view)\n\t\tself.view.params.EMSBannerTags \u003d View_Functions.syncEMSBanner(self.view)\n\t\tself.params.syncViewTags \u003d False\t"
+      },
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.viewTags": {
+      "paramDirection": "output"
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Floorplan"
+        },
+        "position": {
+          "height": 1,
+          "width": 0.8047,
+          "x": 0.1953
+        },
+        "props": {
+          "fit": {
+            "mode": "fill"
+          },
+          "source": "/system/images/EMS/BMB/Floorplan/BMB_B2_Z5A.svg"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "Tiles"
+        },
+        "position": {
+          "height": 1,
+          "width": 0.1953
+        },
+        "propConfig": {
+          "props.params.bannerTags": {
+            "binding": {
+              "config": {
+                "path": "view.params.EMSBannerTags"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": false,
+            "manufacturingSystem": "EMS",
+            "refresh": 5000
+          },
+          "path": "Templates/Sensor Summary Template/Sensor Summary Banner"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Incubator 14"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.311,
+          "y": 0.4578
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B2_1500_INC0014_T_01",
+            "invertDisplay": true,
+            "tagFolder": [
+              "INC"
+            ],
+            "tagName": [
+              "B2_1500_INC0014_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Settings Banner"
+        },
+        "position": {
+          "height": 0.1019,
+          "width": 0.8073,
+          "x": 0.1924,
+          "y": 0.8994
+        },
+        "props": {
+          "params": {
+            "refresh": 5000
+          },
+          "path": "Layout Template/Page/Settings Banner/Settings Repeater"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM1500"
+        },
+        "position": {
+          "height": 0.137,
+          "width": 0.1432,
+          "x": 0.4031,
+          "y": 0.4775
+        },
+        "props": {
+          "params": {
+            "roomLabel": 1500
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM1503"
+        },
+        "position": {
+          "height": 0.1509,
+          "width": 0.1547,
+          "x": 0.6869,
+          "y": 0.2933
+        },
+        "props": {
+          "params": {
+            "roomLabel": 1503
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Incubator 15"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.3109,
+          "y": 0.5223
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B2_1500_INC0015_T_01",
+            "invertDisplay": true,
+            "tagFolder": [
+              "INC"
+            ],
+            "tagName": [
+              "B2_1500_INC0015_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Incubator 16"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.3105,
+          "y": 0.5851
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B2_1500_INC0016_T_01",
+            "invertDisplay": true,
+            "tagFolder": [
+              "INC"
+            ],
+            "tagName": [
+              "B2_1500_INC0016_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Incubator 34"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.5318,
+          "y": 0.4568
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B2_1500_INC0034_T_01",
+            "invertDisplay": false,
+            "tagFolder": [
+              "INC"
+            ],
+            "tagName": [
+              "B2_1500_INC0034_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Incubator 33"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.5317,
+          "y": 0.5213
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B2_1500_INC0033_T_01",
+            "invertDisplay": false,
+            "tagFolder": [
+              "INC"
+            ],
+            "tagName": [
+              "B2_1500_INC0033_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Incubator 19"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.5313,
+          "y": 0.5841
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B2_1500_INC0019_T_01",
+            "invertDisplay": false,
+            "tagFolder": [
+              "INC"
+            ],
+            "tagName": [
+              "B2_1500_INC0019_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "1503 Temp"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.687,
+          "y": 0.3037
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "Room 1503 Ambient Temperature",
+            "invertDisplay": false,
+            "tagFolder": [
+              "RM TEMP"
+            ],
+            "tagName": [
+              "B2_1503_RM_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "1503 Hum"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.6869,
+          "y": 0.3969
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B2_1503_RM_H_01",
+            "invertDisplay": false,
+            "tagFolder": [
+              "RM HUM"
+            ],
+            "tagName": [
+              "B2_1503_RM_H_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": 0.5083,
+      "y": -0.7796
+    },
+    "props": {
+      "aspectRatio": "1920:1080",
+      "mode": "percent",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

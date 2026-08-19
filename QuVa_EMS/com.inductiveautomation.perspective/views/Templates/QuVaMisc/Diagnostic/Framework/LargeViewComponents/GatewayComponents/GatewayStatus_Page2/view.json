@@ -1,0 +1,565 @@
+{
+  "custom": {},
+  "params": {
+    "BackupGateway": "vmquvbnbusp01-Backup",
+    "PrimaryGateway": "vmquvbnbusp01-Master"
+  },
+  "propConfig": {
+    "params.BackupGateway": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.PrimaryGateway": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 221,
+      "width": 807
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Spacing"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "300px"
+                },
+                "props": {
+                  "text": "Gateway Name"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "220px"
+                },
+                "props": {
+                  "text": "Status"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_1"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "props": {
+                  "text": "Active Time"
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Header"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 5
+            },
+            "props": {
+              "alignItems": "flex-end",
+              "style": {
+                "classes": "Text/MediumText",
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "300px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.PrimaryGateway"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "alignVertical": "top"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_1"
+                },
+                "position": {
+                  "basis": "220px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[System]Gateway/Redundancy/IsMaster"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value \u003d\u003d True:\n\t\treturn \"Connected\"\n\telse:\n\t\treturn \"Not Connected\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "alignVertical": "top"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_2"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[System]Gateway/UptimeSeconds"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "if({[System]Gateway/Redundancy/IsMaster}, numberFormat({value}/60, \"#0.0\") + \"min\", \"N/A\")",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "alignVertical": "top"
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "70px"
+            },
+            "props": {
+              "alignItems": "center",
+              "style": {
+                "fontWeight": "normal"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "300px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.BackupGateway"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "alignVertical": "top"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_1"
+                },
+                "position": {
+                  "basis": "220px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[System]Gateway/Redundancy/Connection/IsConnected"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value \u003d\u003d True:\n\t\treturn \"Connected\"\n\telif value \u003d\u003d False and system.tag.readBlocking([\u0027[System]Gateway/Redundancy/IsMaster\u0027])[0].value \u003d\u003d True:\n\t\treturn \"Not Connected\"\n\telif value \u003d\u003d False and system.tag.readBlocking([\u0027[System]Gateway/Redundancy/IsActive\u0027])[0].value \u003d\u003d True:\n\t\treturn \"Connected\"\n\telse:\n\t\treturn \"Not Connected\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "alignVertical": "top"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_2"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[System]Gateway/UptimeSeconds"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "numberFormat(dateDiff({[System]Gateway/CurrentDateTime}, {[System]Gateway/Gateway Network/_0:2:Ignition-vmquvbnbusp01/LastComm}, \"minute\"), \"#0.0\") + \"min\"",
+                          "type": "expression"
+                        },
+                        {
+                          "expression": "if(!{[System]Gateway/Redundancy/IsMaster}, False, \"N/A\")",
+                          "type": "expression"
+                        },
+                        {
+                          "code": "\tendTime \u003dsystem.date.now()\n\tstartTime \u003d system.date.addWeeks(endTime, -2)\n\t\n\tif value \u003d\u003d False:\n\t\t#lastComm \u003d system.tag.queryTagHistory([\"[System]Gateway/Gateway Network/_0:2:Ignition-vmquvbnbusp01/LastComm\"], startDate\u003dstartTime, endDate\u003dendTime, returnSize \u003d 1, aggregationMode \u003d \"Maximum\")\n\t\tlastComm \u003d system.tag.queryTagHistory([\"[default]PrimaryLastCommRef\"], startDate\u003dstartTime, endDate\u003dendTime, returnSize \u003d 1, aggregationMode \u003d \"Maximum\")\n\t\treturn str(system.date.minutesBetween(system.dataset.toPyDataSet(lastComm)[0][1], system.tag.readBlocking([\u0027[System]Gateway/CurrentDateTime\u0027])[0].value)) + \"min\"\n\n\telse: \n\t\treturn \"N/A\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "alignVertical": "top"
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_1"
+            },
+            "position": {
+              "basis": "70px"
+            },
+            "props": {
+              "alignItems": "center",
+              "style": {
+                "fontWeight": "normal"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "150px"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "Text/MediumText",
+            "marginLeft": "30px",
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Spacing"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "250px"
+                },
+                "props": {
+                  "text": "Redundancy Status:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "150px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "direct",
+                        "tagPath": "[System]Gateway/Redundancy/Connection/IsConnected"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tif value \u003d\u003d True:\n\t\treturn \"Active\"\n\telif value \u003d\u003d False:\n\t\treturn \"Not Connected\"",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "fontWeight": "normal"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Header"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "props": {
+              "alignItems": "flex-end"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Spacing"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "250px"
+                },
+                "props": {
+                  "text": "Master Gateway:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "295px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.PrimaryGateway"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "fontWeight": "normal"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Header_0"
+            },
+            "position": {
+              "basis": "70px",
+              "grow": 1
+            },
+            "props": {
+              "alignItems": "center"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Spacing"
+                },
+                "position": {
+                  "basis": "30px",
+                  "shrink": 0
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "250px"
+                },
+                "props": {
+                  "text": "Backup Gateway:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "295px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.BackupGateway"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "fontWeight": "normal"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Header_1"
+            },
+            "position": {
+              "basis": "70px",
+              "grow": 1
+            },
+            "props": {
+              "alignItems": "flex-start"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "15px",
+              "shrink": 0
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "200px"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "classes": "Text/MediumText",
+            "marginLeft": "30px",
+            "textAlign": "left"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

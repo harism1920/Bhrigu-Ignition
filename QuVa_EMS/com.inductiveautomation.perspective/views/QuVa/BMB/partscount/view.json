@@ -1,0 +1,74 @@
+{
+  "custom": {
+    "parts": null
+  },
+  "params": {
+    "value": {
+      "LotNum": "value",
+      "endTime": "value",
+      "startTime": "value"
+    }
+  },
+  "propConfig": {
+    "custom.parts": {
+      "binding": {
+        "config": {
+          "path": "view.params.value.LotNum"
+        },
+        "transforms": [
+          {
+            "code": "\t\n\tlotNumTag \u003d value\n\t\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\ttotalGoodTag \u003d value[\"totalGoodTag\"]\n\ttotalRejectsTag \u003d value[\"totalRejectsTag\"]\n\tpurgedPartsTag \u003d value[\"totalPurgedTag\"]\n\tsyringeRejectTag \u003d value[\"syringeRejectTag\"]\n\tvisionRejectTag \u003d value[\"visionRejectTag\"]\n\tcapRejectTag \u003d value[\"capRejectTag\"]\n\t\n\tstartDate \u003d self.params.value.startTime\n\tendDate \u003d self.params.value.endTime\n\t\n\t\n\t\n\treturn SFM.getPartsCount(lotNumTag, totalPartsTag, totalGoodTag, totalRejectsTag, purgedPartsTag, syringeRejectTag, visionRejectTag, capRejectTag, endTimes)\n\t\n\t\n\n",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 594,
+      "width": 1081
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Table"
+        },
+        "position": {
+          "basis": "400px"
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "config": {
+                "path": "view.params.value.lotNumber"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "pager": {
+            "bottom": false
+          }
+        },
+        "type": "ia.display.table"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

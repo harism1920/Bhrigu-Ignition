@@ -1,0 +1,226 @@
+{
+  "custom": {
+    "LO": 40,
+    "LOLO": 20
+  },
+  "params": {
+    "tagFolder": "RM TEMP",
+    "tagName": "SL_WAP_130_AMB_TEMP02",
+    "tagProvider": "jso-quv-sl-ems-edge-01"
+  },
+  "propConfig": {
+    "custom.LO": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider}",
+            "2": "{view.params.tagFolder}",
+            "3": "{view.params.tagName}"
+          },
+          "tagPath": "[{1}]{2}/{3}/BatteryLevel/Alarms/LO.SetpointA"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.LOLO": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider}",
+            "2": "{view.params.tagFolder}",
+            "3": "{view.params.tagName}"
+          },
+          "tagPath": "[{1}]{2}/{3}/BatteryLevel/Alarms/LOLO.SetpointA"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.tagFolder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 171,
+      "width": 120
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "FlexContainer_1"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "position.basis": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagProvider}",
+                  "2": "{view.params.tagFolder}",
+                  "3": "{view.params.tagName}"
+                },
+                "tagPath": "[{1}]{2}/{3}/BatteryLevel"
+              },
+              "transforms": [
+                {
+                  "expression": "100-{value}+\"%\"",
+                  "type": "expression"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "position.basis": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagProvider}",
+                  "2": "{view.params.tagFolder}",
+                  "3": "{view.params.tagName}"
+                },
+                "tagPath": "[{1}]{2}/{3}/BatteryLevel"
+              },
+              "transforms": [
+                {
+                  "expression": "{value}+\"%\"",
+                  "type": "expression"
+                }
+              ],
+              "type": "tag"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.tagProvider}",
+                  "2": "{view.params.tagFolder}",
+                  "3": "{view.params.tagName}"
+                },
+                "tagPath": "[{1}]{2}/{3}/BatteryLevel"
+              },
+              "transforms": [
+                {
+                  "fallback": "#FFFFFF",
+                  "inputType": "range",
+                  "mappings": [
+                    {
+                      "input": {
+                        "max": 20,
+                        "min": 0
+                      },
+                      "output": "#FF0000"
+                    },
+                    {
+                      "input": {
+                        "exclusiveMin": true,
+                        "max": 40,
+                        "min": 20
+                      },
+                      "output": "#FFFF47"
+                    }
+                  ],
+                  "outputType": "color",
+                  "type": "map"
+                }
+              ],
+              "type": "tag"
+            }
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "props.style.borderColor": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "1": "{view.params.tagProvider}",
+              "2": "{view.params.tagFolder}",
+              "3": "{view.params.tagName}"
+            },
+            "tagPath": "[{1}]{2}/{3}/BatteryLevel"
+          },
+          "transforms": [
+            {
+              "fallback": "#FFFFFF",
+              "inputType": "range",
+              "mappings": [
+                {
+                  "input": {
+                    "max": 20,
+                    "min": 0
+                  },
+                  "output": "#FF0000"
+                },
+                {
+                  "input": {
+                    "exclusiveMin": true,
+                    "max": 40,
+                    "min": 20
+                  },
+                  "output": "#FFFF47"
+                }
+              ],
+              "outputType": "color",
+              "type": "map"
+            }
+          ],
+          "type": "tag"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#000000AB",
+        "borderStyle": "solid",
+        "borderWidth": 2,
+        "color": "--neutral-10"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

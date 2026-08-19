@@ -1,0 +1,1241 @@
+{
+  "custom": {
+    "Cal_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Calibration Alert",
+    "Complete": true,
+    "Duration": "14:29:54",
+    "EndDate": {
+      "$": [
+        "ts",
+        192,
+        1780898770249
+      ],
+      "$ts": 1780898770249
+    },
+    "Flow_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Flow Alert",
+    "Laser_Current_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Laser Current Alert",
+    "Laser_Scatter_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Laser Scatter Alert",
+    "LotNumber": 30041370,
+    "Manual_EndDate": {
+      "$": [
+        "ts",
+        192,
+        1780898770249
+      ],
+      "$ts": 1780898770249
+    },
+    "Manual_StartDate": {
+      "$": [
+        "ts",
+        192,
+        1780898770249
+      ],
+      "$ts": 1780293970249
+    },
+    "PC_Alarm_Tag": "[USBMBEDGE02]PV_EnvironmentScreen_ParticulateCounter_InRange/NJ_SFM_0002_PV_EnvironmentScreen_ParticulateCounter_InRange/Present_Value",
+    "PC_Channel_01_Tag": "[USBMBEDGE02]ParticleCounter/NJ_SFM_0002_PV_PC_02",
+    "PC_Channel_04_Tag": "[USBMBEDGE02]ParticleCounter/NJ_SFM_0002_PV_PC_08",
+    "Service_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Service Alert",
+    "StartDate": {
+      "$": [
+        "ts",
+        192,
+        1780898770249
+      ],
+      "$ts": 1780293970249
+    },
+    "Threshold_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Threshold Alarm",
+    "reportSelection": "Auto"
+  },
+  "params": {},
+  "propConfig": {
+    "custom.Cal_Alarm_Tag": {
+      "persistent": true
+    },
+    "custom.Complete": {
+      "persistent": true
+    },
+    "custom.Duration": {
+      "persistent": true
+    },
+    "custom.EndDate": {
+      "binding": {
+        "config": {
+          "expression": "now(15000)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.Flow_Alarm_Tag": {
+      "persistent": true
+    },
+    "custom.Laser_Current_Alarm_Tag": {
+      "persistent": true
+    },
+    "custom.Laser_Scatter_Alarm_Tag": {
+      "persistent": true
+    },
+    "custom.LotNumber": {
+      "persistent": true
+    },
+    "custom.Manual_EndDate": {
+      "persistent": true
+    },
+    "custom.Manual_StartDate": {
+      "persistent": true
+    },
+    "custom.PC_Alarm_Tag": {
+      "persistent": true
+    },
+    "custom.PC_Channel_01_Tag": {
+      "persistent": true
+    },
+    "custom.PC_Channel_04_Tag": {
+      "persistent": true
+    },
+    "custom.Service_Alarm_Tag": {
+      "persistent": true
+    },
+    "custom.StartDate": {
+      "binding": {
+        "config": {
+          "expression": "dateArithmetic({view.custom.EndDate}, -7, \u0027days\u0027)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.Threshold_Alarm_Tag": {
+      "persistent": true
+    },
+    "custom.reportSelection": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 736,
+      "width": 1334
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_SFM"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "props": {
+              "style": {
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "Select SFM",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_SFM"
+            },
+            "position": {
+              "basis": "36px"
+            },
+            "propConfig": {
+              "props.value": {
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.view.custom.PC_Channel_01_Tag \u003d currentValue.value[\"PC_Channel_01_Tag\"]\n\tself.view.custom.PC_Channel_04_Tag \u003d currentValue.value[\"PC_Channel_04_Tag\"]\n\tself.view.custom.PC_Alarm_Tag \u003d currentValue.value[\"PC_Alarm_Tag\"]\n\tself.view.custom.Cal_Alarm_Tag \u003d currentValue.value[\"Cal_Alarm_Tag\"]\n\tself.view.custom.Flow_Alarm_Tag \u003d currentValue.value[\"Flow_Alarm_Tag\"]\n\tself.view.custom.Laser_Current_Alarm_Tag \u003d currentValue.value[\"Laser_Current_Alarm_Tag\"]\n\tself.view.custom.Laser_Scatter_Alarm_Tag \u003d currentValue.value[\"Laser_Scatter_Alarm_Tag\"]\n\tself.view.custom.Service_Alarm_Tag \u003d currentValue.value[\"Service_Alarm_Tag\"]\n\tself.view.custom.Threshold_Alarm_Tag \u003d currentValue.value[\"Threshold_Alarm_Tag\"]"
+                }
+              }
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "SFM01",
+                  "value": {
+                    "Cal_Alarm_Tag": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/NJ_SFM_0001 Calibration Alert",
+                    "Flow_Alarm_Tag": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/NJ_SFM_0001 Flow Alert",
+                    "Laser_Current_Alarm_Tag": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/NJ_SFM_0001 Laser Current Alert",
+                    "Laser_Scatter_Alarm_Tag": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/NJ_SFM_0001 Laser Scatter Alert",
+                    "PC_Alarm_Tag": "[USBMBEDGE01]PV_EnvironmentScreen_ParticulateCounter_InRange/NJ_SFM_0001_PV_EnvironmentScreen_ParticulateCounter_InRange/Present_Value",
+                    "PC_Channel_01_Tag": "[USBMBEDGE01]ParticleCounter/NJ_SFM_0001_PV_PC_02",
+                    "PC_Channel_04_Tag": "[USBMBEDGE01]ParticleCounter/NJ_SFM_0001_PV_PC_08",
+                    "Service_Alarm_Tag": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/NJ_SFM_0001 Service Alert",
+                    "Threshold_Alarm_Tag": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/NJ_SFM_0001 Threshold Alarm",
+                    "batchTag": "[USBMBEDGE01]NJ_SFM_0001_PROD_BatchRunning",
+                    "lotNumTag": "[USBMBEDGE01]PROD_Setup_LOT_Number/NJ_SFM_0001_PROD_Setup_LOT_Number/Present_Value"
+                  }
+                },
+                {
+                  "label": "SFM02",
+                  "value": {
+                    "Cal_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Calibration Alert",
+                    "Flow_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Flow Alert",
+                    "Laser_Current_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Laser Current Alert",
+                    "Laser_Scatter_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Laser Scatter Alert",
+                    "PC_Alarm_Tag": "[USBMBEDGE02]PV_EnvironmentScreen_ParticulateCounter_InRange/NJ_SFM_0002_PV_EnvironmentScreen_ParticulateCounter_InRange/Present_Value",
+                    "PC_Channel_01_Tag": "[USBMBEDGE02]ParticleCounter/NJ_SFM_0002_PV_PC_02",
+                    "PC_Channel_04_Tag": "[USBMBEDGE02]ParticleCounter/NJ_SFM_0002_PV_PC_08",
+                    "Service_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Service Alert",
+                    "Threshold_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Threshold Alarm",
+                    "batchTag": "[USBMBEDGE02]NJ_SFM_0002_PROD_BatchRunning",
+                    "lotNumTag": "[USBMBEDGE02]PROD_Setup_LOT_Number/NJ_SFM_0002_PROD_Setup_LOT_Number/Present_Value"
+                  }
+                },
+                {
+                  "label": "SFM03",
+                  "value": {
+                    "Cal_Alarm_Tag": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/NJ_SFM_0003 Calibration Alert",
+                    "Flow_Alarm_Tag": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/NJ_SFM_0003 Flow Alert",
+                    "Laser_Current_Alarm_Tag": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/NJ_SFM_0003 Laser Current Alert",
+                    "Laser_Scatter_Alarm_Tag": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/NJ_SFM_0003 Laser Scatter Alert",
+                    "PC_Alarm_Tag": "[USBMBEDGE03]PV_EnvironmentScreen_ParticulateCounter_InRange/NJ_SFM_0003_PV_EnvironmentScreen_ParticulateCounter_InRange/Present_Value",
+                    "PC_Channel_01_Tag": "[USBMBEDGE03]ParticleCounter/NJ_SFM_0003_PV_PC_02",
+                    "PC_Channel_04_Tag": "[USBMBEDGE03]ParticleCounter/NJ_SFM_0003_PV_PC_08",
+                    "Service_Alarm_Tag": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/NJ_SFM_0003 Service Alert",
+                    "Threshold_Alarm_Tag": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/NJ_SFM_0003 Threshold Alarm",
+                    "batchTag": "[USBMBEDGE03]NJ_SFM_0003_PROD_BatchRunning",
+                    "lotNumTag": "[USBMBEDGE03]PROD_Setup_LOT_Number/NJ_SFM_0003_PROD_Setup_LOT_Number/Present_Value"
+                  }
+                }
+              ],
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 5
+              },
+              "value": {
+                "Cal_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Calibration Alert",
+                "Flow_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Flow Alert",
+                "Laser_Current_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Laser Current Alert",
+                "Laser_Scatter_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Laser Scatter Alert",
+                "PC_Alarm_Tag": "[USBMBEDGE02]PV_EnvironmentScreen_ParticulateCounter_InRange/NJ_SFM_0002_PV_EnvironmentScreen_ParticulateCounter_InRange/Present_Value",
+                "PC_Channel_01_Tag": "[USBMBEDGE02]ParticleCounter/NJ_SFM_0002_PV_PC_02",
+                "PC_Channel_04_Tag": "[USBMBEDGE02]ParticleCounter/NJ_SFM_0002_PV_PC_08",
+                "Service_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Service Alert",
+                "Threshold_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002 Threshold Alarm",
+                "batchTag": "[USBMBEDGE02]NJ_SFM_0002_PROD_BatchRunning",
+                "lotNumTag": "[USBMBEDGE02]PROD_Setup_LOT_Number/NJ_SFM_0002_PROD_Setup_LOT_Number/Present_Value"
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "Label_LotNum"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.reportSelection}\u003d\"Manual\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold",
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "Batch/Lot Number"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "TextField_LotNumber"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.reportSelection}\u003d\"Manual\""
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.text": {
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tselection \u003d self.getSibling(\"RadioGroup_Auto_Man\").props.value\n\tif selection \u003d\u003d \"Manual\":\n\t\tself.view.custom.LotNumber \u003d currentValue.value"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "30041370"
+            },
+            "type": "ia.input.text-field"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_BatchList"
+                },
+                "position": {
+                  "basis": "113px"
+                },
+                "props": {
+                  "style": {
+                    "margin": 5,
+                    "padding": 5
+                  },
+                  "text": "Report Type",
+                  "textStyle": {
+                    "fontFamily": "Roboto",
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "RadioGroup_Auto_Man"
+                },
+                "position": {
+                  "basis": "219px"
+                },
+                "propConfig": {
+                  "props.value": {
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.reportSelection \u003d currentValue.value"
+                    }
+                  }
+                },
+                "props": {
+                  "radios": [
+                    {
+                      "selected": true,
+                      "text": "Auto",
+                      "value": "Auto"
+                    },
+                    {
+                      "selected": false,
+                      "text": "Manual",
+                      "value": "Manual"
+                    }
+                  ],
+                  "value": "Auto"
+                },
+                "type": "ia.input.radio-group"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_StartDate"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Start Date",
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "DateTimeInput_StartDate"
+                },
+                "position": {
+                  "basis": "32px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "expression": "dateArithmetic(now(1800000), -7, \u0027days\u0027)"
+                      },
+                      "type": "expr"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.Manual_StartDate \u003d self.props.value"
+                    }
+                  }
+                },
+                "props": {
+                  "format": "YYYY-MM-DD HH:mm:ss",
+                  "formattedValue": "2026-06-01 06:06:10",
+                  "style": {
+                    "borderBottomLeftRadius": 5,
+                    "borderBottomRightRadius": 5,
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": 5,
+                    "borderTopRightRadius": 5,
+                    "margin": 5,
+                    "padding": 5
+                  }
+                },
+                "type": "ia.input.date-time-input"
+              },
+              {
+                "meta": {
+                  "name": "Label_EndDate"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "End Date",
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "DateTimeInput_EndDate"
+                },
+                "position": {
+                  "basis": "32px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "expression": "now(1800000)"
+                      },
+                      "type": "expr"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.Manual_EndDate \u003d self.props.value"
+                    }
+                  }
+                },
+                "props": {
+                  "format": "YYYY-MM-DD HH:mm:ss",
+                  "formattedValue": "2026-06-08 06:06:10",
+                  "style": {
+                    "borderBottomLeftRadius": 5,
+                    "borderBottomRightRadius": 5,
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": 5,
+                    "borderTopRightRadius": 5,
+                    "margin": 5,
+                    "padding": 5
+                  }
+                },
+                "type": "ia.input.date-time-input"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_Dates"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Label_BatchList"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{../RadioGroup_Auto_Man.props.value}\u003d\"Auto\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "Batches",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Table"
+            },
+            "position": {
+              "basis": "480px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.custom.reportSelection}\u003d\"Auto\""
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "../Dropdown_SFM.props.value"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\tstartDate \u003d self.parent.getChild(\"FlexContainer_Dates\").getChild(\"DateTimeInput_StartDate\").props.value\n\tendDate \u003d self.parent.getChild(\"FlexContainer_Dates\").getChild(\"DateTimeInput_EndDate\").props.value\n\treturn SFM.getBatchData(batchTag, lotNumTag, startDate, endDate)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.selection.data": {
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tif currentValue.value:\n\t\tself.view.custom.LotNumber \u003d self.props.selection.data[0].LotNum\n\t\tstartTime \u003d system.date.fromMillis(self.props.selection.data[0].StartTime)\n\t\tself.view.custom.StartDate \u003d startTime\n\t\ttry:\n\t\t\tendTime \u003d system.date.fromMillis(self.props.selection.data[0].EndTime)\n\t\texcept:\n\t\t\tendTime \u003d system.date.now()\n\t\tself.view.custom.EndDate \u003d endTime\n\t\tself.view.custom.Duration \u003d self.props.selection.data[0].Duration\n\t\tself.view.custom.Complete \u003d self.props.selection.data[0].Complete"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "LotNum",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Lot Number"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "none",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 130
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "StartTime",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Start Time"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 160
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "EndTime",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "End Time"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 160
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Duration",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Duration (hh:mm:ss)"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 120
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Complete",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Complete"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 90
+                }
+              ],
+              "pager": {
+                "bottom": false,
+                "initialOption": 100
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 5
+              }
+            },
+            "type": "ia.display.table"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "spacer"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tbatchTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.batchTag\n\tlotNumTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.lotNumTag\n\tstartDate \u003d self.view.custom.Manual_StartDate\n\tendDate \u003d self.view.custom.Manual_EndDate\n\tself.parent.parent.getChild(\"Table\").props.data \u003d SFM.getBatchData(batchTag, lotNumTag, startDate, endDate)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_Refresh"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.reportSelection}\u003d\"Auto\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "margin": 5,
+                    "padding": 5
+                  },
+                  "text": "Refresh"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\treportType \u003d self.view.custom.reportSelection\n\tif reportType \u003d\u003d \"Auto\":\n\t\tstartTime \u003d self.view.custom.StartDate\n\t\tendTime \u003d self.view.custom.EndDate\n\t\tduration \u003d self.view.custom.Duration\n\t\tlotNum \u003d self.view.custom.LotNumber\n\t\tcomplete \u003d self.view.custom.Complete\n\telse:\n\t\tstartTime \u003d self.view.custom.Manual_StartDate\n\t\tendTime \u003d self.view.custom.Manual_EndDate\n\t\tduration \u003d SFM.convert_seconds(system.date.secondsBetween(startTime, endTime))\n\t\tlotNum \u003d self.parent.parent.getChild(\"TextField_LotNumber\").props.text\n\t\tcomplete \u003d None\n\t\n\tPC_Channel_01_Tag \u003d self.view.custom.PC_Channel_01_Tag\n\tPC_Channel_04_Tag \u003d self.view.custom.PC_Channel_04_Tag\n\tPC_Alarm_Tag \u003d self.view.custom.PC_Alarm_Tag\n\t\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.StartDate \u003d startTime\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.EndDate \u003d endTime\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.Duration \u003d duration\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.LotNumber \u003d lotNum\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.Complete \u003d complete\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.PC_Channel_01_Tag \u003d PC_Channel_01_Tag\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.PC_Channel_04_Tag \u003d PC_Channel_04_Tag\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.PC_Alarm_Tag \u003d PC_Alarm_Tag"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_Preview"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": "../Checkbox.props.selected"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "(isAuthorized(false,\"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_ADMIN\", \"Authenticated/Roles/JSATONE_VIEW_ONLY\",\"Authenticated/Roles/JSATONE_KIOSK\")) \u003d True",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "margin": 5,
+                    "padding": 5
+                  },
+                  "text": "Preview"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "meta": {
+                  "name": "spacer_0"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#000000",
+                    "fontWeight": "normal"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_Buttons"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_Menu"
+        },
+        "position": {
+          "basis": "300px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ReportViewer"
+            },
+            "position": {
+              "basis": "450px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.timeZoneId": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.timeZoneId"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.userName": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.auth.user.userName"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "page": 1,
+              "pageCount": 10,
+              "params": {
+                "Complete": null,
+                "Duration": "7 days, 23:59:00",
+                "EndDate": {
+                  "$": [
+                    "ts",
+                    192,
+                    1729285823790
+                  ],
+                  "$ts": 1728446340000
+                },
+                "LotNumber": "30041370",
+                "PC_Alarm_Tag": "[USBMBEDGE02]PV_EnvironmentScreen_ParticulateCounter_InRange/NJ_SFM_0002_PV_EnvironmentScreen_ParticulateCounter_InRange/Present_Value",
+                "PC_Channel_01_Tag": "[USBMBEDGE02]ParticleCounter/NJ_SFM_0002_PV_PC_02",
+                "PC_Channel_04_Tag": "[USBMBEDGE02]ParticleCounter/NJ_SFM_0002_PV_PC_08",
+                "StartDate": {
+                  "$": [
+                    "ts",
+                    192,
+                    1729285823790
+                  ],
+                  "$ts": 1727755200000
+                }
+              },
+              "source": "SFM",
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 5
+              },
+              "zoomLevel": 100
+            },
+            "type": "ia.reporting.report-viewer"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_Report"
+        },
+        "position": {
+          "basis": "250px",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

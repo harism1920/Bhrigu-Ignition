@@ -1,0 +1,479 @@
+{
+  "custom": {
+    "Manual_EndDate": {
+      "$": [
+        "ts",
+        192,
+        1779733929316
+      ],
+      "$ts": 1779733929316
+    },
+    "Manual_StartDate": {
+      "$": [
+        "ts",
+        192,
+        1779733929316
+      ],
+      "$ts": 1779129129316
+    }
+  },
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 736,
+      "width": 1334
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_SFM"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "props": {
+              "style": {
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "Select Plumat",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_SFM"
+            },
+            "position": {
+              "basis": "35px"
+            },
+            "propConfig": {
+              "props.multiSelect": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.value[0]"
+                  },
+                  "enabled": false,
+                  "transforms": [
+                    {
+                      "code": "\tif len(value) \u003d\u003d 14:\n\t\treturn False\n\telse:\n\t\treturn True",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "Plumat 2578",
+                  "value": "[JSOQUVBMBSRV01]FILL/PLUMAT_2578/batch_no"
+                },
+                {
+                  "label": "Plumat 2579",
+                  "value": "[JSOQUVBMBSRV01]FILL/PLUMAT_2579/batch_no"
+                },
+                {
+                  "label": "Plumat 2580",
+                  "value": "[JSOQUVBMBSRV01]FILL/PLUMAT_2580/batch_no"
+                },
+                {
+                  "label": "Plumat 2581",
+                  "value": "[JSOQUVBMBSRV01]FILL/PLUMAT_2581/batch_no"
+                },
+                {
+                  "label": "Plumat 2652",
+                  "value": "[JSOQUVBMBSRV01]FILL/PLUMAT_2652/batch_no"
+                },
+                {
+                  "label": "Plumat 2665",
+                  "value": "[JSOQUVBMBSRV01]FILL/PLUMAT_2665/batch_no"
+                }
+              ],
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 5
+              },
+              "value": "[JSOQUVBMBSRV01]FILL/PLUMAT_2578/batch_no"
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_StartDate"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Start Date",
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "DateTimeInput_StartDate"
+                },
+                "position": {
+                  "basis": "32px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "expression": "dateArithmetic(now(1800000), -7, \u0027days\u0027)"
+                      },
+                      "type": "expr"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.Manual_StartDate \u003d self.props.value"
+                    }
+                  }
+                },
+                "props": {
+                  "format": "YYYY-MM-DD HH:mm:ss",
+                  "formattedValue": "2026-05-18 18:32:09",
+                  "style": {
+                    "borderStyle": "none"
+                  }
+                },
+                "type": "ia.input.date-time-input"
+              },
+              {
+                "meta": {
+                  "name": "Label_EndDate"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "End Date",
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "DateTimeInput_EndDate"
+                },
+                "position": {
+                  "basis": "32px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "expression": "now(1800000)"
+                      },
+                      "type": "expr"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.Manual_EndDate \u003d self.props.value"
+                    }
+                  }
+                },
+                "props": {
+                  "format": "YYYY-MM-DD HH:mm:ss",
+                  "formattedValue": "2026-05-25 18:32:09",
+                  "style": {
+                    "borderBottomLeftRadius": 5,
+                    "borderBottomRightRadius": 5,
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": 5,
+                    "borderTopRightRadius": 5
+                  }
+                },
+                "type": "ia.input.date-time-input"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_Dates"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Label_Batch"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "props": {
+              "style": {
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "Select Batch",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_Batch"
+            },
+            "position": {
+              "basis": "35px"
+            },
+            "propConfig": {
+              "props.multiSelect": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.value[0]"
+                  },
+                  "enabled": false,
+                  "transforms": [
+                    {
+                      "code": "\tif len(value) \u003d\u003d 14:\n\t\treturn False\n\telse:\n\t\treturn True",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "end": "{../FlexContainer_Dates/DateTimeInput_EndDate.props.value}",
+                      "plumat": "{../Dropdown_SFM.props.value}",
+                      "start": "{../FlexContainer_Dates/DateTimeInput_StartDate.props.value}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tplumat \u003d value[\u0027plumat\u0027]\n\tplumat_no \u003d plumat.split(\u0027/\u0027)[1].split(\u0027_\u0027)[1]\n\tstart \u003d value[\u0027start\u0027]\n\tend \u003d value[\u0027end\u0027]\n\t\n\targs \u003d [plumat_no, start, end]\n\tdata \u003d system.db.runPrepQuery(\"SELECT id, BatchID FROM plumatBatches WHERE PlumatNo \u003d ? AND Batch_start \u003e\u003d ? AND Batch_end \u003c\u003d ?\", args)\n\t\n\toptions \u003d [{\n        \"value\": {\"batchID\": row[\"BatchID\"], \"sqlid\": row[\"id\"]},\n        \"label\": str(row[\"BatchID\"])\n    } for row in data]\n    \n\treturn options",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "allowCustomOptions": true,
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 5
+              },
+              "value": {
+                "batchID": 30049417,
+                "sqlid": 284
+              },
+              "value_1": 30048230
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\t\n\tstartTime \u003d self.parent.parent.getChild(\"FlexContainer_Dates\").getChild(\"DateTimeInput_StartDate\").props.value\n\tendTime \u003d self.parent.parent.getChild(\"FlexContainer_Dates\").getChild(\"DateTimeInput_EndDate\").props.value\n\treportName \u003d \"Plumat Report\"\n\tplumatSelected \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value\t\t\t\t\t\n\tuser \u003d self.session.props.auth.user.userName\n\ttimeZone \u003d self.session.props.timeZoneId\n\tbatch_no \u003d self.parent.parent.getChild(\"Dropdown_Batch\").props.value.batchID\n\tsqlid \u003d self.parent.parent.getChild(\"Dropdown_Batch\").props.value.sqlid\n\t\n\tfrom datetime import datetime\n\ttime \u003d system.date.now()\n\t\n\tif plumatSelected is not None:\n\t\t\n\t\t#reportParameters \u003d {\u0027TagsSelected\u0027:tagsSelectedCorrected,\u0027FromGatewayServer\u0027:True,\u0027ReportName\u0027:reportName,\u0027StartDate\u0027:StartDate,\u0027EndDate\u0027:EndDate,\u0027CurrentUser\u0027:user, \u0027TimeZoneID\u0027:timeZone, \u0027ReportTimeStamp\u0027:currentTime}\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.StartDate \u003d startTime\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.EndDate \u003d endTime\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.TimeZoneID \u003d timeZone\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.CurrentUser \u003d user\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.ReportName \u003d reportName\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.batch_no_selected \u003d batch_no\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.sqlid \u003d sqlid\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.PlumatSelected \u003d plumatSelected\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.ReportTimeStamp \u003d time\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.FromGatewayServer \u003d False\n\telse:\n\t\tsystem.perspective.openPopup(\"myPopupId\",\u0027PopUps/ErrorMessage\u0027, params \u003d {\u0027errorMessage\u0027:\"Must select at least one (1) valid Plumat from dropdown.\"}, showCloseIcon \u003d True, resizable \u003d False)\n\t\n\t\n\t\n\t\n\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_Preview"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": "../Checkbox.props.selected"
+                      },
+                      "enabled": false,
+                      "transforms": [
+                        {
+                          "expression": "(isAuthorized(false,\"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_ADMIN\", \"Authenticated/Roles/JSATONE_VIEW_ONLY\",\"Authenticated/Roles/JSATONE_KIOSK\")) \u003d True",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "margin": 5,
+                    "padding": 5
+                  },
+                  "text": "Preview"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "meta": {
+                  "name": "spacer"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "spacer_0"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#000000",
+                    "fontWeight": "normal"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_Buttons"
+            },
+            "position": {
+              "basis": "94px",
+              "shrink": 0
+            },
+            "props": {
+              "alignItems": "center",
+              "direction": "column",
+              "justify": "space-evenly"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_Menu"
+        },
+        "position": {
+          "basis": "300px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ReportViewer"
+            },
+            "position": {
+              "basis": "450px",
+              "grow": 1
+            },
+            "props": {
+              "page": 1,
+              "pageCount": 2,
+              "params": {
+                "CurrentUser": "QVNBNB01",
+                "EndDate": {
+                  "$": [
+                    "ts",
+                    192,
+                    1767830830617
+                  ],
+                  "$ts": 1764978471000
+                },
+                "FromGatewayServer": false,
+                "PlumatSelected": "[JSOQUVBMBSRV01]FILL/PLUMAT_2578/batch_no",
+                "ReportName": "Plumat Report",
+                "ReportTimeStamp": {
+                  "$": [
+                    "ts",
+                    192,
+                    1767830830618
+                  ],
+                  "$ts": 1767830830616
+                },
+                "StartDate": {
+                  "$": [
+                    "ts",
+                    192,
+                    1767830830616
+                  ],
+                  "$ts": 1764719271000
+                },
+                "TimeZoneID": "America/New_York",
+                "batch_no_selected": 30049417,
+                "sqlid": 284
+              },
+              "source": "Plumat Report",
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 5
+              },
+              "zoomLevel": 100
+            },
+            "type": "ia.reporting.report-viewer"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_Report"
+        },
+        "position": {
+          "basis": "250px",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

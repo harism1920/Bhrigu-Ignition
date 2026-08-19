@@ -1,0 +1,2 @@
+SELECT * FROM Users
+ORDER BY firstName ASC

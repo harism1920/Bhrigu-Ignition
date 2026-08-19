@@ -1,0 +1,77 @@
+{
+  "custom": {
+    "OverlayPalette": "Primary"
+  },
+  "params": {
+    "Building": 1
+  },
+  "propConfig": {
+    "custom.OverlayPalette": {
+      "persistent": true
+    },
+    "params.Building": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 908,
+      "width": 1075
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "34px"
+        },
+        "propConfig": {
+          "props.params.ViewName": {
+            "binding": {
+              "config": {
+                "expression": "\"BUILDING \" + {view.params.Building} + \" FLOOR LAYOUT\""
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "path": "QuVa/Templates/EMS Header"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Floorplan"
+        },
+        "position": {
+          "align": "auto",
+          "basis": "100%",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.path": {
+            "binding": {
+              "config": {
+                "expression": "\"QuVa/BMB/EMS/Building \" + {view.params.Building} + \" Floorplan\""
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

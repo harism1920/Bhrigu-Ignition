@@ -1,0 +1,33 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "sqldb_quv_bnb_eus_01_prod_01",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "4470a76955961ff22678b4b18a0ba022e9ca13b90d93131be0feff3f754c41b4",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "QVNBNB01",
+      "timestamp": "2024-03-01T21:18:02Z"
+    }
+  }
+}

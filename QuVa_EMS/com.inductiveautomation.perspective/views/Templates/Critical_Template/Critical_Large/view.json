@@ -1,0 +1,254 @@
+{
+  "custom": {},
+  "params": {
+    "tagName": "PLUMAT_2581"
+  },
+  "propConfig": {
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 206,
+      "width": 207
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "TagName",
+                  "tooltip": {
+                    "enabled": true,
+                    "text": "See info"
+                  }
+                },
+                "position": {
+                  "height": 1,
+                  "width": 1
+                },
+                "props": {
+                  "style": {
+                    "fontSize": 16
+                  },
+                  "text": "Bag Dose Cycle Time",
+                  "textStyle": {
+                    "textAlign": "center",
+                    "whiteSpace": "nowrap"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "CoordinateContainer"
+            },
+            "position": {
+              "basis": "100%",
+              "grow": 1
+            },
+            "props": {
+              "mode": "percent",
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.coord"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "20%"
+        },
+        "props": {
+          "justify": "space-between",
+          "style": {
+            "borderStyle": "none",
+            "overflow": "visible",
+            "paddingRight": 0
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Gauge",
+              "tooltip": {
+                "text": "This guage is from 0.0% to 25.0%"
+              }
+            },
+            "position": {
+              "height": 1,
+              "width": 0.9957
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagName}"
+                    },
+                    "tagPath": "[JSOQUVBMBSRV01]FILL/{1}/Cycle_time"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}/1000",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "backgroundColor": "",
+              "innerAxis": {
+                "data": "secondaryValue",
+                "maxValue": 80,
+                "percentRadius": 85,
+                "show": false,
+                "width": 1
+              },
+              "outerAxis": {
+                "data": "value",
+                "maxValue": 60,
+                "percentRadius": 100,
+                "ranges": [
+                  {
+                    "color": "#77B6D8",
+                    "end": 10,
+                    "start": 0,
+                    "width": 10
+                  },
+                  {
+                    "color": "#6E94D7",
+                    "end": 30,
+                    "start": 10,
+                    "width": 15
+                  },
+                  {
+                    "color": "#7A6BD5",
+                    "end": 60,
+                    "start": 30,
+                    "width": 20
+                  }
+                ],
+                "show": true,
+                "width": 1
+              },
+              "style": {
+                "classes": [],
+                "fontSize": 12,
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.chart.gauge"
+          }
+        ],
+        "meta": {
+          "name": "Gauge"
+        },
+        "position": {
+          "basis": "65%"
+        },
+        "props": {
+          "mode": "percent",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Gauge_Value"
+            },
+            "position": {
+              "basis": "100%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagName}"
+                    },
+                    "tagPath": "[JSOQUVBMBSRV01]FILL/{1}/cycle_time_s"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn str((\"{0:.3f}\".format(value)))+\u0027 s\u0027  # Output: 2.580",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": 16,
+                "paddingBottom": 15
+              },
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_1"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "marginBottom": 5,
+            "overflow": "visible",
+            "paddingRight": 0
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-start",
+      "direction": "column",
+      "justify": "space-between",
+      "style": {
+        "borderBottomLeftRadius": 20,
+        "borderBottomRightRadius": 20,
+        "borderColor": "#000000",
+        "borderStyle": "solid",
+        "borderTopLeftRadius": 20,
+        "borderTopRightRadius": 20,
+        "borderWidth": 5,
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

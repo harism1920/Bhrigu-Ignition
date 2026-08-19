@@ -1,0 +1,162 @@
+{
+  "custom": {},
+  "params": {
+    "color": "#A8448C",
+    "tagName": "PLUMAT_2578"
+  },
+  "propConfig": {
+    "params.color": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 28,
+      "width": 411
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Progress"
+                },
+                "position": {
+                  "height": 1,
+                  "width": 1
+                },
+                "propConfig": {
+                  "props.bar.color": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.color"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.max": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "1": "{view.params.tagName}"
+                        },
+                        "tagPath": "[JSOQUVBMBSRV01]FILL/{1}/filling_volume"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "bar": {},
+                  "track": {
+                    "color": "#6F6F6F50",
+                    "style": {
+                      "borderColor": "#000000",
+                      "borderStyle": "solid",
+                      "borderWidth": 2
+                    }
+                  },
+                  "value": 2.5
+                },
+                "type": "ia.display.progress"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "height": 1,
+                  "width": 0.1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "1": "{view.params.tagName}"
+                        },
+                        "tagPath": "[JSOQUVBMBSRV01]FILL/{1}/filling_volume"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "\"Dosing Volume: \"+{value}+\" mL\"",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "backgroundColor": "#FFFFFF00",
+                    "borderStyle": "none",
+                    "classes": "Text/SmallText",
+                    "cursor": "pointer",
+                    "fontSize": 20,
+                    "marginLeft": "10px"
+                  },
+                  "textStyle": {
+                    "color": "#DADADA",
+                    "fontWeight": "bold",
+                    "textAlign": "left",
+                    "whiteSpace": "nowrap"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "CoordinateContainer"
+            },
+            "position": {
+              "basis": "100%",
+              "shrink": 0
+            },
+            "props": {
+              "mode": "percent",
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.container.coord"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "100%",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "overflow": "visible",
+            "padding": 5
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

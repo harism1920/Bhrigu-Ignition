@@ -1,0 +1,12 @@
+{
+  "base": {
+    "style": {
+      "borderLeftColor": "var(--neutral-60)",
+      "borderLeftStyle": "solid",
+      "borderLeftWidth": "1px",
+      "fontFamily": "Noto Sans",
+      "fontSize": "14px",
+      "lineHeight": "20px"
+    }
+  }
+}

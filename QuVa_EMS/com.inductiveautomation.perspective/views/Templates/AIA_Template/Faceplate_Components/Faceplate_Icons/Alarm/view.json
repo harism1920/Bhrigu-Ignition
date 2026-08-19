@@ -1,0 +1,152 @@
+{
+  "custom": {
+    "index": 0,
+    "tagFolder_value": "value",
+    "tagProvider_value": "value"
+  },
+  "params": {
+    "selectedTag": "value",
+    "tagFolder": [
+      "value"
+    ],
+    "tagName": [
+      "value"
+    ],
+    "tagProvider": [
+      "value"
+    ]
+  },
+  "propConfig": {
+    "custom.index": {
+      "binding": {
+        "config": {
+          "path": "view.params.selectedTag"
+        },
+        "transforms": [
+          {
+            "code": "\t\n\t# Get the index of the selected tag\n\ttagName \u003d self.params.tagName\n\tindex \u003d tagName.index(value)\n\t\n\treturn index",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.selectedTag": {
+      "binding": {
+        "config": {
+          "path": "view.params.selectedTag"
+        },
+        "type": "property"
+      }
+    },
+    "custom.tagFolder_value": {
+      "binding": {
+        "config": {
+          "path": "this.custom.index"
+        },
+        "transforms": [
+          {
+            "code": "\t\n\t# Get value of tagFolder array at that index\n\ttagFolder \u003d self.view.params.tagFolder\n\ttagFolder_value \u003d tagFolder[value]\n\t\t\n\treturn tagFolder_value\t",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.tagProvider_value": {
+      "binding": {
+        "config": {
+          "path": "this.custom.index"
+        },
+        "transforms": [
+          {
+            "code": "\t\n\t# Get value of tagProvider array at that index\n\ttagProvider \u003d self.view.params.tagProvider\n\ttagProvider_value \u003d tagProvider[value]\n\t\n\treturn tagProvider_value\t",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.selectedTag": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagFolder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 56,
+      "width": 99
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Notif Icon"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "path": "material/notifications"
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "meta": {
+          "name": "Dot Icon"
+        },
+        "position": {
+          "basis": "14px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.custom.tagProvider_value}",
+                  "2": "{view.custom.tagFolder_value}",
+                  "3": "{view.custom.selectedTag}"
+                },
+                "tagPath": "[{1}]{2}/{3}/Present_Value/Alarms/HasActive"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "color": "#FF3B3080",
+          "path": "material/lens",
+          "style": {
+            "classes": ""
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "center"
+    },
+    "type": "ia.container.flex"
+  }
+}

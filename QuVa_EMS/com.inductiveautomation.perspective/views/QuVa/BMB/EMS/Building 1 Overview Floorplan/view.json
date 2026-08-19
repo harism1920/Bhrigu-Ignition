@@ -1,0 +1,1730 @@
+{
+  "custom": {
+    "OverlayColorPalette": 10,
+    "alarmStatus": {
+      "BMB_B1_500": 1
+    },
+    "provider": "JSOQUVBMBSRV01"
+  },
+  "params": {
+    "BuildingNumber": 1
+  },
+  "propConfig": {
+    "custom.OverlayColorPalette": {
+      "persistent": true
+    },
+    "custom.alarmStatus": {
+      "binding": {
+        "config": {
+          "expression": "now(10000)"
+        },
+        "transforms": [
+          {
+            "code": "\tstates \u003d [\"ActiveAcked\", \"ActiveUnacked\"]\n\tsources \u003d [\"prov:JSOQUVBMBSRV01*\"]\n\tpaths \u003d [\"*B1_*\", \"*BL_BLDG1*\"]\n\talarms \u003d system.alarm.queryStatus(source\u003dsources, state\u003dstates, path\u003dpaths)\n\tactiveAlarmRooms \u003d {}\n\t\n\tif alarms.getDataset().getRowCount() \u003e 0:\n\t\tfor alarm in system.dataset.toPyDataSet(alarms.getDataset()):\n\t\t\t#parse the alarms for room number\n\t\t\t#add to room set if not in\n\t\t\t#update alarm priority if needed\n\t\t\t\n\t\t\ttagName \u003d alarm[\"source\"].split(\"tag:\")[1].split(\"/\")[len(alarm[\"source\"].split(\"tag:\")[1].split(\"/\"))-3]\n\t\t\troom \u003d system.dataset.toPyDataSet(system.db.runNamedQuery(\"alarmStatusTV\", {\"tagName\": tagName, \"buildingID\": self.params.BuildingNumber}))\n\t\t\t\n\t\t\tif len(room) \u003d\u003d 0:\n\t\t\t\tcontinue\n\t\t\t\n\t\t\troomNum \u003d room[0][\"roomNum\"]\n\t\t\t\n\t\t\tif \"to\" in roomNum.lower():\n\t\t\t\tfor i in roomNum.lower().split(\" to \"):\n\t\t\t\t\tif i not in activeAlarmRooms:\n\t\t\t\t\t\tactiveAlarmRooms[\"BMB_B\" + str(self.params.BuildingNumber) + \"_\" + i] \u003d alarm[\"priority\"]\n\t\t\t\t\telse:\n\t\t\t\t\t\tif alarm[\"priority\"] \u003e activeAlarmRooms[i]:\n\t\t\t\t\t\t\tactiveAlarmRooms[i] \u003d alarm[\"priority\"]\n\t\t\telse:\n\t\t\t\tif roomNum not in activeAlarmRooms:\n\t\t\t\t\tactiveAlarmRooms[\"BMB_B\" + str(self.params.BuildingNumber) + \"_\" + roomNum] \u003d alarm[\"priority\"]\n\t\t\t\telse:\n\t\t\t\t\tif alarm[\"priority\"] \u003e activeAlarmRooms[roomNum]:\n\t\t\t\t\t\tactiveAlarmRooms[roomNum] \u003d alarm[\"priority\"]\n\n\t\u0027\u0027\u0027for child in self.view.rootContainer.getChildren():\n\t\tif \"BMB_B\" + str(self.params.BuildingNumber) in child.meta.name:\n\t\t\tif child.meta.name in activeAlarmRooms.keys() and activeAlarmRooms[child.meta.name] \u003e child.custom.highestAlarmPriority:\n\t\t\t\tchild.meta.visible \u003d True\n\t\t\t\tchild.custom.highestAlarmPriority \u003d activeAlarmRooms[child.meta.name]\n\t\t\telif child.meta.name in activeAlarmRooms.keys() and activeAlarmRooms[child.meta.name] \u003d\u003d child.custom.highestAlarmPriority:\n\t\t\t\tchild.meta.visible \u003d True\n\t\t\t\tcontinue\n\t\t\telse:\n\t\t\t\tchild.meta.visible \u003d False\n\t\t\t\tchild.custom.highestAlarmPriority \u003d 0\u0027\u0027\u0027\n\t\t\t\n\treturn activeAlarmRooms",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.provider": {
+      "persistent": true
+    },
+    "params.BuildingNumber": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 948,
+      "width": 1200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Building 1 Floorplan"
+        },
+        "position": {
+          "height": 1,
+          "width": 1,
+          "x": 0.0025,
+          "y": -0.0101
+        },
+        "props": {
+          "fit": {
+            "mode": "fill"
+          },
+          "source": "/system/images/EMS/BMB/Floorplan/download.svg",
+          "tint": {
+            "color": ""
+          }
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "RM131"
+        },
+        "position": {
+          "height": 0.1403,
+          "width": 0.0768,
+          "x": 0.5688,
+          "y": 0.1656
+        },
+        "props": {
+          "params": {
+            "roomLabel": 131
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM131A"
+        },
+        "position": {
+          "height": 0.058,
+          "width": 0.0895,
+          "x": 0.573,
+          "y": 0.1034
+        },
+        "props": {
+          "params": {
+            "roomLabel": "131A"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM131B"
+        },
+        "position": {
+          "height": 0.0369,
+          "width": 0.0759,
+          "x": 0.5983,
+          "y": 0.1656
+        },
+        "props": {
+          "params": {
+            "roomLabel": "131B"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM170"
+        },
+        "position": {
+          "height": 0.0348,
+          "width": 0.1055,
+          "x": 0.5131,
+          "y": 0.7848
+        },
+        "props": {
+          "params": {
+            "roomLabel": 170
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM170A"
+        },
+        "position": {
+          "height": 0.0327,
+          "width": 0.0692,
+          "x": 0.633,
+          "y": 0.7849
+        },
+        "props": {
+          "params": {
+            "roomLabel": "170A"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM172"
+        },
+        "position": {
+          "height": 0.0316,
+          "rotate": {
+            "angle": "270deg"
+          },
+          "width": 0.0599,
+          "x": 0.5081,
+          "y": 0.7352
+        },
+        "props": {
+          "params": {
+            "roomLabel": 172
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM173"
+        },
+        "position": {
+          "height": 0.0654,
+          "width": 0.1173,
+          "x": 0.5544,
+          "y": 0.7162
+        },
+        "props": {
+          "params": {
+            "roomLabel": 173
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM200"
+        },
+        "position": {
+          "height": 0.0781,
+          "width": 0.0895,
+          "x": 0.5141,
+          "y": 0.432
+        },
+        "props": {
+          "params": {
+            "roomLabel": 200
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM300"
+        },
+        "position": {
+          "height": 0.0749,
+          "width": 0.0869,
+          "x": 0.5154,
+          "y": 0.3534
+        },
+        "props": {
+          "params": {
+            "roomLabel": 300
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM305"
+        },
+        "position": {
+          "height": 0.077,
+          "width": 0.0726,
+          "x": 0.4397,
+          "y": 0.3513
+        },
+        "props": {
+          "params": {
+            "roomLabel": 305
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM205"
+        },
+        "position": {
+          "height": 0.077,
+          "width": 0.0709,
+          "x": 0.4396,
+          "y": 0.4336
+        },
+        "props": {
+          "params": {
+            "roomLabel": 205
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM301"
+        },
+        "position": {
+          "height": 0.0359,
+          "width": 0.0298,
+          "x": 0.6496,
+          "y": 0.3524
+        },
+        "props": {
+          "params": {
+            "roomLabel": 301
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM302"
+        },
+        "position": {
+          "height": 0.038,
+          "width": 0.0324,
+          "x": 0.6452,
+          "y": 0.3901
+        },
+        "props": {
+          "params": {
+            "roomLabel": 302
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM303"
+        },
+        "position": {
+          "height": 0.0338,
+          "width": 0.0456,
+          "x": 0.6059,
+          "y": 0.3532
+        },
+        "props": {
+          "params": {
+            "roomLabel": 303
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM304"
+        },
+        "position": {
+          "height": 0.039,
+          "width": 0.0405,
+          "x": 0.6076,
+          "y": 0.3894
+        },
+        "props": {
+          "params": {
+            "roomLabel": 304
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM201"
+        },
+        "position": {
+          "height": 0.0316,
+          "width": 0.029,
+          "x": 0.6487,
+          "y": 0.481
+        },
+        "props": {
+          "params": {
+            "roomLabel": 201
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM202"
+        },
+        "position": {
+          "height": 0.0401,
+          "width": 0.0298,
+          "x": 0.6477,
+          "y": 0.4346
+        },
+        "props": {
+          "params": {
+            "roomLabel": 202
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM203"
+        },
+        "position": {
+          "height": 0.0327,
+          "width": 0.0439,
+          "x": 0.6077,
+          "y": 0.4798
+        },
+        "props": {
+          "params": {
+            "roomLabel": 203
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM204"
+        },
+        "position": {
+          "height": 0.0422,
+          "width": 0.043,
+          "x": 0.6069,
+          "y": 0.4335
+        },
+        "props": {
+          "params": {
+            "roomLabel": 204
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM403"
+        },
+        "position": {
+          "height": 0.1023,
+          "width": 0.1637,
+          "x": 0.0431,
+          "y": 0.7838
+        },
+        "props": {
+          "params": {
+            "roomLabel": 403
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM404"
+        },
+        "position": {
+          "height": 0.2078,
+          "width": 0.1637,
+          "x": 0.0431,
+          "y": 0.308
+        },
+        "props": {
+          "params": {
+            "roomLabel": 404
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM400"
+        },
+        "position": {
+          "height": 0.192,
+          "width": 0.0819,
+          "x": 0.043,
+          "y": 0.5231
+        },
+        "props": {
+          "params": {
+            "roomLabel": 400
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM401"
+        },
+        "position": {
+          "height": 0.039,
+          "rotate": {
+            "angle": 270
+          },
+          "width": 0.0489,
+          "x": 0.0861,
+          "y": 0.7303
+        },
+        "props": {
+          "params": {
+            "roomLabel": 401
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM402"
+        },
+        "position": {
+          "height": 0.0591,
+          "rotate": {
+            "angle": 0
+          },
+          "width": 0.0481,
+          "x": 0.0433,
+          "y": 0.7214
+        },
+        "props": {
+          "params": {
+            "roomLabel": 402
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM500"
+        },
+        "position": {
+          "height": 0.193,
+          "width": 0.0785,
+          "x": 0.1279,
+          "y": 0.5219
+        },
+        "props": {
+          "params": {
+            "roomLabel": 500
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM501"
+        },
+        "position": {
+          "height": 0.038,
+          "rotate": {
+            "angle": 270
+          },
+          "width": 0.0464,
+          "x": 0.121,
+          "y": 0.7314
+        },
+        "props": {
+          "params": {
+            "roomLabel": 501
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM502"
+        },
+        "position": {
+          "height": 0.0591,
+          "rotate": {
+            "angle": 0
+          },
+          "width": 0.0447,
+          "x": 0.163,
+          "y": 0.7213
+        },
+        "props": {
+          "params": {
+            "roomLabel": 502
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "visible": false
+        },
+        "position": {
+          "height": 0.1435,
+          "width": 0.0785,
+          "x": 0.5684,
+          "y": 0.1647
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 66.568045 99.293603",
+            "building": 1,
+            "d": "m 586.06822,154.50661 v 96.88117 h 64.16805 V 180.42547 H 619.7879 v -15.35001 h -9.31066 v -10.31721 z",
+            "name": "RM_131",
+            "transform": "translate(-584.86822,-153.29418)",
+            "zone": 3
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0412,
+          "width": 0.0391,
+          "x": 0.6092,
+          "y": 0.1649
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 32.608455 28.338928",
+            "building": 1,
+            "d": "m 586.06822,110.97299 h 80.02134 v 44.0369 h -46.05002 v 10.06557 h -9.81394 v -10.31721 h -24.40902",
+            "name": "RM_131B",
+            "transform": "translate(-584.60966,-109.77299)",
+            "zone": 3
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0854,
+          "width": 0.0981,
+          "x": 0.5689,
+          "y": 0.0985
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 82.679892 56.502472",
+            "building": 1,
+            "d": "m 586.06822,110.97299 h 80.02134 v 44.0369 h -46.05002 v 10.06557 h -9.81394 v -10.31721 h -24.40902 z\n",
+            "name": "RM_131A",
+            "transform": "translate(-584.60966,-109.77299)",
+            "zone": 3
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0422,
+          "width": 0.1319,
+          "x": 0.5096,
+          "y": 0.7809
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 111.65267 25.175801",
+            "building": 1,
+            "d": "m 535.94305,571.3523 v 22.7758 h 109.25267 v -22.7758 z",
+            "name": "RM_170",
+            "transform": "translate(-534.74305,-570.1523)",
+            "zone": 9
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "visible": false
+        },
+        "position": {
+          "height": 0.0402,
+          "width": 0.0365,
+          "x": 0.6392,
+          "y": 0.7803
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 30.86975 24.641991",
+            "building": 1,
+            "d": "m 645.19572,571.3523 h 28.46975 v 22.24199 h -28.46975 z",
+            "name": "RM_170A",
+            "transform": "translate(-643.99572,-570.1523)",
+            "zone": 9
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0836,
+          "width": 0.0286,
+          "x": 0.5236,
+          "y": 0.7068
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 24.64199 49.90889",
+            "building": 1,
+            "d": "m 547.68682,523.66547 h 22.24199 v 47.50889 h -22.24199 z",
+            "name": "RM_172",
+            "transform": "translate(-546.48682,-522.46547)",
+            "zone": 9
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0738,
+          "width": 0.1259,
+          "x": 0.5506,
+          "y": 0.7108
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 105.94962 49.834031",
+            "building": 1,
+            "d": "m 569.9633,571.09567 v -47.43403 h 103.54962 v 47.43403 z",
+            "name": "RM_173",
+            "transform": "translate(-568.7633,-522.46164)",
+            "zone": 9
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0847,
+          "width": 0.0964,
+          "x": 0.511,
+          "y": 0.4303
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 79.090399 57.560139",
+            "building": 1,
+            "d": "m 538.43416,333.80783 v 55.16014 h 76.6904 v -55.16014 z",
+            "name": "RM_200",
+            "transform": "translate(-537.23416,-332.60783)",
+            "zone": 7
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0836,
+          "width": 0.0938,
+          "x": 0.5125,
+          "y": 0.3495
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 79.090399 56.492531",
+            "building": 1,
+            "d": "m 538.43416,279.7153 v 54.09253 h 76.6904 V 279.7153 Z",
+            "name": "RM_300",
+            "transform": "translate(-537.23416,-278.5153)",
+            "zone": 7
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "visible": false
+        },
+        "position": {
+          "height": 0.0836,
+          "width": 0.0764,
+          "x": 0.4401,
+          "y": 0.4325
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 65.389319 57.919404",
+            "building": 1,
+            "d": "m 475.44483,388.96796 v -55.33807 h 62.98932 v 55.51601 z",
+            "name": "RM_205",
+            "transform": "translate(-474.24483,-332.42989)",
+            "zone": 7
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "visible": false
+        },
+        "position": {
+          "height": 0.0846,
+          "width": 0.0773,
+          "x": 0.4366,
+          "y": 0.3487
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 65.389319 56.673855",
+            "building": 1,
+            "d": "M 475.44483,333.98576 V 279.7153 h 62.98932 v 54.09252 z",
+            "name": "RM_305",
+            "transform": "translate(-474.24483,-278.5153)",
+            "zone": 7
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "visible": false
+        },
+        "position": {
+          "height": 0.039,
+          "rotate": {
+            "angle": 0
+          },
+          "width": 0.0252,
+          "x": 0.6523,
+          "y": 0.3489
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 19.12598 26.612124",
+            "building": 1,
+            "d": "m 657.11742,280.07117 v 24.02135 h 16.72598 v -24.19929 z",
+            "name": "RM_301",
+            "transform": "translate(-655.91742,-278.6804)",
+            "zone": 7
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "visible": false
+        },
+        "position": {
+          "height": 0.0488,
+          "width": 0.0269,
+          "x": 0.6491,
+          "y": 0.3852
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 22.6847 31.58149",
+            "building": 1,
+            "d": "m 653.5587,304.27046 h 20.2847 v 29.18149 h -20.2847 z",
+            "name": "RM_302",
+            "transform": "translate(-652.3587,-303.07046)",
+            "zone": 7
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0401,
+          "width": 0.0512,
+          "x": 0.6042,
+          "y": 0.3493
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 44.392878 27.138195",
+            "building": 1,
+            "d": "M 614.94662,279.89324 V 304.4484 H 656.9395 V 279.7153 Z",
+            "name": "RM_303",
+            "transform": "translate(-613.74662,-278.5102)",
+            "zone": 7
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0477,
+          "width": 0.0486,
+          "x": 0.6031,
+          "y": 0.3855
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 40.834159 31.75943",
+            "building": 1,
+            "d": "m 615.12456,333.45196 h 38.43416 v -29.35943 h -38.43416 z",
+            "name": "RM_304",
+            "transform": "translate(-613.92456,-302.89253)",
+            "zone": 7
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "visible": false
+        },
+        "position": {
+          "height": 0.038,
+          "width": 0.0234,
+          "x": 0.6527,
+          "y": 0.4773
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 19.491045 25.70961",
+            "building": 1,
+            "d": "m 656.58362,388.79003 h 17.08185 v -23.30961 h -16.90392 z",
+            "name": "RM_201",
+            "transform": "translate(-655.37442,-364.28042)",
+            "zone": 7
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "visible": false
+        },
+        "position": {
+          "height": 0.0499,
+          "width": 0.0269,
+          "x": 0.6492,
+          "y": 0.4302
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 22.32883 34.250531",
+            "building": 1,
+            "d": "m 653.73664,333.45195 v 31.85053 h 19.92883 v -31.85053 z",
+            "name": "RM_202",
+            "transform": "translate(-652.53664,-332.25195)",
+            "zone": 7
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.038,
+          "width": 0.0547,
+          "x": 0.6014,
+          "y": 0.4781
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 44.045997 26.24342",
+            "building": 1,
+            "d": "m 656.58363,389.32385 h -41.45907 v -23.84342 h 41.63701 z",
+            "name": "RM_203",
+            "transform": "translate(-613.92456,-364.28043)",
+            "zone": 7
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0499,
+          "width": 0.0477,
+          "x": 0.6043,
+          "y": 0.4295
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 40.834159 34.428471",
+            "building": 1,
+            "d": "m 615.12456,365.30249 h 38.43416 v -32.02847 h -38.43416 z",
+            "name": "RM_204",
+            "transform": "translate(-613.92456,-332.07402)",
+            "zone": 7
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "visible": false
+        },
+        "position": {
+          "height": 0.114,
+          "width": 0.1701,
+          "x": 0.0401,
+          "y": 0.7789
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 143.57182 74.243058",
+            "building": 1,
+            "d": "m 141.79881,569.83746 h 141.0439 v 71.84306 H 141.67299 Z",
+            "name": "RM_403",
+            "transform": "translate(-140.47089,-568.63746)",
+            "zone": 6
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "visible": false
+        },
+        "position": {
+          "height": 0.2223,
+          "width": 0.1884,
+          "x": 0.0324,
+          "y": 0.2974
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 145.99762 150.18576",
+            "building": 1,
+            "d": "m 141.79881,248.74557 h 70.33322 v -3.64878 h 24.2832 v 3.27132 h 48.81805 v 8.05246 h -2.39057 v 136.46198 h -141.2057 z",
+            "name": "RM_404",
+            "transform": "translate(-140.43566,-243.89679)",
+            "zone": 6
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.2009,
+          "width": 0.0885,
+          "x": 0.0403,
+          "y": 0.5178
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 74.464056 136.38576",
+            "building": 1,
+            "d": "m 141.63701,392.70463 h 72.06406 v 133.98576 h -72.06406 z",
+            "name": "RM_400",
+            "transform": "translate(-140.43701,-391.50463)",
+            "zone": 6
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0727,
+          "width": 0.0338,
+          "x": 0.0928,
+          "y": 0.7137
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 30.874759 45.10463",
+            "building": 1,
+            "d": "m 185.76512,526.69039 h 28.29182 v 42.70463 h -28.46975 z",
+            "name": "RM_401",
+            "transform": "translate(-184.38218,-525.49039)",
+            "zone": 6
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0665,
+          "width": 0.0565,
+          "x": 0.0396,
+          "y": 0.7174
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 46.350169 45.104622",
+            "building": 1,
+            "d": "m 141.81495,526.86833 h 43.95017 v 42.70462 h -43.95017 z",
+            "name": "RM_402",
+            "transform": "translate(-140.61495,-525.66833)",
+            "zone": 6
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.2009,
+          "width": 0.0851,
+          "x": 0.1263,
+          "y": 0.518
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 71.262808 136.02991",
+            "building": 1,
+            "d": "m 214.05694,392.88256 h 68.68327 v 133.6299 H 213.879 Z",
+            "name": "RM_500",
+            "transform": "translate(-212.6774,-391.68256)",
+            "zone": 6
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0684,
+          "width": 0.0346,
+          "x": 0.1268,
+          "y": 0.7164
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 30.691819 45.282559",
+            "building": 1,
+            "d": "m 213.879,526.69039 v 42.88256 h 28.29182 v -42.88256 z",
+            "name": "RM_501",
+            "transform": "translate(-212.679,-525.49039)",
+            "zone": 6
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "position": {
+          "height": 0.0673,
+          "width": 0.0521,
+          "x": 0.1602,
+          "y": 0.7157
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 42.796409 45.638432",
+            "building": 1,
+            "d": "m 242.52669,526.51246 h 40.21352 v 43.23843 h -40.39146 z",
+            "name": "RM_502",
+            "transform": "translate(-241.1438,-525.31246)",
+            "zone": 6
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "custom": {
+          "Building": 1,
+          "Zone": 3
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.navigate(view \u003d \u0027QuVa/BMB/EMS/Zone\u0027, params \u003d {\"Building\":self.custom.Building, \"Zone\":self.custom.Zone})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Zone 3 Navigation"
+        },
+        "position": {
+          "height": 0.2141,
+          "width": 0.2287,
+          "x": 0.5706,
+          "y": 0.0971
+        },
+        "props": {
+          "style": {
+            "borderStyle": "dotted",
+            "classes": "Alarms_RoomOutlines/Hover",
+            "fontSize": "calc(1.35*(1vh + 1vw)) ",
+            "transition": "color 0.4s"
+          },
+          "text": "Zone 3"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "Building": 1,
+          "Zone": 2
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.navigate(view \u003d \u0027QuVa/BMB/EMS/Zone\u0027, params \u003d {\"Building\":self.custom.Building, \"Zone\":self.custom.Zone})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Zone 2 Navigation"
+        },
+        "position": {
+          "height": 0.2068,
+          "width": 0.3553,
+          "x": 0.2135,
+          "y": 0.1002
+        },
+        "props": {
+          "style": {
+            "borderStyle": "dotted",
+            "classes": "Alarms_RoomOutlines/Hover",
+            "fontSize": "calc(1.35*(1vh + 1vw)) ",
+            "transition": "color 0.4s"
+          },
+          "text": "Zone 2"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "Building": 1,
+          "Zone": 6
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.navigate(view \u003d \u0027QuVa/BMB/EMS/Zone\u0027, params \u003d {\"Building\":self.custom.Building, \"Zone\":self.custom.Zone})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Zone 6 Navigation"
+        },
+        "position": {
+          "height": 0.5876,
+          "width": 0.3924,
+          "x": 0.0173,
+          "y": 0.3039
+        },
+        "props": {
+          "style": {
+            "borderStyle": "dotted",
+            "classes": "Alarms_RoomOutlines/Hover",
+            "fontSize": "calc(1.35*(1vh + 1vw)) ",
+            "transition": "color 0.4s"
+          },
+          "text": "Zone 6"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "Building": 1,
+          "Zone": 7
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.navigate(view \u003d \u0027QuVa/BMB/EMS/Zone\u0027, params \u003d {\"Building\":self.custom.Building, \"Zone\":self.custom.Zone})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Zone 7 Navigation"
+        },
+        "position": {
+          "height": 0.3281,
+          "width": 0.2861,
+          "x": 0.4119,
+          "y": 0.3114
+        },
+        "props": {
+          "style": {
+            "borderStyle": "dotted",
+            "classes": "Alarms_RoomOutlines/Hover",
+            "fontSize": "calc(1.35*(1vh + 1vw))",
+            "transition": "color 0.4s"
+          },
+          "text": "Zone 7"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "Building": 1,
+          "Zone": 9
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.navigate(view \u003d \u0027QuVa/BMB/EMS/Zone\u0027, params \u003d {\"Building\":self.custom.Building, \"Zone\":self.custom.Zone})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Zone 9 Navigation"
+        },
+        "position": {
+          "height": 0.2816,
+          "width": 0.2878,
+          "x": 0.4274,
+          "y": 0.551
+        },
+        "props": {
+          "style": {
+            "borderStyle": "dotted",
+            "classes": "Alarms_RoomOutlines/Hover",
+            "fontSize": "calc(1.35*(1vh + 1vw))",
+            "transition": "color 0.4s"
+          },
+          "text": "Zone 9"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "Building": 1,
+          "Zone": 8
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.navigate(view \u003d \u0027QuVa/BMB/EMS/Zone\u0027, params \u003d {\"Building\":self.custom.Building, \"Zone\":self.custom.Zone})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Zone 8 Navigation"
+        },
+        "position": {
+          "height": 0.2004,
+          "width": 0.2937,
+          "x": 0.7018,
+          "y": 0.3509
+        },
+        "props": {
+          "style": {
+            "borderStyle": "dotted",
+            "classes": "Alarms_RoomOutlines/Hover",
+            "fontSize": "calc(1.35*(1vh + 1vw)) ",
+            "transition": "color 0.4s"
+          },
+          "text": "Zone 8"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "Building": 1,
+          "Zone": 10
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.navigate(view \u003d \u0027QuVa/BMB/EMS/Zone\u0027, params \u003d {\"Building\":self.custom.Building, \"Zone\":self.custom.Zone})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Zone 10 Navigation"
+        },
+        "position": {
+          "height": 0.3681,
+          "width": 0.2945,
+          "x": 0.7018,
+          "y": 0.5574
+        },
+        "props": {
+          "style": {
+            "borderStyle": "dotted",
+            "classes": "Alarms_RoomOutlines/Hover",
+            "fontSize": "calc(1.35*(1vh + 1vw)) ",
+            "transition": "color 0.4s"
+          },
+          "text": "Zone 10"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "RM168",
+          "visible": false
+        },
+        "position": {
+          "height": 0.1466,
+          "width": 0.1935,
+          "x": 0.7999,
+          "y": 0.558
+        },
+        "props": {
+          "params": {
+            "roomLabel": 168
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateSmall"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "visible": false
+        },
+        "position": {
+          "height": 0.1456,
+          "width": 0.1944,
+          "x": 0.8005,
+          "y": 0.5581
+        },
+        "propConfig": {
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "this.props.params.name"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "box": "0 0 66.568045 99.293603",
+            "building": 1,
+            "d": "m 586.06822,154.50661 v 96.88117 h 64.16805 V 180.42547 H 619.7879 v -15.35001 h -9.31066 v -10.31721 z",
+            "name": "RM_168",
+            "transform": "translate(-584.86822,-153.29418)",
+            "zone": 10
+          },
+          "path": "QuVa/BMB/EMS/RoomOutline"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": -0.0156,
+      "y": 0
+    },
+    "props": {
+      "aspectRatio": "10:8",
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

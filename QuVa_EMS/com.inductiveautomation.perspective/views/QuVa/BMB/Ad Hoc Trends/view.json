@@ -1,0 +1,1239 @@
+{
+  "custom": {
+    "Duration": "14:29:54",
+    "EndDate": {
+      "$": [
+        "ts",
+        192,
+        1729285799941
+      ],
+      "$ts": 1727864399096
+    },
+    "LotNumber": 30041370,
+    "Manual_EndDate": {
+      "$": [
+        "ts",
+        192,
+        1736986328388
+      ],
+      "$ts": 1736986328388
+    },
+    "Manual_StartDate": {
+      "$": [
+        "ts",
+        192,
+        1736986328386
+      ],
+      "$ts": 1736381528386
+    },
+    "PC_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002_PV_EnvironmentScreen_ParticulateCounter_InRange",
+    "StartDate": {
+      "$": [
+        "ts",
+        192,
+        1729285799941
+      ],
+      "$ts": 1727812204976
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.Duration": {
+      "persistent": true
+    },
+    "custom.EndDate": {
+      "persistent": true
+    },
+    "custom.LotNumber": {
+      "persistent": true
+    },
+    "custom.Manual_EndDate": {
+      "persistent": true
+    },
+    "custom.Manual_StartDate": {
+      "persistent": true
+    },
+    "custom.PC_Alarm_Tag": {
+      "persistent": true
+    },
+    "custom.StartDate": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 1148
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "props": {
+              "style": {
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "Ad Hoc Trends",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "PowerChart"
+            },
+            "position": {
+              "basis": "100%",
+              "grow": 1
+            },
+            "props": {
+              "config": {
+                "rangeEndDate": {
+                  "$": [
+                    "ts",
+                    0,
+                    1765827010643
+                  ],
+                  "$ts": 1765826938476
+                },
+                "rangeStartDate": {
+                  "$": [
+                    "ts",
+                    0,
+                    1765827010643
+                  ],
+                  "$ts": 1765805410476
+                },
+                "unitOfTime": 6,
+                "visibility": {
+                  "showTagBrowser": true
+                }
+              },
+              "interaction": {
+                "chartZoomLevel": 1,
+                "rangeZoomLevel": 1
+              },
+              "pens": [
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:ref/sl_wap_176_ref01_temp01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#63BEA2",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#63BEA2",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#63BEA2",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#63BEA2",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#63BEA2",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#63BEA2",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#63BEA2",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#63BEA2",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:ref/sl_wap_176_ref02_temp01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#FC8D62",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#FC8D62",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#FC8D62",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#FC8D62",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#FC8D62",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#FC8D62",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#FC8D62",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#FC8D62",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_176_ref02_temp01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:ref/sl_wap_130_ref06_temp01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#8DA0CB",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#8DA0CB",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#8DA0CB",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#8DA0CB",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#8DA0CB",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#8DA0CB",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#8DA0CB",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#8DA0CB",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_130_ref06_temp01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:ref/sl_wap_130_ref05_temp01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#E78AC3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#E78AC3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#E78AC3",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#E78AC3",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#E78AC3",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#E78AC3",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#E78AC3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#E78AC3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_130_ref05_temp01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:ref/sl_wap_130_ref04_temp01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#A6D854",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#A6D854",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#A6D854",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#A6D854",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#A6D854",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#A6D854",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#A6D854",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#A6D854",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_130_ref04_temp01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:ref/sl_wap_130_ref03_temp01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#FFD930",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#FFD930",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#FFD930",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#FFD930",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#FFD930",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#FFD930",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#FFD930",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#FFD930",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_130_ref03_temp01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:rm hum/sl_wap_130_amb_hum01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#E5C494",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#E5C494",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#E5C494",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#E5C494",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#E5C494",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#E5C494",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#E5C494",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#E5C494",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_130_amb_hum01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:rm hum/sl_wap_130_amb_hum02/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_130_amb_hum02/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:rm hum/sl_wap_176p_amb_hum01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_176p_amb_hum01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:rm hum/sl_wap_176q_amb_hum01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_176q_amb_hum01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:rm hum/sl_wap_176r_amb_hum01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_176r_amb_hum01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:rm temp/sl_wap_130_amb_temp01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_130_amb_temp01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:rm temp/sl_wap_130_amb_temp02/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_130_amb_temp02/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:rm temp/sl_wap_176p_amb_temp01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_176p_amb_temp01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:rm temp/sl_wap_176q_amb_temp01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_176q_amb_temp01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                },
+                {
+                  "axis": "",
+                  "data": {
+                    "aggregateMode": "default",
+                    "source": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:ignition-jso-quv-sl-ems-edge-01:edge:/tag:rm temp/sl_wap_176r_amb_temp01/present_value"
+                  },
+                  "display": {
+                    "breakLine": true,
+                    "interpolation": "curveLinear",
+                    "radius": 3,
+                    "styles": {
+                      "highlighted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      },
+                      "muted": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.4
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.4,
+                          "width": 1
+                        }
+                      },
+                      "normal": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 0.8
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 0.8,
+                          "width": 1
+                        }
+                      },
+                      "selected": {
+                        "fill": {
+                          "color": "#B3B3B3",
+                          "opacity": 1
+                        },
+                        "stroke": {
+                          "color": "#B3B3B3",
+                          "dashArray": 0,
+                          "opacity": 1,
+                          "width": 1
+                        }
+                      }
+                    },
+                    "type": "line"
+                  },
+                  "enabled": true,
+                  "name": "sl_wap_176r_amb_temp01/present_value",
+                  "plot": 0,
+                  "selectable": true,
+                  "visible": true
+                }
+              ]
+            },
+            "type": "ia.chart.powerchart"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_Batches"
+        },
+        "position": {
+          "basis": "100%",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

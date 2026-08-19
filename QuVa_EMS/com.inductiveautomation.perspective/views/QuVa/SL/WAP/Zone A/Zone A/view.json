@@ -1,0 +1,135 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 897
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "size": "large"
+        },
+        "props": {
+          "params": {
+            "EMSBannerTags": [
+              {
+                "tagFolder": "REF",
+                "tagName": "SL_WAP_176_REF01_TEMP01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "REF",
+                "tagName": "SL_WAP_176_REF02_TEMP01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "REF",
+                "tagName": "SL_WAP_130_REF03_TEMP01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "REF",
+                "tagName": "SL_WAP_130_REF04_TEMP01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "REF",
+                "tagName": "SL_WAP_130_REF05_TEMP01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "REF",
+                "tagName": "SL_WAP_130_REF07_TEMP01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "RM TEMP",
+                "tagName": "SL_WAP_176Q_AMB_TEMP01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "RM TEMP",
+                "tagName": "SL_WAP_176R_AMB_TEMP01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "RM TEMP",
+                "tagName": "SL_WAP_176P_AMB_TEMP01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "RM TEMP",
+                "tagName": "SL_WAP_130_AMB_TEMP01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "RM TEMP",
+                "tagName": "SL_WAP_130_AMB_TEMP02",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "RM HUM",
+                "tagName": "SL_WAP_176Q_AMB_HUM01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "RM HUM",
+                "tagName": "SL_WAP_176R_AMB_HUM01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "RM HUM",
+                "tagName": "SL_WAP_176P_AMB_HUM01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "RM HUM",
+                "tagName": "SL_WAP_130_AMB_HUM01",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              },
+              {
+                "tagFolder": "RM HUM",
+                "tagName": "SL_WAP_130_AMB_HUM02",
+                "tagProvider": "jso-quv-sl-ems-edge-01"
+              }
+            ],
+            "alarmTags": [],
+            "viewTags": [
+              "SL_WAP_176Q_AMB_TEMP01",
+              "SL_WAP_176Q_AMB_HUM01",
+              "SL_WAP_176R_AMB_TEMP01",
+              "SL_WAP_176R_AMB_HUM01",
+              "SL_WAP_176P_AMB_TEMP01",
+              "SL_WAP_176P_AMB_HUM01",
+              "SL_WAP_130_AMB_TEMP01",
+              "SL_WAP_130_AMB_HUM01",
+              "SL_WAP_130_AMB_TEMP02",
+              "SL_WAP_130_AMB_HUM02",
+              "SL_WAP_176_REF01_TEMP01",
+              "SL_WAP_176_REF02_TEMP01",
+              "SL_WAP_130_REF03_TEMP01",
+              "SL_WAP_130_REF05_TEMP01",
+              "SL_WAP_130_REF04_TEMP01",
+              "SL_WAP_130_REF07_TEMP01"
+            ]
+          },
+          "path": "QuVa/SL/WAP/Zone A/Framework/Zone ALarge"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "breakpoint": 0
+    },
+    "type": "ia.container.breakpt"
+  }
+}

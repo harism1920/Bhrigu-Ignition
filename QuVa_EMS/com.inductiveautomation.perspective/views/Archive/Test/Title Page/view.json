@@ -1,0 +1,96 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 968,
+      "width": 1718
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Image"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "fit": {
+            "mode": "percent"
+          },
+          "source": "/system/images/Builtin/Large Images/BG-HP-banner.png"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "Image_0"
+        },
+        "position": {
+          "height": 0.3519,
+          "width": 0.246,
+          "x": 0.4823,
+          "y": 0.4003
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "/system/images/Builtin/Large Images/BG-HP-02.png"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 0.2678,
+          "width": 0.3698,
+          "x": 0.1029,
+          "y": 0.4396
+        },
+        "props": {
+          "text": "Environmental Monitoring System",
+          "textStyle": {
+            "classes": "Page/CoverPageText",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Image_1"
+        },
+        "position": {
+          "height": 0.0992,
+          "width": 0.2212,
+          "x": 0.0298,
+          "y": 0.0249
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "/system/images/Builtin/Images/ImmPact Bio Logo.png"
+        },
+        "type": "ia.display.image"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": -0.0163,
+      "y": 0.0083
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

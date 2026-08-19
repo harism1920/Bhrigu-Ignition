@@ -1,0 +1,441 @@
+{
+  "custom": {},
+  "params": {
+    "firstName": "value",
+    "id": 1,
+    "lastName": "value"
+  },
+  "propConfig": {
+    "params.firstName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.lastName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Group Name"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.params.firstName} + \" \" + {view.params.lastName}"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "borderStyle": "solid",
+                    "borderWidth": "0px 0px 0px 0px"
+                  },
+                  "textStyle": {
+                    "classes": "Text/Text/MediumText"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "id": "EditUserAlarms",
+                        "type": "close"
+                      },
+                      "scope": "C",
+                      "type": "dock"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Icon"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "props": {
+                  "path": "material/close",
+                  "style": {
+                    "borderStyle": "none",
+                    "classes": "Hover"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "style": {
+                "borderStyle": "solid",
+                "borderWidth": "0px 0px 1px 0px",
+                "marginBottom": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "style": {
+                    "fontWeight": "bold",
+                    "paddingLeft": "8px"
+                  },
+                  "text": "Notification Groups"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Groups"
+                },
+                "position": {
+                  "basis": "320px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.instances": {
+                    "binding": {
+                      "config": {
+                        "enableValueCache": false,
+                        "parameters": {
+                          "userId": "{view.params.id}"
+                        },
+                        "queryPath": "AlarmsScreen/getUserGroups",
+                        "returnFormat": "json"
+                      },
+                      "type": "query"
+                    }
+                  }
+                },
+                "props": {
+                  "elementPosition": {
+                    "basis": "200px",
+                    "grow": 0
+                  },
+                  "path": "QuVa/Templates/Alarm Assignments/Framework/User Group",
+                  "style": {
+                    "borderRadius": "1px",
+                    "overflow": "scroll"
+                  },
+                  "useDefaultViewWidth": false,
+                  "wrap": "wrap"
+                },
+                "scripts": {
+                  "customMethods": [],
+                  "extensionFunctions": null,
+                  "messageHandlers": [
+                    {
+                      "messageType": "removeGroupUser",
+                      "pageScope": true,
+                      "script": "\timport time\n\t\n\ttime.sleep(1)\n\tself.refreshBinding(\"props.instances\")",
+                      "sessionScope": false,
+                      "viewScope": false
+                    },
+                    {
+                      "messageType": "addGroupUser",
+                      "pageScope": true,
+                      "script": "\timport time\n\t\t\n\ttime.sleep(1)\n\tself.refreshBinding(\"props.instances\")",
+                      "sessionScope": false,
+                      "viewScope": false
+                    }
+                  ]
+                },
+                "type": "ia.display.flex-repeater"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "50px"
+                },
+                "props": {
+                  "style": {
+                    "fontWeight": "bold",
+                    "paddingLeft": "8px"
+                  },
+                  "text": "Alarms"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Alarms"
+                },
+                "position": {
+                  "basis": "320px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.instances": {
+                    "binding": {
+                      "config": {
+                        "parameters": {
+                          "userId": "{view.params.id}"
+                        },
+                        "queryPath": "AlarmsScreen/getUserAlarms",
+                        "returnFormat": "json"
+                      },
+                      "type": "query"
+                    }
+                  }
+                },
+                "props": {
+                  "alignContent": "flex-start",
+                  "path": "QuVa/Templates/Alarm Assignments/Framework/Alarm",
+                  "style": {
+                    "overflow": "scroll"
+                  },
+                  "wrap": "wrap"
+                },
+                "scripts": {
+                  "customMethods": [],
+                  "extensionFunctions": null,
+                  "messageHandlers": [
+                    {
+                      "messageType": "addUserAlarm",
+                      "pageScope": true,
+                      "script": "\timport time\n\tsystem.db.runNamedQuery(\"AlarmsScreen/addAlarmToUser\", {\"tagName\": payload[\"optionalParameters\"].tagName, \"alarmName\": payload[\"optionalParameters\"].alarmName, \"userId\": self.view.params.id})\n\ttime.sleep(2)\n\t\n\tself.refreshBinding(\"props.instances\")",
+                      "sessionScope": false,
+                      "viewScope": false
+                    },
+                    {
+                      "messageType": "removeUserAlarm",
+                      "pageScope": true,
+                      "script": "\timport time\n\tsystem.db.runNamedQuery(\"AlarmsScreen/deleteAlarmFromUser\", {\"tagName\": payload[\"optionalParameters\"].tagName, \"alarmName\": payload[\"optionalParameters\"].alarmName, \"userId\": self.view.params.id})\n\t\n\ttime.sleep(1.5)\n\tself.refreshBinding(\"props.instances\")",
+                      "sessionScope": false,
+                      "viewScope": false
+                    }
+                  ]
+                },
+                "type": "ia.display.flex-repeater"
+              }
+            ],
+            "meta": {
+              "name": "User Assignments"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "User Info"
+        },
+        "position": {
+          "basis": "250px"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "props": {
+                  "style": {
+                    "fontWeight": "bold",
+                    "paddingLeft": "8px"
+                  },
+                  "text": "Add Alarms"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Search Bar"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "deferUpdates": false,
+                  "style": {
+                    "classes": "TemplateStyles/Inputfield/InputStyle",
+                    "margin": "4px 0px"
+                  }
+                },
+                "type": "ia.input.text-field"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tself.getSibling(\"TextField\").position.display \u003d not self.getSibling(\"TextField\").position.display"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Search Icon"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "props": {
+                  "path": "material/search",
+                  "style": {
+                    "borderStyle": "none",
+                    "classes": "Hover",
+                    "marginRight": "5px"
+                  }
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Tag Alarms"
+            },
+            "position": {
+              "basis": "320px",
+              "grow": 1
+            },
+            "propConfig": {
+              "custom.alarms": {
+                "binding": {
+                  "config": {
+                    "expression": "now(0)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\ttagPaths \u003d system.db.runQuery(\"SELECT DISTINCT tagPath FROM AlarmList\")\n\ttagNames \u003d []\n\tfor tag in tagPaths:\n\t\ttagNames.append(tag[\"tagPath\"].split(\"/\")[1])\n\ttagNames.sort()\n\t\n\treturn tagNames",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "search": "{../FlexContainer/Search Bar.props.text}",
+                      "tagNames": "{this.custom.alarms}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tinstances \u003d []\n\tfor tag in value[\"tagNames\"][:]:\n\t\tif value.search.upper() not in tag:\n\t\t\tcontinue\n\t\t\t#value[\"tagNames\"].remove(tag)\n\t\telse:\n\t\t\tinstances.append({\"tagName\": tag, \"id\": self.view.params.id, \"alarmType\": \"group\", \"adHoc\": 1})\n\treturn instances",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "path": "QuVa/Templates/Alarm Assignments/Framework/Alarm Names",
+              "wrap": "wrap"
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "addUserAlarm",
+                  "pageScope": true,
+                  "script": "\timport time\n\t\n\ttime.sleep(2)\n\tself.refreshBinding(\"props.instances\")",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "removeUserAlarm",
+                  "pageScope": true,
+                  "script": "\timport time\n\ttime.sleep(2)\n\t\n\tself.refreshBinding(\"props.instances\")",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "Alarm User Tags"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "borderStyle": "solid",
+            "borderWidth": "1px 0px"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "white"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

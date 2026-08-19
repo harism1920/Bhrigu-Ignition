@@ -1,0 +1,10 @@
+{
+  "base": {
+    "style": {
+      "color": "black",
+      "fontFamily": "Roboto",
+      "fontSize": "20px",
+      "fontWeight": "bold"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "G",
+  "documentation": "Set the stroke style for all of the zone borders here. \n\nGenerally the zones look better when they have a uniform Border color.\n\nIf this is blanked out, each individual zone border style can uniquely at their respective ColorKey (C1-C10)",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "style.json"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "QVNBNB01",
+      "timestamp": "2024-08-27T16:21:55Z"
+    },
+    "lastModificationSignature": "7efdc13a918b7bfd1aa5efda68fb10818e6c87b575070a30618ea1263700c939"
+  }
+}

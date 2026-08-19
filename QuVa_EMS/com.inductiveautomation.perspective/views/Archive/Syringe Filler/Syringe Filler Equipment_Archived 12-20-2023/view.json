@@ -1,0 +1,870 @@
+{
+  "custom": {},
+  "params": {
+    "deviceName": "",
+    "syringeName": "",
+    "syringeNumber": "",
+    "tagPrecursor": ""
+  },
+  "propConfig": {
+    "params.deviceName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.syringeName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.syringeNumber": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPrecursor": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 409,
+      "width": 1500
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Image Flex"
+            },
+            "position": {
+              "height": 401,
+              "width": 1009,
+              "x": 3.02,
+              "y": 5.02
+            },
+            "props": {
+              "style": {
+                "backgroundImage": "url(\u0027/system/images/SyringeFiller_Resized 1000.jpg\u0027)"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Robot 1 Indicator"
+            },
+            "position": {
+              "height": 36.99,
+              "width": 37.99,
+              "x": 575.052375,
+              "y": 144.248875
+            },
+            "propConfig": {
+              "props.style.fill": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Robot1_Indicator"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000080",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#0000FF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FF8000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FF0000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "material/lens",
+              "style": {
+                "stroke": "#000000",
+                "strokeWidth": "0.75pt"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Robot 1"
+            },
+            "position": {
+              "height": 32,
+              "rotate": {
+                "anchor": "50% 39%"
+              },
+              "width": 112.04,
+              "x": 557.2479375,
+              "y": 111.9366875
+            },
+            "props": {
+              "style": {
+                "classes": "SyringeFiller/Label"
+              },
+              "text": "ROBOT 1"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Robot 2 Indicator"
+            },
+            "position": {
+              "height": 36.99,
+              "width": 37.99,
+              "x": 769.289,
+              "y": 304.227625
+            },
+            "propConfig": {
+              "props.style.fill": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Robot2_Indicator"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000080",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#0000FF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FF8000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFF00"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FF0000"
+                        },
+                        {
+                          "input": 5,
+                          "output": "#00FF00"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "material/lens",
+              "style": {
+                "stroke": "#000000",
+                "strokeWidth": "0.75pt"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Robot 2"
+            },
+            "position": {
+              "height": 32,
+              "width": 112.04,
+              "x": 751.479,
+              "y": 272.152625
+            },
+            "props": {
+              "style": {
+                "classes": "SyringeFiller/Label"
+              },
+              "text": "ROBOT 2"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Cap Results Indicator"
+            },
+            "position": {
+              "height": 36.99,
+              "width": 37.99,
+              "x": 727,
+              "y": 150.45325
+            },
+            "propConfig": {
+              "props.style.fill": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Cap_Results"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000080",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#0000FF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FF8000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFF00"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FF0000"
+                        },
+                        {
+                          "input": 5,
+                          "output": "#00FF00"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "material/lens",
+              "style": {
+                "stroke": "#000000",
+                "strokeWidth": "0.75pt"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Cap Torque Live"
+            },
+            "position": {
+              "height": 41.99,
+              "rotate": {
+                "anchor": "50% -82%"
+              },
+              "width": 105,
+              "x": 700.2,
+              "y": 196
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "numberFormat(tag(\"[\"+{view.params.deviceName}+\"]Syringe Filler \"+{view.params.syringeName}+\"/\"+{view.params.tagPrecursor}+\"_PV_AutoScreen_Cap_Torque_Live\"),\"#0.00\")+\u0027 in-oz.\u0027"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#000000",
+                "classes": "SyringeFiller/Label",
+                "color": "#FFFF00",
+                "fontSize": "14pt",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Fill Dial Indicator 1"
+            },
+            "position": {
+              "height": 29.99,
+              "rotate": {
+                "anchor": "50% 40%"
+              },
+              "width": 30.03,
+              "x": 423.794375,
+              "y": 135
+            },
+            "propConfig": {
+              "props.style.fill": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syring_Fill_Dial_Indicators_1"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000080",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#0000FF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FF8000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FF0000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "material/lens",
+              "style": {
+                "stroke": "#000000",
+                "strokeWidth": "0.75pt"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Fill Dial Indicator 0"
+            },
+            "position": {
+              "height": 29.99,
+              "width": 30.03,
+              "x": 476,
+              "y": 151.505875
+            },
+            "propConfig": {
+              "props.style.fill": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syring_Fill_Dial_Indicators_0"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000080",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#0000FF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FF8000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FF0000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "material/lens",
+              "style": {
+                "stroke": "#000000",
+                "strokeWidth": "0.75pt"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Fill Dial Indicator 2"
+            },
+            "position": {
+              "height": 29.99,
+              "rotate": {
+                "anchor": "50% 38%"
+              },
+              "width": 30.03,
+              "x": 423.868875,
+              "y": 190.471625
+            },
+            "propConfig": {
+              "props.style.fill": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syring_Fill_Dial_Indicators_2"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000080",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#0000FF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FF8000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FF0000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "material/lens",
+              "style": {
+                "stroke": "#000000",
+                "strokeWidth": "0.75pt"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Load Dial Indicator 0"
+            },
+            "position": {
+              "height": 19.99,
+              "width": 20.02,
+              "x": 427.094,
+              "y": 252.156375
+            },
+            "propConfig": {
+              "props.style.fill": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syringe_Load_Dial_Indicators_0"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000080",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FF0000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#0000FF"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "material/lens",
+              "style": {
+                "stroke": "#000000",
+                "strokeWidth": "0.75pt"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Load Dial Indicator 1"
+            },
+            "position": {
+              "height": 19.99,
+              "width": 20.02,
+              "x": 406.594,
+              "y": 244.156375
+            },
+            "propConfig": {
+              "props.style.fill": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syringe_Load_Dial_Indicators_1"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000080",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FF0000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#0000FF"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "material/lens",
+              "style": {
+                "stroke": "#000000",
+                "strokeWidth": "0.75pt"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Load Dial Indicator 2"
+            },
+            "position": {
+              "height": 19.99,
+              "width": 20.02,
+              "x": 386.594,
+              "y": 238.656375
+            },
+            "propConfig": {
+              "props.style.fill": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syringe_Load_Dial_Indicators_2"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000080",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FF0000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#0000FF"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "material/lens",
+              "style": {
+                "stroke": "#000000",
+                "strokeWidth": "0.75pt"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Load Dial Indicator 3"
+            },
+            "position": {
+              "height": 19.99,
+              "width": 20.02,
+              "x": 365.594,
+              "y": 244.156375
+            },
+            "propConfig": {
+              "props.style.fill": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syringe_Load_Dial_Indicators_3"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000080",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FF0000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#0000FF"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "material/lens",
+              "style": {
+                "stroke": "#000000",
+                "strokeWidth": "0.75pt"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Load Dial Indicator 4"
+            },
+            "position": {
+              "height": 19.99,
+              "width": 20.02,
+              "x": 345.594,
+              "y": 252.156375
+            },
+            "propConfig": {
+              "props.style.fill": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syringe_Load_Dial_Indicators_4"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000080",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FF0000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#0000FF"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "material/lens",
+              "style": {
+                "stroke": "#000000",
+                "strokeWidth": "0.75pt"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Cap Count"
+            },
+            "position": {
+              "height": 34,
+              "width": 42,
+              "x": 585.25,
+              "y": 225
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_CapCount"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "fontSize": "13pt",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "CoordinateContainer"
+        },
+        "position": {
+          "basis": "409px"
+        },
+        "type": "ia.container.coord"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignItems": "center",
+      "direction": "column",
+      "justify": "center",
+      "style": {
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

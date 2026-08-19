@@ -1,0 +1,17 @@
+{
+  "scope": "G",
+  "documentation": "New in dev environment as of 1/17/2024. Consider pipeline in dev environment has test mode set to True.",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "data.bin"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "QVNBNB01",
+      "timestamp": "2026-06-02T11:06:00Z"
+    },
+    "lastModificationSignature": "91855b3b4f8d2e40e7d87467013621018e006b53bd0902a3bef39dff161df75b"
+  }
+}

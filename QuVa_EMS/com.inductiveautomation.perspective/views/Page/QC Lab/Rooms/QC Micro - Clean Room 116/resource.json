@@ -1,0 +1,17 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "view.json",
+    "thumbnail.png"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "Nichole Yacoub",
+      "timestamp": "2023-02-07T16:27:21Z"
+    },
+    "lastModificationSignature": "f5723e6e0aa0684ea79ba64cdbcd93c024c9e4b4bddcc1b8dc5b3a0e7d2521e3"
+  }
+}

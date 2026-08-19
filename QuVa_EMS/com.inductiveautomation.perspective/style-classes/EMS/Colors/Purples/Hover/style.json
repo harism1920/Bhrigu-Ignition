@@ -1,0 +1,26 @@
+{
+  "base": {
+    "style": {
+      "cursor": "pointer",
+      "opacity": "0.20"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "hover",
+      "animation": {
+        "duration": "200ms",
+        "direction": "normal",
+        "iterationCount": "1",
+        "timingFunction": "ease",
+        "fillMode": "forwards",
+        "keyframes": {
+          "0%": {},
+          "100%": {
+            "opacity": "0.50"
+          }
+        }
+      }
+    }
+  ]
+}

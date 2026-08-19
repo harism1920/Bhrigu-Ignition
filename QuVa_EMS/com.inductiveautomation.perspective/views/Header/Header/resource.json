@@ -1,0 +1,17 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "view.json",
+    "thumbnail.png"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "QVNBNB01",
+      "timestamp": "2026-07-29T16:47:25Z"
+    },
+    "lastModificationSignature": "4da9252cee5ee0d7d28f51759de9a0347404fd262905d1cf1bb55f424466ee39"
+  }
+}

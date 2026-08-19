@@ -1,0 +1,11 @@
+{
+  "base": {
+    "style": {
+      "color": "#000000",
+      "fontFamily": "Arial",
+      "fontSize": "20px",
+      "fontWeight": "bold",
+      "textAlign": "center"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "G",
+  "documentation": "Resource Type: Desktop-view template\nDevice Type: EMS Sensor\nUpdated: 1MAR2024\nEngineer: Nichole Yacoub\n\nStyle Dependancies:\nHover\nTemplateStyles/Inputfield/InputStyle\nSensors/Alarm_Critical\nSensors/Alarm_High\nSensors/Alarm_Low\nSensors/Alarm_Medium\n\nsensorType param mapping for icons:\n\"REF\" - refridgerator\n\"RM TEMP\" - room temperature\n\"INC\" - incubator\n\"RM RH\" - humidity\n\"RM PI\" - pressure\n\"FRZ\"  or \"CRYO\" - freezer\n\"TEQ\" - Sterility\n\nREF, FRZ, TEQ, and INC are defined in this view since they are shared icons (equipment) that should not slide with the carousel. All others are not shared icons and are defined within the embedded view.\n\nThis can be used with the Settings Banner to toggle the PV on and off. If enabledPV is False, the Settings Banner will not toggle the PV.\n",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "view.json",
+    "thumbnail.png"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "QVNBNB02",
+      "timestamp": "2026-08-04T20:22:37Z"
+    },
+    "lastModificationSignature": "aa5306ae87131d2aacc0f1be6dddb658839ab3f349890c029bb53eefb7e50af3"
+  }
+}

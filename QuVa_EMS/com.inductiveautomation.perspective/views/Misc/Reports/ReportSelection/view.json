@@ -1,0 +1,347 @@
+{
+  "custom": {
+    "ActiveTab": 0
+  },
+  "params": {},
+  "propConfig": {
+    "custom.ActiveTab": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 636,
+      "width": 1403
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "HistoricalTrends"
+                },
+                "position": {
+                  "tabIndex": 2
+                },
+                "props": {
+                  "params": {
+                    "endDate": {
+                      "$": [
+                        "ts",
+                        192,
+                        1719556644433
+                      ],
+                      "$ts": 1719639540000
+                    },
+                    "startDate": {
+                      "$": [
+                        "ts",
+                        192,
+                        1719556339897
+                      ],
+                      "$ts": 1719291600000
+                    }
+                  },
+                  "path": "Misc/Reports/Tabs/HistoricalTrends"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "AuditTrail"
+                },
+                "props": {
+                  "params": {
+                    "endDate": {
+                      "$": [
+                        "ts",
+                        192,
+                        1719614833363
+                      ],
+                      "$ts": 1719532800000
+                    },
+                    "startDate": {
+                      "$": [
+                        "ts",
+                        192,
+                        1719614843330
+                      ],
+                      "$ts": 1719446400000
+                    }
+                  },
+                  "path": "Misc/Reports/Tabs/AuditTrail"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "Alarms"
+                },
+                "position": {
+                  "tabIndex": 1
+                },
+                "props": {
+                  "params": {
+                    "endDate": {
+                      "$": [
+                        "ts",
+                        192,
+                        1719614833363
+                      ],
+                      "$ts": 1719532800000
+                    },
+                    "startDate": {
+                      "$": [
+                        "ts",
+                        192,
+                        1719614843330
+                      ],
+                      "$ts": 1719446400000
+                    }
+                  },
+                  "path": "Misc/Reports/Tabs/Alarms"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "TabContainer"
+            },
+            "position": {
+              "basis": "600px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.currentTabIndex": {
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.view.custom.ActiveTab \u003d 0"
+                }
+              }
+            },
+            "props": {
+              "currentTabIndex": 2,
+              "menuType": "modern",
+              "tabSize": {
+                "width": 125
+              },
+              "tabs": [
+                "Audit Trail",
+                "Alarms",
+                "Historical"
+              ]
+            },
+            "type": "ia.container.tab"
+          }
+        ],
+        "meta": {
+          "name": "ReportSelector"
+        },
+        "position": {
+          "basis": "800px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ReportViewer"
+            },
+            "position": {
+              "basis": "450px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.timeZoneId": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.timeZoneId"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.userName": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.auth.user.userName"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.ActiveTab"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "Null",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 1,
+                          "output": "Audit Trail Report New"
+                        },
+                        {
+                          "input": 2,
+                          "output": "Alarms Report_New"
+                        },
+                        {
+                          "input": 3,
+                          "output": "Historical Trends Report"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "page": 1,
+              "pageCount": 2,
+              "params": {
+                "EndDate": {
+                  "$": [
+                    "ts",
+                    192,
+                    1786013971550
+                  ],
+                  "$ts": 1786013971549
+                },
+                "GatewayName": "%ubuntu%",
+                "QualityFlag": false,
+                "StartDate": {
+                  "$": [
+                    "ts",
+                    192,
+                    1786013971550
+                  ],
+                  "$ts": 1786012171549
+                },
+                "dpFilter": "All",
+                "interval": 30,
+                "interval_unit": "sec",
+                "priorityFilter": "All",
+                "selectedTags": {
+                  "$": [
+                    "ds",
+                    192,
+                    1786013971550
+                  ],
+                  "$columns": [
+                    {
+                      "data": [
+                        "B1_147_FRZ0003_T_01"
+                      ],
+                      "name": "tagName",
+                      "type": "String"
+                    },
+                    {
+                      "data": [
+                        "[JSOQUVBMBSRV01]FRZ/B1_147_FRZ0003_T_01/Present_Value"
+                      ],
+                      "name": "tagPath",
+                      "type": "String"
+                    },
+                    {
+                      "data": [
+                        "FRZ"
+                      ],
+                      "name": "deviceType",
+                      "type": "String"
+                    },
+                    {
+                      "data": [
+                        "Temp"
+                      ],
+                      "name": "inst",
+                      "type": "String"
+                    }
+                  ]
+                }
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "historicalTrend",
+                  "pageScope": true,
+                  "script": "\n\tselectedTags \u003d payload[\"selectedTags\"]\n\treportName \u003d payload[\"reportName\"]\n\tstartDate \u003d payload[\"startDate\"]\n\tendDate \u003d payload[\"endDate\"]\n\tinterval \u003d payload[\"interval\"]\n\tinterval_unit \u003d payload[\"interval_unit\"]\n\tquality_flag \u003d payload[\"QualityFlag\"]\n\t# to show the Report Viewer\n\tself.view.custom.ActiveTab \u003d 3\n\t\n\tself.props.params.StartDate \u003d startDate\n\tself.props.params.EndDate \u003d endDate\n\tself.props.params.selectedTags \u003d selectedTags\n\tself.props.source \u003d reportName\n\tself.props.params.interval \u003d interval\n\tself.props.params.interval_unit \u003d interval_unit\n\tself.props.params.QualityFlag \u003d quality_flag",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "auditTrail",
+                  "pageScope": true,
+                  "script": "\treportName \u003d payload[\"reportName\"]\n\tstartDate \u003d payload[\"StartDate\"]\n\tendDate \u003d payload[\"EndDate\"]\n\tGatewayName \u003d payload[\"GatewayName\"]\n\t\n\t# to show the Report Viewer\n\tself.view.custom.ActiveTab \u003d 1\n\t\n\tself.props.params.StartDate \u003d startDate\n\tself.props.params.EndDate \u003d endDate\n\tself.props.source \u003d reportName\n\tself.props.params.GatewayName \u003d GatewayName",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "alarms",
+                  "pageScope": true,
+                  "script": "\n\tselectedTags \u003d payload[\"selectedTags\"]\n\treportName \u003d payload[\"reportName\"]\n\tstartDate \u003d payload[\"startDate\"]\n\tendDate \u003d payload[\"endDate\"]\n\tpriorityFilter \u003d payload[\"priorityFilter\"]\n\tdpFilter \u003d payload[\"dpFilter\"]\n\t\n\t# to show the Report Viewer\n\tself.view.custom.ActiveTab \u003d 2\n\t\n\t\n\tself.props.params.StartDate \u003d startDate\n\tself.props.params.EndDate \u003d endDate\n\tself.props.params.selectedTags \u003d selectedTags\n\tself.props.params.priorityFilter \u003d priorityFilter\n\tself.props.params.dpFilter \u003d dpFilter\n\tself.props.source \u003d reportName",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "alarmCounts",
+                  "pageScope": true,
+                  "script": "\n\treportName \u003d payload[\"reportName\"]\n\tstartDate \u003d payload[\"startDate\"]\n\tendDate \u003d payload[\"endDate\"]\n\tpriorityFilter \u003d payload[\"priorityFilter\"]\n\tdpFilter \u003d payload[\"dpFilter\"]\n\tminAlarmCount \u003d payload[\"minAlarmCount\"]\n\n\tself.props.params.StartDate \u003d startDate\n\tself.props.params.EndDate \u003d endDate\n\tself.props.params.priorityFilter \u003d priorityFilter\n\tself.props.params.dpFilter \u003d dpFilter\n\tself.props.params.minAlarmCount \u003d minAlarmCount\n\tself.props.source \u003d reportName",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "tagConfigs",
+                  "pageScope": true,
+                  "script": "\t\n\tselectedTags \u003d payload[\"selectedTags\"]\n\treportName \u003d payload[\"reportName\"]\n\t\n\tself.props.params.selectedTags \u003d selectedTags\n\tself.props.source \u003d reportName\n\t# implement your handler here",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.reporting.report-viewer"
+          }
+        ],
+        "meta": {
+          "name": "ReportViewer"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.ActiveTab"
+              },
+              "transforms": [
+                {
+                  "code": "\tif value \u003e\u003d 1:\n\t\treturn True\n\telse:\n\t\treturn False",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "custom": {},
+  "params": {
+    "color": "#A8448C",
+    "tagName": "PLUMAT_2579"
+  },
+  "propConfig": {
+    "params.color": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Alarm Icon_0"
+        },
+        "position": {
+          "height": 0.065,
+          "width": 0.07,
+          "x": 0.93
+        },
+        "propConfig": {
+          "custom.highestPri": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "refresh": "now(\u00275000\u0027)",
+                  "tagname": "{view.params.tagName}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\tstates \u003d [\"ActiveUnacked\", \"ActiveAcked\"]\n\talarm \u003d system.alarm.queryStatus(state \u003d states, path \u003d [\"*\"+value[\u0027tagname\u0027]+\"*\"])\n\tpriorities \u003d[]\n\tif alarm \u003d\u003d []:\n\t\treturn False\n\telse:\n\t\tfor i in alarm:\n\t\t\tpriorities.append(i[\u0027priority\u0027])\n\t\treturn max(priorities)",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "refresh": "now(\u00275000\u0027)",
+                  "tagname": "{view.params.tagName}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\tstates \u003d [\"ActiveUnacked\", \"ActiveAcked\"]\n\talarm \u003d system.alarm.queryStatus(state \u003d states, path \u003d [\"*\"+value[\u0027tagname\u0027]+\"*\"])\n\tif alarm \u003d\u003d []:\n\t\treturn False\n\telse:\n\t\treturn True",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.elements[0].fill.paint": {
+            "binding": {
+              "config": {
+                "path": "this.custom.highestPri"
+              },
+              "transforms": [
+                {
+                  "fallback": "#928F8F",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": "Critical",
+                      "output": "#371c7e"
+                    },
+                    {
+                      "input": "High",
+                      "output": "#77080D"
+                    },
+                    {
+                      "input": "Medium",
+                      "output": "#B74907"
+                    },
+                    {
+                      "input": "Low",
+                      "output": "#b3b300"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "elements": [
+            {
+              "cx": 12,
+              "cy": 12,
+              "fill": {},
+              "r": 19,
+              "stroke": "var(--neutral-30)",
+              "style": {
+                "classes": "",
+                "stroke-dasharray": 3,
+                "stroke-dashoffset": 0,
+                "stroke-width": "2px"
+              },
+              "type": "circle"
+            },
+            {
+              "d": "M6.71916 3.13846C4.55267 4.82768 3.12638 7.43077 3 10.3846H4.80541C4.94082 7.93846 6.1685 5.79693 8.01003 4.45846L6.71916 3.13846H6.71916ZM19.1946 10.3846H21C20.8646 7.43077 19.4383 4.82768 17.2808 3.13846L15.999 4.45846C17.8225 5.79692 19.0592 7.93846 19.1946 10.3846H19.1946ZM17.4162 10.8462C17.4162 8.01231 15.9358 5.64 13.3541 5.01231V4.38462C13.3541 3.61846 12.7492 3 12 3C11.2508 3 10.6459 3.61846 10.6459 4.38462V5.01231C8.05517 5.64 6.58376 8.00308 6.58376 10.8462C6.59242 11.8223 6.39784 12.7069 6.00001 13.5C5.70325 14.0916 5.20325 14.5916 4.50001 15V16.5H19.5V15C18.9115 14.8202 18.4115 14.3202 18 13.5C17.5885 12.6798 17.394 11.7952 17.4163 10.8462H17.4162ZM12 21C13.5 21 15 19.5 15 18H9C9 19.5 10.5 21 12 21Z",
+              "fill": {
+                "paint": "#FFFFFF"
+              },
+              "name": "path",
+              "type": "path"
+            }
+          ],
+          "style": {
+            "marginTop": "0px",
+            "minWidth": "32px",
+            "paddingBottom": 0,
+            "paddingRight": 0,
+            "paddingTop": 0
+          },
+          "value": 100,
+          "viewBox": "-12 -12 48 48"
+        },
+        "type": "ia.shapes.svg"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "5%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tagName"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": null,
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": "PLUMAT_2579",
+                          "output": "CR4 - BDM-0002 (2579)"
+                        },
+                        {
+                          "input": "PLUMAT_2578",
+                          "output": "CR4 - BDM-0001 (2578)"
+                        },
+                        {
+                          "input": "PLUMAT_2581",
+                          "output": "CR5 - BFM-0002 (2581)"
+                        },
+                        {
+                          "input": "PLUMAT_2652",
+                          "output": "CR5 - BDM-0004 (2652)"
+                        },
+                        {
+                          "input": "PLUMAT_2580",
+                          "output": "CR11 - BFM-0001 (2580)"
+                        },
+                        {
+                          "input": "PLUMAT_2665",
+                          "output": "CR11 - BFM-0003 (2665)"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Title/Text",
+                "fontSize": 24
+              },
+              "textStyle": {
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Trend"
+            },
+            "position": {
+              "basis": "50%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.color"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.tagName": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tagName"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "minutes": 30,
+                "refresh": 30000
+              },
+              "path": "Templates/Dashboard_Templates/Trend"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Bar"
+            },
+            "position": {
+              "basis": "5%",
+              "display": false,
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.color"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.tagName": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tagName"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "Templates/Dashboard_Templates/Bar"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "CriticalWidgetLarge"
+                },
+                "position": {
+                  "basis": "30%",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.params.tagName": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.tagName"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "path": "Templates/Dashboard_Templates/CriticalWidgetLarge",
+                  "style": {
+                    "padding": 10
+                  }
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "Event Params"
+                },
+                "position": {
+                  "basis": "70%",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.params.tagName": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.tagName"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "path": "Templates/Dashboard_Templates/Event Params",
+                  "style": {
+                    "padding": 10
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "30%",
+              "grow": 1
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "backgroundColor": "#000000",
+        "borderBottomLeftRadius": 20,
+        "borderBottomRightRadius": 20,
+        "borderTopLeftRadius": 20,
+        "borderTopRightRadius": 20,
+        "marginLeft": "5px",
+        "marginRight": "5px",
+        "marginTop": "5px",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "custom": {},
+  "params": {
+    "tagFolder": [
+      "HEPA",
+      "HEPA"
+    ],
+    "tagName": [
+      "NJ-SFM-0001-HEPA-1",
+      "NJ-SFM-0001-HEPA-2"
+    ],
+    "tagProvider": [
+      "USBMBEDGE01",
+      "USBMBEDGE01"
+    ]
+  },
+  "propConfig": {
+    "params.tagFolder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 350,
+      "width": 350
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tagName"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t\n\tinstances \u003d []\n\t\n\t# Get view param values\n\ttagName \u003d self.view.params.tagName\n\ttagFolder \u003d self.view.params.tagFolder\n\ttagProvider \u003d self.view.params.tagProvider\n\t\n\t\n\t# Create an instance for each tag in the tagNames array\n\tfor index in range(len(tagName)):\n\t\ttagName_value \u003d tagName[index]\n\t\ttagFolder_value \u003d tagFolder[index]\n\t\ttagProvider_value \u003d tagProvider[index]\n\t\tinstances.append({\u0027tagName\u0027:tagName_value,\u0027tagFolder\u0027:tagFolder_value,\u0027tagProvider\u0027:tagProvider_value})\n\t\t\n\treturn instances",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "alignItems": "center",
+              "direction": "column",
+              "path": "Templates/AIA_Template/Faceplate_Components/Faceplate_Subcomponents/Home_PV",
+              "style": {
+                "overflow": "visible"
+              }
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "height": "100%",
+          "width": "100%"
+        },
+        "props": {
+          "alignItems": "center",
+          "direction": "column",
+          "justify": "center"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": 0,
+      "y": 27.5
+    },
+    "props": {
+      "style": {
+        "classes": "Background/Background"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

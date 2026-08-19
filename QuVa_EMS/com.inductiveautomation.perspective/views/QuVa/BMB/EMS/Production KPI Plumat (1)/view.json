@@ -1,0 +1,1572 @@
+{
+  "custom": {
+    "Data": {
+      "month": {},
+      "week": {},
+      "year": {}
+    },
+    "Devices": {
+      "a_Plumat2578": {
+        "batchActive": "[JSOQUVBMBSRV01]FILL/PLUMAT_2578/batch_activ",
+        "batchNumber": "[JSOQUVBMBSRV01]FILL/PLUMAT_2578/batch_no",
+        "ejectedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2578/ejected_bags",
+        "purgedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2578/purged_bags",
+        "totalDosedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2578/total_dosed_bags"
+      },
+      "b_Plumat2579": {
+        "batchActive": "[JSOQUVBMBSRV01]FILL/PLUMAT_2579/batch_activ",
+        "batchNumber": "[JSOQUVBMBSRV01]FILL/PLUMAT_2579/batch_no",
+        "ejectedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2579/ejected_bags",
+        "purgedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2579/purged_bags",
+        "totalDosedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2579/total_dosed_bags"
+      },
+      "c_Plumat2580": {
+        "batchActive": "[JSOQUVBMBSRV01]FILL/PLUMAT_2580/batch_activ",
+        "batchNumber": "[JSOQUVBMBSRV01]FILL/PLUMAT_2580/batch_no",
+        "ejectedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2580/ejected_bags",
+        "purgedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2580/purged_bags",
+        "totalDosedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2580/total_dosed_bags"
+      },
+      "d_Plumat2581": {
+        "batchActive": "[JSOQUVBMBSRV01]FILL/PLUMAT_2581/batch_activ",
+        "batchNumber": "[JSOQUVBMBSRV01]FILL/PLUMAT_2581/batch_no",
+        "ejectedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2581/ejected_bags",
+        "purgedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2581/purged_bags",
+        "totalDosedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2581/total_dosed_bags"
+      },
+      "e_Plumat2652": {
+        "batchActive": "[JSOQUVBMBSRV01]FILL/PLUMAT_2652/batch_activ",
+        "batchNumber": "[JSOQUVBMBSRV01]FILL/PLUMAT_2652/batch_no",
+        "ejectedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2652/ejected_bags",
+        "purgedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2652/purged_bags",
+        "totalDosedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2652/total_dosed_bags"
+      },
+      "f_Plumat2665": {
+        "batchActive": "[JSOQUVBMBSRV01]FILL/PLUMAT_2665/batch_activ",
+        "batchNumber": "[JSOQUVBMBSRV01]FILL/PLUMAT_2665/batch_no",
+        "ejectedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2665/ejected_bags",
+        "purgedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2665/purged_bags",
+        "totalDosedBags": "[JSOQUVBMBSRV01]FILL/PLUMAT_2665/total_dosed_bags"
+      }
+    },
+    "Results": {
+      "gauges": {},
+      "month": {},
+      "week": {},
+      "year": {}
+    },
+    "TimeRanges": {},
+    "trigger": {
+      "$": [
+        "ts",
+        192,
+        1779872341145
+      ],
+      "$ts": 1779872341145
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.Data": {
+      "persistent": true
+    },
+    "custom.Data.month.Plumat2578": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.a_Plumat2578"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_month\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.month.Plumat2579": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.b_Plumat2579"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_month\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.month.Plumat2580": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.c_Plumat2580"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_month\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.month.Plumat2581": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.d_Plumat2581"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_month\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.month.Plumat2652": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.e_Plumat2652"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_month\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.month.Plumat2665": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.f_Plumat2665"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_month\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.week.Plumat2578": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.a_Plumat2578"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_week\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.week.Plumat2579": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.b_Plumat2579"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_week\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.week.Plumat2580": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.c_Plumat2580"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_week\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.week.Plumat2581": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.d_Plumat2581"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_week\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.week.Plumat2652": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.e_Plumat2652"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_week\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.week.Plumat2665": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.f_Plumat2665"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_week\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.year.Plumat2578": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.a_Plumat2578"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_year\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.year.Plumat2579": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.b_Plumat2579"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_year\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.year.Plumat2580": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.c_Plumat2580"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_year\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.year.Plumat2581": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.d_Plumat2581"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_year\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.year.Plumat2652": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.e_Plumat2652"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_year\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Data.year.Plumat2665": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Devices.f_Plumat2665"
+        },
+        "transforms": [
+          {
+            "code": "    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return system.dataset.toDataSet([], [])\n\n    # ---------- 2. VALIDAR KEYS ----------\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in value:\n            return system.dataset.toDataSet([], [])\n\n    # ---------- 3. VALIDAR CUSTOM PROPS ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_year\")\n    endDate \u003d timeRanges.get(\"endDate\")\n\n    if not startDate or not endDate:\n        return system.dataset.toDataSet([], [])\n\n    try:\n\n        batchActive \u003d value[\"batchActive\"]\n        batchNumber \u003d value[\"batchNumber\"]\n        totalPartsTag \u003d value[\"totalDosedBags\"]\n        totalRejectsTag \u003d value[\"ejectedBags\"]\n        totalPurgedTag \u003d value[\"purgedBags\"]\n\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        result \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        # ---------- 4. SIEMPRE DEVOLVER DATASET ----------\n        if result is None:\n            return system.dataset.toDataSet([], [])\n\n        return result\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Transform error:\",\n            str(e)\n        )\n\n        return system.dataset.toDataSet([], [])",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Devices": {
+      "persistent": true
+    },
+    "custom.Results": {
+      "persistent": true
+    },
+    "custom.Results.gauges.Plumat2578": {
+      "binding": {
+        "config": {
+          "struct": {
+            "data": "{view.custom.Devices.a_Plumat2578}",
+            "trigger": "{view.custom.trigger}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "    emptyReturn \u003d {\n        \"uptime\": 0,\n        \"downtime\": 0,\n        \"totalParts\": 0,\n        \"data\": system.dataset.toDataSet([], [])\n    }\n\n    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return emptyReturn\n\n    # IMPORTANTE:\n    # ahora el objeto real viene dentro de \"data\"\n    data \u003d value.get(\"data\")\n\n    if not data:\n        return emptyReturn\n\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in data:\n            return emptyReturn\n\n    # ---------- 2. VALIDAR TIMERANGES ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_gauges\")\n    endDate \u003d timeRanges.get(\"endDate_gauge\")\n\n    if not startDate or not endDate:\n        return emptyReturn\n\n    try:\n\n        batchActive \u003d data.get(\"batchActive\")\n        batchNumber \u003d data.get(\"batchNumber\")\n        totalPartsTag \u003d data.get(\"totalDosedBags\")\n        totalRejectsTag \u003d data.get(\"ejectedBags\")\n        totalPurgedTag \u003d data.get(\"purgedBags\")\n\n        # ---------- DATA ----------\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        batchData \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        if batchData is None:\n            batchData \u003d system.dataset.toDataSet([], [])\n\n        # ---------- CALCULOS ----------\n        totalDuration \u003d SFM.getTotalDuration(batchData, \"Duration\")\n\n        uptimeinfo \u003d system.tag.queryTagHistory(\n            paths\u003d[batchActive],\n            startDate\u003dstartDate,\n            endDate\u003dendDate\n        )\n\n        totalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n        totalGoodParts \u003d SFM.getTotalColumn(batchData, \"Total Parts\")\n\n        if totalDuration !\u003d 0:\n            uptime \u003d round((totalTimeRunning / totalDuration) * 100, 2)\n            downtime \u003d 100 - uptime\n            if downtime \u003c 0:\n            \tdowntime \u003d 0\n            \tuptime \u003d 100\n        else:\n            uptime \u003d 0\n            downtime \u003d 0\n\n        return {\n            \"uptime\": uptime,\n            \"downtime\": downtime,\n            \"totalParts\": totalGoodParts,\n            \"data\": batchData\n        }\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Gauge Transform Error:\",\n            str(e)\n        )\n\n        return emptyReturn",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      }
+    },
+    "custom.Results.gauges.Plumat2579": {
+      "binding": {
+        "config": {
+          "struct": {
+            "data": "{view.custom.Devices.b_Plumat2579}",
+            "trigger": "{view.custom.trigger}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "    emptyReturn \u003d {\n        \"uptime\"    : 0,\n        \"downtime\"  : 0,\n        \"totalParts\": 0,\n        \"data\"      : system.dataset.toDataSet([], [])\n    }\n\n    # Check value\n    if not value:\n        print(\"DEBUG: value is empty\")\n        return emptyReturn\n\n    data \u003d value.get(\"data\")\n    if not data:\n        print(\"DEBUG: data is None\")\n        return emptyReturn\n\n    print(\"DEBUG: data keys:\", data.keys())\n\n    # Check TimeRanges\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n    print(\"DEBUG: timeRanges:\", timeRanges)\n\n    startDate \u003d timeRanges.get(\"startDate_gauges\")\n    endDate   \u003d timeRanges.get(\"endDate_gauge\")\n    print(\"DEBUG: startDate:\", startDate)\n    print(\"DEBUG: endDate  :\", endDate)\n\n    if not startDate or not endDate:\n        print(\"DEBUG: dates are None - returning empty\")\n        return emptyReturn\n\n    # Check tag paths\n    totalPartsTag   \u003d data.get(\"totalDosedBags\")\n    totalRejectsTag \u003d data.get(\"ejectedBags\")\n    print(\"DEBUG: totalPartsTag  :\", totalPartsTag)\n    print(\"DEBUG: totalRejectsTag:\", totalRejectsTag)\n\n    # Check history\n    try:\n        history \u003d system.tag.queryTagHistory(\n            paths     \u003d [totalPartsTag],\n            startDate \u003d startDate,\n            endDate   \u003d endDate\n        )\n        print(\"DEBUG: history rows:\", history.getRowCount())\n        print(\"DEBUG: history cols:\", history.getColumnNames())\n        if history.getRowCount() \u003e 0:\n            print(\"DEBUG: last value:\", history.getValueAt(\n                history.getRowCount() - 1, 1\n            ))\n    except Exception as e:\n        print(\"DEBUG: history error:\", str(e))\n\n    # Check batchData\n    try:\n        batchActive \u003d data.get(\"batchActive\")\n        batchNumber \u003d data.get(\"batchNumber\")\n        totalPurgedTag \u003d data.get(\"purgedBags\")\n\n        batchData \u003d SFM.getDataPlumatDevices(\n            batchActive, batchNumber, startDate, endDate,\n            totalPartsTag, totalRejectsTag, totalPurgedTag\n        )\n        print(\"DEBUG: batchData rows:\", batchData.getRowCount() if batchData else \"None\")\n        print(\"DEBUG: batchData cols:\", batchData.getColumnNames() if batchData else \"None\")\n\n        totalGoodParts \u003d SFM.getTotalColumn(batchData, \"Total Parts\")\n        print(\"DEBUG: totalGoodParts:\", totalGoodParts)\n\n    except Exception as e:\n        print(\"DEBUG: batchData error:\", str(e))\n\n    return emptyReturn",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      }
+    },
+    "custom.Results.gauges.Plumat2580": {
+      "binding": {
+        "config": {
+          "struct": {
+            "data": "{view.custom.Devices.c_Plumat2580}",
+            "trigger": "{view.custom.trigger}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "    emptyReturn \u003d {\n        \"uptime\": 0,\n        \"downtime\": 0,\n        \"totalParts\": 0,\n        \"data\": system.dataset.toDataSet([], [])\n    }\n\n    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return emptyReturn\n\n    # IMPORTANTE:\n    # ahora el objeto real viene dentro de \"data\"\n    data \u003d value.get(\"data\")\n\n    if not data:\n        return emptyReturn\n\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in data:\n            return emptyReturn\n\n    # ---------- 2. VALIDAR TIMERANGES ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_gauges\")\n    endDate \u003d timeRanges.get(\"endDate_gauge\")\n\n    if not startDate or not endDate:\n        return emptyReturn\n\n    try:\n\n        batchActive \u003d data.get(\"batchActive\")\n        batchNumber \u003d data.get(\"batchNumber\")\n        totalPartsTag \u003d data.get(\"totalDosedBags\")\n        totalRejectsTag \u003d data.get(\"ejectedBags\")\n        totalPurgedTag \u003d data.get(\"purgedBags\")\n\n        # ---------- DATA ----------\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        batchData \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        if batchData is None:\n            batchData \u003d system.dataset.toDataSet([], [])\n\n        # ---------- CALCULOS ----------\n        totalDuration \u003d SFM.getTotalDuration(batchData, \"Duration\")\n\n        uptimeinfo \u003d system.tag.queryTagHistory(\n            paths\u003d[batchActive],\n            startDate\u003dstartDate,\n            endDate\u003dendDate\n        )\n\n        totalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n        totalGoodParts \u003d SFM.getTotalColumn(batchData, \"Total Parts\")\n\n        if totalDuration !\u003d 0:\n            uptime \u003d round((totalTimeRunning / totalDuration) * 100, 2)\n            downtime \u003d 100 - uptime\n            if downtime \u003c 0:\n            \tdowntime \u003d 0\n            \tuptime \u003d 100\n        else:\n            uptime \u003d 0\n            downtime \u003d 0\n\n        return {\n            \"uptime\": uptime,\n            \"downtime\": downtime,\n            \"totalParts\": totalGoodParts,\n            \"data\": batchData\n        }\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Gauge Transform Error:\",\n            str(e)\n        )\n\n        return emptyReturn",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      }
+    },
+    "custom.Results.gauges.Plumat2581": {
+      "binding": {
+        "config": {
+          "struct": {
+            "data": "{view.custom.Devices.d_Plumat2581}",
+            "key": "{view.custom.trigger}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "    emptyReturn \u003d {\n        \"uptime\": 0,\n        \"downtime\": 0,\n        \"totalParts\": 0,\n        \"data\": system.dataset.toDataSet([], [])\n    }\n\n    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return emptyReturn\n\n    # IMPORTANTE:\n    # ahora el objeto real viene dentro de \"data\"\n    data \u003d value.get(\"data\")\n\n    if not data:\n        return emptyReturn\n\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in data:\n            return emptyReturn\n\n    # ---------- 2. VALIDAR TIMERANGES ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_gauges\")\n    endDate \u003d timeRanges.get(\"endDate_gauge\")\n\n    if not startDate or not endDate:\n        return emptyReturn\n\n    try:\n\n        batchActive \u003d data.get(\"batchActive\")\n        batchNumber \u003d data.get(\"batchNumber\")\n        totalPartsTag \u003d data.get(\"totalDosedBags\")\n        totalRejectsTag \u003d data.get(\"ejectedBags\")\n        totalPurgedTag \u003d data.get(\"purgedBags\")\n\n        # ---------- DATA ----------\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        batchData \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        if batchData is None:\n            batchData \u003d system.dataset.toDataSet([], [])\n\n        # ---------- CALCULOS ----------\n        totalDuration \u003d SFM.getTotalDuration(batchData, \"Duration\")\n\n        uptimeinfo \u003d system.tag.queryTagHistory(\n            paths\u003d[batchActive],\n            startDate\u003dstartDate,\n            endDate\u003dendDate\n        )\n\n        totalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n        totalGoodParts \u003d SFM.getTotalColumn(batchData, \"Total Parts\")\n\n        if totalDuration !\u003d 0:\n            uptime \u003d round((totalTimeRunning / totalDuration) * 100, 2)\n            downtime \u003d 100 - uptime\n            if downtime \u003c 0:\n            \tdowntime \u003d 0\n            \tuptime \u003d 100\n        else:\n            uptime \u003d 0\n            downtime \u003d 0\n\n        return {\n            \"uptime\": uptime,\n            \"downtime\": downtime,\n            \"totalParts\": totalGoodParts,\n            \"data\": batchData\n        }\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Gauge Transform Error:\",\n            str(e)\n        )\n\n        return emptyReturn",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      }
+    },
+    "custom.Results.gauges.Plumat2652": {
+      "binding": {
+        "config": {
+          "struct": {
+            "data": "{view.custom.Devices.e_Plumat2652}",
+            "trigger": "{view.custom.trigger}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "    emptyReturn \u003d {\n        \"uptime\": 0,\n        \"downtime\": 0,\n        \"totalParts\": 0,\n        \"data\": system.dataset.toDataSet([], [])\n    }\n\n    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return emptyReturn\n\n    # IMPORTANTE:\n    # ahora el objeto real viene dentro de \"data\"\n    data \u003d value.get(\"data\")\n\n    if not data:\n        return emptyReturn\n\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in data:\n            return emptyReturn\n\n    # ---------- 2. VALIDAR TIMERANGES ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_gauges\")\n    endDate \u003d timeRanges.get(\"endDate_gauge\")\n\n    if not startDate or not endDate:\n        return emptyReturn\n\n    try:\n\n        batchActive \u003d data.get(\"batchActive\")\n        batchNumber \u003d data.get(\"batchNumber\")\n        totalPartsTag \u003d data.get(\"totalDosedBags\")\n        totalRejectsTag \u003d data.get(\"ejectedBags\")\n        totalPurgedTag \u003d data.get(\"purgedBags\")\n\n        # ---------- DATA ----------\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        batchData \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        if batchData is None:\n            batchData \u003d system.dataset.toDataSet([], [])\n\n        # ---------- CALCULOS ----------\n        totalDuration \u003d SFM.getTotalDuration(batchData, \"Duration\")\n\n        uptimeinfo \u003d system.tag.queryTagHistory(\n            paths\u003d[batchActive],\n            startDate\u003dstartDate,\n            endDate\u003dendDate\n        )\n\n        totalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n        totalGoodParts \u003d SFM.getTotalColumn(batchData, \"Total Parts\")\n\n        if totalDuration !\u003d 0:\n            uptime \u003d round((totalTimeRunning / totalDuration) * 100, 2)\n            downtime \u003d 100 - uptime\n            if downtime \u003c 0:\n            \tdowntime \u003d 0\n            \tuptime \u003d 100\n        else:\n            uptime \u003d 0\n            downtime \u003d 0\n\n        return {\n            \"uptime\": uptime,\n            \"downtime\": downtime,\n            \"totalParts\": totalGoodParts,\n            \"data\": batchData\n        }\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Gauge Transform Error:\",\n            str(e)\n        )\n\n        return emptyReturn",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      }
+    },
+    "custom.Results.gauges.Plumat2665": {
+      "binding": {
+        "config": {
+          "struct": {
+            "data": "{view.custom.Devices.f_Plumat2665}",
+            "trigger": "{view.custom.trigger}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "    emptyReturn \u003d {\n        \"uptime\": 0,\n        \"downtime\": 0,\n        \"totalParts\": 0,\n        \"data\": system.dataset.toDataSet([], [])\n    }\n\n    # ---------- 1. VALIDAR VALUE ----------\n    if not value:\n        return emptyReturn\n\n    # IMPORTANTE:\n    # ahora el objeto real viene dentro de \"data\"\n    data \u003d value.get(\"data\")\n\n    if not data:\n        return emptyReturn\n\n    requiredKeys \u003d [\n        \"batchActive\",\n        \"batchNumber\",\n        \"totalDosedBags\",\n        \"ejectedBags\",\n        \"purgedBags\"\n    ]\n\n    for k in requiredKeys:\n        if k not in data:\n            return emptyReturn\n\n    # ---------- 2. VALIDAR TIMERANGES ----------\n    timeRanges \u003d self.custom.get(\"TimeRanges\", {})\n\n    startDate \u003d timeRanges.get(\"startDate_gauges\")\n    endDate \u003d timeRanges.get(\"endDate_gauge\")\n\n    if not startDate or not endDate:\n        return emptyReturn\n\n    try:\n\n        batchActive \u003d data.get(\"batchActive\")\n        batchNumber \u003d data.get(\"batchNumber\")\n        totalPartsTag \u003d data.get(\"totalDosedBags\")\n        totalRejectsTag \u003d data.get(\"ejectedBags\")\n        totalPurgedTag \u003d data.get(\"purgedBags\")\n\n        # ---------- DATA ----------\n        startTimes, endTimes \u003d SFM.getBatchTimes(\n            batchActive,\n            startDate,\n            endDate\n        )\n\n        batchData \u003d SFM.getDataPlumatDevices(\n            batchActive,\n            batchNumber,\n            startDate,\n            endDate,\n            totalPartsTag,\n            totalRejectsTag,\n            totalPurgedTag\n        )\n\n        if batchData is None:\n            batchData \u003d system.dataset.toDataSet([], [])\n\n        # ---------- CALCULOS ----------\n        totalDuration \u003d SFM.getTotalDuration(batchData, \"Duration\")\n\n        uptimeinfo \u003d system.tag.queryTagHistory(\n            paths\u003d[batchActive],\n            startDate\u003dstartDate,\n            endDate\u003dendDate\n        )\n\n        totalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n        totalGoodParts \u003d SFM.getTotalColumn(batchData, \"Total Parts\")\n\n        if totalDuration !\u003d 0:\n            uptime \u003d round((totalTimeRunning / totalDuration) * 100, 2)\n            downtime \u003d 100 - uptime\n            if downtime \u003c 0:\n            \tdowntime \u003d 0\n            \tuptime \u003d 100\n        else:\n            uptime \u003d 0\n            downtime \u003d 0\n\n        return {\n            \"uptime\": uptime,\n            \"downtime\": downtime,\n            \"totalParts\": totalGoodParts,\n            \"data\": batchData\n        }\n\n    except Exception as e:\n\n        system.perspective.print(\n            \"Gauge Transform Error:\",\n            str(e)\n        )\n\n        return emptyReturn",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      }
+    },
+    "custom.Results.month.Plumat2578": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.month.Plumat2578"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_month\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.f_Plumat2665.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.month.Plumat2579": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.month.Plumat2579"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_month\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.f_Plumat2665.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.month.Plumat2580": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.month.Plumat2580"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_month\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.f_Plumat2665.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.month.Plumat2581": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.month.Plumat2581"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_month\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.f_Plumat2665.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.month.Plumat2652": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.month.Plumat2652"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_month\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.f_Plumat2665.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.month.Plumat2665": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.month.Plumat2665"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_month\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.f_Plumat2665.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.week.Plumat2578": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.week.Plumat2578"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_week\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.b_Plumat2579.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.week.Plumat2579": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.week.Plumat2579"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_week\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.b_Plumat2579.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.week.Plumat2580": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.week.Plumat2580"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_week\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.b_Plumat2579.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.week.Plumat2581": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.week.Plumat2581"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_week\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.b_Plumat2579.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.week.Plumat2652": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.week.Plumat2652"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_week\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.b_Plumat2579.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.week.Plumat2665": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.week.Plumat2665"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_week\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.b_Plumat2579.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.year.Plumat2578": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.year.Plumat2578"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_year\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.f_Plumat2665.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.year.Plumat2579": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.year.Plumat2579"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_year\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.f_Plumat2665.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.year.Plumat2580": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.year.Plumat2580"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_year\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.f_Plumat2665.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.year.Plumat2581": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.year.Plumat2581"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_year\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.f_Plumat2665.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.year.Plumat2652": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.year.Plumat2652"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_year\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.f_Plumat2665.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.Results.year.Plumat2665": {
+      "binding": {
+        "config": {
+          "path": "view.custom.Data.year.Plumat2665"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalPurged\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalParts \u003d 0\n\ttotalRejects \u003d 0\n\ttotalPurged \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalPurged +\u003d value.getValueAt(row, \"Total Purged\") or 0\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tstartDate \u003d self.custom.TimeRanges.startDate_year\n\tendDate \u003d self.custom.TimeRanges.endDate\n\tbatchActive \u003d self.custom.Devices.f_Plumat2665.batchActive\n\tuptimeinfo \u003d system.tag.queryTagHistory([batchActive], startDate, endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalParts\": totalParts,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalPurged\": totalPurged,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.TimeRanges": {
+      "persistent": true
+    },
+    "custom.TimeRanges.endDate": {
+      "binding": {
+        "config": {
+          "expression": "now(3600000)"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.TimeRanges.endDate_gauge": {
+      "binding": {
+        "config": {
+          "expression": "now(120)"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.TimeRanges.startDate_gauges": {
+      "binding": {
+        "config": {
+          "expression": "dateArithmetic({view.custom.TimeRanges.endDate_gauge},-1,\"day\")"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.TimeRanges.startDate_month": {
+      "binding": {
+        "config": {
+          "expression": "dateArithmetic({view.custom.TimeRanges.endDate},-1,\"month\")"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.TimeRanges.startDate_week": {
+      "binding": {
+        "config": {
+          "expression": "dateArithmetic({view.custom.TimeRanges.endDate},-7,\u0027day\u0027)"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.TimeRanges.startDate_year": {
+      "binding": {
+        "config": {
+          "expression": "dateArithmetic({view.custom.TimeRanges.endDate},-1,\"year\")"
+        },
+        "type": "expr"
+      }
+    },
+    "custom.trigger": {
+      "binding": {
+        "config": {
+          "expression": "now(10000)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 684,
+      "width": 1850
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "text": " Disclaimer:This  KPI dashboad is not yet released for USE",
+          "textStyle": {
+            "color": "#ffffff"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "EmbeddedView"
+                },
+                "position": {
+                  "basis": "300px"
+                },
+                "propConfig": {
+                  "props.params.ProdCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2578.totalParts"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.downtimeCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2578.downtime"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.uptimeCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2578.uptime"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "DeviceName": "Plumat2578"
+                  },
+                  "path": "Templates/Dashboard_Templates/ProductionKPIGauge DEV"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "EmbeddedView_0"
+                },
+                "position": {
+                  "basis": "300px"
+                },
+                "propConfig": {
+                  "props.params.ProdCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2579.totalParts"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.downtimeCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2579.downtime"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.uptimeCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2579.uptime"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "DeviceName": "Plumat2579"
+                  },
+                  "path": "Templates/Dashboard_Templates/ProductionKPIGauge DEV"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "EmbeddedView_1"
+                },
+                "position": {
+                  "basis": "300px"
+                },
+                "propConfig": {
+                  "props.params.ProdCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2580.totalParts"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.downtimeCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2580.downtime"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.uptimeCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2580.uptime"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "DeviceName": "Plumat2580"
+                  },
+                  "path": "Templates/Dashboard_Templates/ProductionKPIGauge DEV"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "776px"
+            },
+            "props": {
+              "alignItems": "flex-start"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "EmbeddedView"
+                },
+                "position": {
+                  "basis": "300px"
+                },
+                "propConfig": {
+                  "props.params.ProdCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2581.totalParts"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.downtimeCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2581.downtime"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.uptimeCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2581.uptime"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "DeviceName": "Plumat2581"
+                  },
+                  "path": "Templates/Dashboard_Templates/ProductionKPIGauge DEV"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "EmbeddedView_0"
+                },
+                "position": {
+                  "basis": "300px"
+                },
+                "propConfig": {
+                  "props.params.ProdCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2652.totalParts"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.downtimeCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2652.downtime"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.uptimeCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2652.uptime"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "DeviceName": "Plumat2652"
+                  },
+                  "path": "Templates/Dashboard_Templates/ProductionKPIGauge DEV"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "EmbeddedView_1"
+                },
+                "position": {
+                  "basis": "300px"
+                },
+                "propConfig": {
+                  "props.params.ProdCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2665.totalParts"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.downtimeCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2665.downtime"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.params.uptimeCount": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.Results.gauges.Plumat2665.uptime"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "DeviceName": "Plumat2665"
+                  },
+                  "path": "Templates/Dashboard_Templates/ProductionKPIGauge DEV"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "776px"
+            },
+            "props": {
+              "alignItems": "flex-end"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "422px"
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Table"
+            },
+            "position": {
+              "basis": "166px"
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "Plumat2578_m": "{view.custom.Results.month.Plumat2578}",
+                      "Plumat2578_w": "{view.custom.Results.week.Plumat2578}",
+                      "Plumat2578_y": "{view.custom.Results.year.Plumat2578}",
+                      "Plumat2579_m": "{view.custom.Results.month.Plumat2579}",
+                      "Plumat2579_w": "{view.custom.Results.week.Plumat2579}",
+                      "Plumat2579_y": "{view.custom.Results.year.Plumat2579}",
+                      "Plumat2580_m": "{view.custom.Results.month.Plumat2580}",
+                      "Plumat2580_w": "{view.custom.Results.week.Plumat2580}",
+                      "Plumat2580_y": "{view.custom.Results.year.Plumat2580}",
+                      "Plumat2581_m": "{view.custom.Results.month.Plumat2581}",
+                      "Plumat2581_w": "{view.custom.Results.week.Plumat2581}",
+                      "Plumat2581_y": "{view.custom.Results.year.Plumat2581}",
+                      "Plumat2652_m": "{view.custom.Results.month.Plumat2652}",
+                      "Plumat2652_w": "{view.custom.Results.week.Plumat2652}",
+                      "Plumat2652_y": "{view.custom.Results.year.Plumat2652}",
+                      "Plumat2665_m": "{view.custom.Results.month.Plumat2665}",
+                      "Plumat2665_w": "{view.custom.Results.week.Plumat2665}",
+                      "Plumat2665_y": "{view.custom.Results.year.Plumat2665}"
+                    },
+                    "waitOnAll": false
+                  },
+                  "transforms": [
+                    {
+                      "code": "\theaders \u003d [\"Period\", \"Total\", \"Rejects\", \"%Loss\"]\n\trows \u003d []\n\n\tdef safeInt(obj, key):\n\t\ttry:\n\t\t\treturn int(obj[key])\n\t\texcept:\n\t\t\treturn 0\n\n\tdef compute_period(suffix):\n\n\t\ttotal \u003d 0\n\t\ttotalRejects \u003d 0\n\t\ttotalPurged \u003d 0\n\n\t\tfor k in value.keys():\n\n\t\t\tif k.endswith(suffix):\n\n\t\t\t\tobj \u003d value.get(k, {})\n\n\t\t\t\ttotal +\u003d safeInt(obj, \"totalParts\")\n\t\t\t\ttotalRejects +\u003d safeInt(obj, \"totalRejects\")\n\t\t\t\ttotalPurged +\u003d safeInt(obj, \"totalPurged\")\n\n\t\tif total-totalPurged \u003e 0:\n\t\t\tpercentLoss \u003d ( ( (total - totalPurged)-(total-totalPurged-totalRejects) ) / float(total-totalPurged)) * 100\n\t\telse:\n\t\t\tpercentLoss \u003d 0.0\n\n\t\treturn total, totalRejects, percentLoss\n\n\n\t# Week To Date\n\tg, r, p \u003d compute_period(\"_w\")\n\trows.append([\"Last week\", g, r, p])\n\n\t# Month To Date\n\tg, r, p \u003d compute_period(\"_m\")\n\trows.append([\"Last month\", g, r, p])\n\n\t# Year To Date\n\tg, r, p \u003d compute_period(\"_y\")\n\trows.append([\"Last year\", g, r, p])\n\n\n\treturn system.dataset.toDataSet(headers, rows)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Period",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": "",
+                    "color": "#D5D5D5"
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Total",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": "",
+                      "color": "#D5D5D5"
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": "",
+                    "color": "#00FF1C"
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Rejects",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": "",
+                      "color": "#D5D5D5"
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": "",
+                    "color": "#FF0019"
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "%Loss",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": "",
+                      "color": "#D5D5D5"
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": "",
+                    "color": "#ffa500"
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                }
+              ],
+              "data": {
+                "$": [
+                  "ds",
+                  192,
+                  1775509482037
+                ],
+                "$columns": [
+                  {
+                    "data": [
+                      "Last week",
+                      "Last month",
+                      "Last year"
+                    ],
+                    "name": "Period",
+                    "type": "String"
+                  },
+                  {
+                    "data": [
+                      0,
+                      53309,
+                      15015
+                    ],
+                    "name": "Total",
+                    "type": "Integer"
+                  },
+                  {
+                    "data": [
+                      0,
+                      407,
+                      51
+                    ],
+                    "name": "Rejects",
+                    "type": "Integer"
+                  },
+                  {
+                    "data": [
+                      0,
+                      0.7636738906088751,
+                      0.33975084937712347
+                    ],
+                    "name": "%Loss",
+                    "type": "Double"
+                  }
+                ]
+              },
+              "rows": {
+                "striped": {
+                  "color": {
+                    "even": "#1A1A2E",
+                    "odd": "#1A1A2E"
+                  }
+                },
+                "style": {
+                  "color": "#000000"
+                }
+              }
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "185px"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignItems": "flex-start",
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#0a0a0f"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

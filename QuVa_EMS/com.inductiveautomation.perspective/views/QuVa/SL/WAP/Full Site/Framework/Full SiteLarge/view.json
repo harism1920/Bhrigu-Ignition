@@ -1,0 +1,182 @@
+{
+  "custom": {
+    "OverlayColorPalette": 1
+  },
+  "params": {},
+  "propConfig": {
+    "custom.OverlayColorPalette": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 502
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "34px"
+        },
+        "props": {
+          "params": {
+            "ViewName": "West Airport Floor Layout"
+          },
+          "path": "QuVa/Templates/EMS Header"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Full Site"
+            },
+            "position": {
+              "height": 0.0022,
+              "width": 0.0013,
+              "y": -0.02
+            },
+            "props": {
+              "fit": {
+                "mode": "contain"
+              },
+              "source": "/system/images/Layouts/Quva_01.svg"
+            },
+            "type": "ia.display.image"
+          },
+          {
+            "meta": {
+              "name": "Image"
+            },
+            "position": {
+              "height": 1,
+              "width": 1
+            },
+            "props": {
+              "fit": {
+                "mode": "contain"
+              },
+              "source": "/system/images/Layouts/Quva_01.svg"
+            },
+            "type": "ia.display.image"
+          },
+          {
+            "custom": {
+              "Building": 1,
+              "ColorKey": 1,
+              "Zone": 4
+            },
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "page": "/SL/WAP/3PL"
+                  },
+                  "scope": "C",
+                  "type": "nav"
+                }
+              }
+            },
+            "meta": {
+              "name": "Zone A Overlay"
+            },
+            "position": {
+              "height": 0.4111,
+              "width": 0.2988,
+              "x": 0.0345,
+              "y": 0.341
+            },
+            "propConfig": {
+              "props.style.classes": {
+                "binding": {
+                  "config": {
+                    "expression": "\"EMS/Colors/\" + \r\nswitch(\r\n{view.custom.OverlayColorPalette}, //Value (to evaluate against)\r\n//Cases\r\n0,1,2,3,4,5,6,7,8,9,\r\n\r\n//Returns\r\n\"JSat\", //0\r\n\"JSat-Alt\", //1\r\n\"JSat-Light\", //2\r\n\"Primary-Lightest\", //3\r\n\"Primary-Light\", //4\r\n\"Primary\", //5\r\n\"Primary-Dark\", //6\r\n\"Primary-Darkest\", //7\r\n\"Blues\", //8\r\n\"Purples\", //9\r\n\"JSat\" //Default\r\n) +\r\n\"/C\" + {this.custom.ColorKey} + \" \" +\r\n\r\n\"EMS/Colors/\" + \r\nswitch(\r\n{view.custom.OverlayColorPalette}, //Value (to evaluate against)\r\n//Cases\r\n0,1,2,3,4,5,6,7,8,9,\r\n\r\n//Returns\r\n\"JSat\", //0\r\n\"JSat-Alt\", //1\r\n\"JSat-Light\", //2\r\n\"Primary-Lightest\", //3\r\n\"Primary-Light\", //4\r\n\"Primary\", //5\r\n\"Primary-Dark\", //6\r\n\"Primary-Darkest\", //7\r\n\"Blues\", //8\r\n\"Purples\", //9\r\n\"JSat\" //Default\r\n) +\r\n\"/Stroke \" +\r\n\r\n\"EMS/Colors/\" + \r\nswitch(\r\n{view.custom.OverlayColorPalette}, //Value (to evaluate against)\r\n//Cases\r\n0,1,2,3,4,5,6,7,8,9,\r\n\r\n//Returns\r\n\"JSat\", //0\r\n\"JSat-Alt\", //1\r\n\"JSat-Light\", //2\r\n\"Primary-Lightest\", //3\r\n\"Primary-Light\", //4\r\n\"Primary\", //5\r\n\"Primary-Dark\", //6\r\n\"Primary-Darkest\", //7\r\n\"Blues\", //8\r\n\"Purples\", //9\r\n\"JSat\" //Default\r\n) +\r\n\"/Hover \""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "id": "defs1",
+                  "name": "defs1",
+                  "type": "defs"
+                },
+                {
+                  "d": "M 14.961513,0.33248372 V 31.751654 H 9.2900009e-8 V 370.15506 H 130.59394 v 2.64484 h 13.22423 v -7.93454 h 66.65015 v 4.76073 H 470.41493 V 31.543864 h -39.77269 v -9.14315 h -36.57259 v 9.14315 h -4.57157 V 17.371984 H 378.5263 V 3.7242377e-6 H 365.7259 V 32.001024 h -14.62904 v -10.05747 h -36.57259 v 10.05747 l -2.65107,-1.5306 v -8.52687 h -36.66446 v 10.05747 l -1.82043,-0.48778 v -9.56969 h -36.58079 v 9.60031 h -80.4597 v -9.60031 h -37.4869 v 10.05747 l -1.82043,-0.48778 v -9.56969 H 80.916858 v 10.05747 l -2.6735,-0.71636 v -9.34111 H 42.515635 v 9.60031 H 37.944062 V 16.914824 H 26.972285 V 3.7242377e-6 Z",
+                  "fill": {},
+                  "id": "path5049",
+                  "name": "path5049",
+                  "stroke": {
+                    "width": 0.264583
+                  },
+                  "type": "path"
+                }
+              ],
+              "preserveAspectRatio": "xMinYMin",
+              "style": {},
+              "viewBox": "0 0 470.41495 372.7999"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "3PL"
+            },
+            "position": {
+              "height": 0.3756,
+              "width": 0.2912,
+              "x": 0.0338,
+              "y": 0.375
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "this.meta.name"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "EMS/ZoneLabels",
+                "pointerEvents": "none"
+              },
+              "textStyle": {
+                "classes": "EMS/ZoneLabels"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "CoordinateContainer"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "aspectRatio": "16:9",
+          "mode": "percent"
+        },
+        "type": "ia.container.coord"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

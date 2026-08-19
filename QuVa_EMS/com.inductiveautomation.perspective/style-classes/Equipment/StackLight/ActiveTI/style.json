@@ -1,0 +1,14 @@
+{
+  "base": {
+    "animation": {
+      "keyframes": {
+        "0%": {
+          "backgroundColor": "#E9AFAF"
+        },
+        "100%": {
+          "backgroundColor": "#FF2727"
+        }
+      }
+    }
+  }
+}

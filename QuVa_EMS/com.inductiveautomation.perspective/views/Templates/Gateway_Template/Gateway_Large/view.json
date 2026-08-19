@@ -1,0 +1,320 @@
+{
+  "custom": {
+    "connectionStatus": true,
+    "enabledPV": false,
+    "highestAlarmPriority": null
+  },
+  "params": {
+    "invertDisplay": true,
+    "tagFolder": [
+      "GW"
+    ],
+    "tagName": [
+      "JSO-SL-EG-01"
+    ],
+    "tagProvider": [
+      "jso-quv-sl-ems-edge-01"
+    ]
+  },
+  "propConfig": {
+    "custom.connectionStatus": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[0]}",
+            "2": "{view.params.tagFolder[0]}",
+            "3": "{view.params.tagName[0]}"
+          },
+          "tagPath": "[{1}]{2}/{3}/Status"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.enabledPV": {
+      "binding": {
+        "config": {
+          "path": "session.custom.visibleDisplays"
+        },
+        "transforms": [
+          {
+            "code": "\tif \"PV\" in value:\n\t\treturn True\n\telse:\n\t\treturn False",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.highestAlarmPriority": {
+      "binding": {
+        "config": {
+          "path": "view.custom.activeAlarmPriorities"
+        },
+        "transforms": [
+          {
+            "code": "\t# Returns the highest priority from the array of active alarm priorities for the array of tags. \n\t\t# 1 - 5 going highest to lowest (1 \u003d Critical, 5 \u003d Diagnostic)\n\thighest \u003d 0\n\tfor alarm in value:\n\t\tif alarm and (alarm \u003e highest or highest \u003d\u003d 0):\n\t\t\thighest \u003d alarm\n\treturn highest",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.invertDisplay": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.tagFolder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "PV_Carousel"
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "enabledPV": "{view.custom.enabledPV}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t\u0027\u0027\u0027\n\t\tPurpose: Defines which icons are unique, or not shared (i.e. an INC is shared since all measurements associated with that device have the same icon).\n\t\t\t\t\tThen determines what size the carousel should take on depending on whether the device has a shared icon or a unique one.\n\t\t\t\t\tThis ensures that unique icons (housed in the embedded views) are given enough space when needed, and that the carousel is completely hidden\n\t\t\t\t\twhen there is a shared icon and PV is disabled.\n\t\u0027\u0027\u0027\n\t\n\t#1A: Identifies the unique icons based on the tagFolder values. Then checks whether PV is enabled. If enabled, passes to 2A. Otherwise, passes to 2B.\n\t\t#2A: For tagFolder structures where the first icon is a unique icon, the size is set to 100%. This is because no unique icons can be placed on the same template \n\t\t\t# as shared icons, so if the first icon is unique, all must be unique. If the first is not unique, it must be shared, and the return ensures 25px \n\t\t\t# is reserved for the shared icon.\n\t\t#2B: Same logic as 2A. However, when PV is disabled and the icons are shared, the carousel is completely hidden since the icons are not housed within the \n\t\t\t# embedded view.\n\t\n\t\n\t#1A\n\tuniqueIcons \u003d [\"RM TEMP\",\"DP\",\"RM RH\",\"RM HUM\",\"GW\"]\n\t\n\tif value[\"enabledPV\"]:\n\t\t#2A\n\t\tif value[\"tagFolder\"][0] in uniqueIcons:\n\t\t\treturn \"100%\"\n\t\telse:\n\t\t\treturn \"calc(100% - 25px)\"\n\telse:\n\t\t#2B\n\t\t\n\t\tif value[\"tagFolder\"][0] in uniqueIcons:\n\t\t\treturn \"100%\"\n\t\telse:\n\t\t\treturn 0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.autoplay.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.views"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# If there is more than one sensor associated with the template instance, autoplay is enabled.\n\tif len(value) \u003e 1:\n\t\treturn True\n\telse:\n\t\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.views": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "activeAlarmPriority": "{view.custom.highestAlarmPriority}",
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "alarmMessaging": "{view.params.alarmMessaging}",
+                      "faceplateTitle": "{view.params.faceplateTitle}",
+                      "invertDisplay": "{view.params.invertDisplay}",
+                      "tagFolder": "{view.params.tagFolder}",
+                      "tagName": "{view.params.tagName}",
+                      "tagProvider": "{view.params.tagProvider}",
+                      "visibleDisplays": "{session.custom.visibleDisplays}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t\u0027\u0027\u0027\n\t\tPurpose: Establishes the view instances dynamically based on what tags are passed into the template.\n\t\u0027\u0027\u0027\n\t\n\t#1A: Identifies the unique icons by name and then loops through all tagNames.\n\t\t#2A: If the tagFolder of the tagName is a unique icon and is listed in the session\u0027s visible displays, then a view is created for it in the carousel.\n\t\t\t\t# Note: equipment is identified with a single option in the visible displays called \"Equipment\". If a folder is not associated with a unique icon,\n\t\t\t\t# it must be associated with a shared one. All shared icons are \"equipment\" and are hidden as a unit. This if statement also checks for that condition.\n\t\t\t\t\n\t#1A\n\tviews \u003d []\n\t\n\tuniqueIcons \u003d [\"DP\",\"RM HUM\",\"RM TEMP\"]\n\tfor index in range(len(value[\u0027tagName\u0027])):\n\t\t#2A\n\t\tif value[\u0027tagFolder\u0027][index] in uniqueIcons and value[\u0027tagFolder\u0027][index] in value[\u0027visibleDisplays\u0027] or (value[\u0027tagFolder\u0027][index] not in uniqueIcons and \u0027Equipment\u0027 in value[\u0027visibleDisplays\u0027]):\n\t\t\tviews.append(\n\t\t\t\t{\n\t\t\t\t  \"viewPath\": \"Templates/Gateway_Template/Gateway_Large_Instance\",\n\t\t\t\t  \"viewParams\": {\n\t\t\t\t    \"alarmMessaging\": value[\u0027alarmMessaging\u0027],\n\t\t\t\t    \"tagFolder\": value[\u0027tagFolder\u0027][index],\n\t\t\t\t    \"tagName\": value[\u0027tagName\u0027][index],\n\t\t\t\t    \"tagProvider\": value[\u0027tagProvider\u0027][index],\n\t\t\t\t    \"activeAlarmPriority\": value[\u0027activeAlarmPriority\u0027],\n\t\t\t\t    \"faceplateTitle\": value[\u0027faceplateTitle\u0027],\n\t\t\t\t    \"invertDisplay\": value[\u0027invertDisplay\u0027],\n\t\t\t\t    \"alarmEvalEnabled\": value[\u0027alarmEvalEnabled\u0027]\n\t\t\t\t  },\n\t\t\t\t  \"direction\": \"row\",\n\t\t\t\t  \"justify\": \"flex-start\",\n\t\t\t\t  \"alignItems\": \"flex-start\"\n\t\t\t\t}\n\t\t\t)\n\treturn views",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "appearance": {
+                "arrows": {
+                  "enabled": false
+                },
+                "dots": {
+                  "enabled": false
+                },
+                "slidePadding": 0
+              },
+              "autoplay": {
+                "pauseOnHover": true,
+                "transitionDelay": 5000
+              },
+              "behavior": {
+                "transitionSpeed": 1000
+              }
+            },
+            "type": "ia.display.carousel"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer",
+          "tooltip": {
+            "enabled": true,
+            "location": "center-right"
+          }
+        },
+        "position": {
+          "shrink": 0
+        },
+        "propConfig": {
+          "meta.tooltip.text": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "activePane": "{./PV_Carousel.props.activePane}",
+                  "tagName": "{view.params.tagName}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\tactiveTag \u003d self.getChild(\"PV_Carousel\").props.views[value[\u0027activePane\u0027]].viewParams.tagName\n\t\n\t\n\treturn activeTag.replace(\u0027/\u0027,\" | \")",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "position.basis": {
+            "binding": {
+              "config": {
+                "expression": "//If the PV is enabled, the flex container will take up 100% of the root container. Otherwise, it will take up 30%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u0027100%\u0027,\u002730%\u0027)"
+              },
+              "type": "expr"
+            }
+          },
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "./PV_Carousel.props.views"
+              },
+              "transforms": [
+                {
+                  "code": "\tif len(value) \u003e 0:\n\t\treturn True\n\telse:\n\t\treturn False",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.direction": {
+            "binding": {
+              "config": {
+                "path": "view.params.invertDisplay"
+              },
+              "transforms": [
+                {
+                  "fallback": "row",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": false,
+                      "output": "row"
+                    },
+                    {
+                      "input": true,
+                      "output": "row-reverse"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "path": "view.custom.connectionStatus"
+              },
+              "transforms": [
+                {
+                  "fallback": "Hover TemplateStyles/Inputfield/InputStyle",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": "Hover TemplateStyles/Inputfield/InputStyle"
+                    },
+                    {
+                      "input": false,
+                      "output": "AlarmsScreen/High_ActUnack Hover TemplateStyles/Inputfield/InputStyle"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "justify": "center",
+          "style": {}
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "location": "center-right"
+      }
+    },
+    "propConfig": {
+      "props.justify": {
+        "binding": {
+          "config": {
+            "path": "view.params.invertDisplay"
+          },
+          "transforms": [
+            {
+              "fallback": "flex-start",
+              "inputType": "scalar",
+              "mappings": [
+                {
+                  "input": true,
+                  "output": "flex-end"
+                }
+              ],
+              "outputType": "scalar",
+              "type": "map"
+            }
+          ],
+          "type": "property"
+        }
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

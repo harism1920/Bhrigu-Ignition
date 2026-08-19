@@ -1,0 +1,14 @@
+{
+  "base": {
+    "style": {}
+  },
+  "variants": [
+    {
+      "pseudo": "hover",
+      "style": {
+        "backgroundColor": "#D5EDF4",
+        "cursor": "pointer"
+      }
+    }
+  ]
+}

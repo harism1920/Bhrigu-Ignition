@@ -1,0 +1,349 @@
+{
+  "custom": {},
+  "params": {
+    "provider": "jso-quv-sl-ems-edge-01"
+  },
+  "propConfig": {
+    "params.provider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 968,
+      "width": 1700
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Temperature Table"
+            },
+            "position": {
+              "basis": "487px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "provider": "{view.params.provider}",
+                      "refresh": "now(10000)"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tresults \u003d system.tag.browse(\"[\"+value[\u0027provider\u0027]+\"]\", {\"tagType\":\"UdtInstance\", \"recursive\":True, \"name\":\"*TEMP*\"}).results\n\tlists \u003d []\n\ttags \u003d [\u0027/BatteryLevel\u0027,\u0027/Present_Value\u0027,\u0027/SignalStrength\u0027]\n\tfor result in results:\n\t\tlists.append(str(result[\u0027fullPath\u0027]))\n\ttagpaths \u003d []\t\n\tfor path in lists:\n\t\tfor tag in tags:\n\t\t\ttagpaths.append(path+tag)\n\ttagValues \u003d system.tag.readBlocking(tagpaths)\n\t#return tagValues\n\tdata \u003d []\n\tn\u003d1\n\tfor i in lists:\n\t\t\n\t\tdata.append({\n\t\t\t\"TagName\": i.split(\"/\")[-1],\n\t\t\t\"Value (DEG C)\": tagValues[3*n-2].getValue(),\n\t\t\t\"Battery Level (%)\": tagValues[3*n-3].getValue(),\n\t\t\t\"Signal Strength (%)\": tagValues[3*n-1].getValue()\n\t\t\t\n\t\t})\n\t\tn\u003d1+n\n\t\n\theaders \u003d [\"TagName\", \"Value (DEG C)\", \"Signal Strength (%)\", \"Battery Level (%)\"]\n\n\t# Convert list of dicts into list of lists (rows)\n\trows \u003d [[row[col] for col in headers] for row in data]\n\t\n\t# Create Ignition dataset\n\tdataset \u003d system.dataset.toDataSet(headers, rows)\n\t\n\t# Return dataset (for Vision table) or bind directly\n\treturn dataset",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.data[0].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM TEMP/WEST_STOR_T_01/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[1].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM TEMP/WEST_STOR_T_02/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[2].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM TEMP/EAST_STOR_T_01/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[3].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM TEMP/EAST_STOR_T_02/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[4].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM TEMP/DEA_VAULT_T_01/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[5].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM TEMP/DEA_VAULT_T_02/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[6].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]Coolers/WI_COOLER_T_01/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[7].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]Coolers/WI_COOLER_T_02/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[8].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]Coolers/PHX_REF_0003/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[9].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]Coolers/PHX_REF_0004/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "cells": {
+                "style": {
+                  "classes": "Page/TableSpacing"
+                }
+              },
+              "selection": {
+                "enableRowSelection": false,
+                "selectedColumn": "TagName",
+                "selectedRow": 9
+              }
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "SensorTables"
+        },
+        "position": {
+          "height": 0.5176,
+          "width": 0.9582,
+          "x": 0.0206,
+          "y": 0.0596
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Label",
+          "tooltip": {
+            "location": "center-left"
+          }
+        },
+        "position": {
+          "height": 0.0331,
+          "width": 0.3065,
+          "x": 0.3443,
+          "y": 0.0152
+        },
+        "props": {
+          "style": {
+            "classes": "Title/Text"
+          },
+          "text": "MONITORING SUMMARY",
+          "textStyle": {
+            "classes": "Title/SummaryTitle",
+            "color": "Black",
+            "fontFamily": "Noto Sans",
+            "whiteSpace": "nowrap"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "AlarmStatusTable"
+            },
+            "position": {
+              "basis": "800px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.enableAcknowledge": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableShelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableUnshelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "activeSortOrder": [
+                "activeTime"
+              ],
+              "columns": {
+                "active": {
+                  "displayPath": {
+                    "order": 2
+                  },
+                  "label": {
+                    "enabled": true,
+                    "order": 1
+                  },
+                  "priority": {
+                    "order": 3
+                  },
+                  "source": {
+                    "order": 5
+                  },
+                  "state": {
+                    "order": 4
+                  }
+                }
+              },
+              "rowStyles": {
+                "activeAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ActAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ActAck"
+                    }
+                  }
+                },
+                "activeUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Blinking_High__ActUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Blinking_Low__ActUnack"
+                    }
+                  }
+                },
+                "clearAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrAck"
+                    }
+                  }
+                },
+                "clearUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrUnack"
+                    }
+                  }
+                }
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": [
+                {
+                  "enabled": true,
+                  "name": "filterAlarm",
+                  "script": "\tPaths \u003d [self.view.params.provider]\n\t\n\tdisplay \u003d str(alarmEvent.get(\u0027source\u0027))\n\t\t\n\talarmResult \u003d False\n\t\n\n\tfor i in Paths:\n\t\tif display.find(i) !\u003d -1:\n\t\t\talarmResult \u003d True\n\t\t\n\t\n\treturn alarmResult"
+                },
+                {
+                  "enabled": false,
+                  "name": "filterShelvedAlarm",
+                  "script": null
+                }
+              ],
+              "messageHandlers": []
+            },
+            "type": "ia.display.alarmstatustable"
+          }
+        ],
+        "meta": {
+          "name": "AlarmFlex"
+        },
+        "position": {
+          "height": 0.3843,
+          "width": 0.9594,
+          "x": 0.0209,
+          "y": 0.5999
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "backgroundColor": "White",
+        "classes": "Header/Header_1"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

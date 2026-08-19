@@ -1,0 +1,14 @@
+{
+  "base": {
+    "style": {
+      "color": "#000000",
+      "fontFamily": "Arial",
+      "fontSize": "20px",
+      "fontWeight": "normal",
+      "overflow": "visible",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "textAlign": "center"
+    }
+  }
+}

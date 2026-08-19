@@ -1,0 +1,367 @@
+{
+  "custom": {
+    "enabledPV": 1
+  },
+  "params": {
+    "tagName": "SDS Control",
+    "tagProvider": "Template"
+  },
+  "propConfig": {
+    "custom.enabledPV": {
+      "binding": {
+        "config": {
+          "path": "session.custom.visibleDisplays"
+        },
+        "transforms": [
+          {
+            "code": "\tif \"PV\" in value:\n\t\treturn 1\n\telse:\n\t\treturn 0",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 150,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "events": {
+                  "component": {
+                    "onActionPerformed": {
+                      "config": {
+                        "script": "\tif self.props.controlValue \u003d\u003d 0:\n\t\tself.session.custom.visibleDisplays.remove(\"PV\")\n\telse:\n\t\tself.session.custom.visibleDisplays.append(\"PV\")\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "MultiStateButton"
+                },
+                "position": {
+                  "basis": "80px"
+                },
+                "propConfig": {
+                  "props.controlValue": {
+                    "binding": {
+                      "config": {
+                        "path": "view.custom.enabledPV"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.indicatorValue": {
+                    "binding": {
+                      "config": {
+                        "path": "this.props.controlValue"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "orientation": "row",
+                  "states": [
+                    {
+                      "selectedStyle": {
+                        "classes": "TemplateStyles/Buttons/MultiStateSelected"
+                      },
+                      "text": "On",
+                      "unselectedStyle": {
+                        "classes": "TemplateStyles/Buttons/MultiStateUnselected"
+                      },
+                      "value": 1
+                    },
+                    {
+                      "selectedStyle": {
+                        "classes": "TemplateStyles/Buttons/MultiStateSelected"
+                      },
+                      "text": "Off",
+                      "unselectedStyle": {
+                        "classes": "TemplateStyles/Buttons/MultiStateUnselected"
+                      },
+                      "value": 0
+                    }
+                  ],
+                  "style": {
+                    "classes": "TemplateStyles/Buttons/MultiStateStyle"
+                  }
+                },
+                "type": "ia.input.multi-state-button"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "height": 45,
+              "width": 247,
+              "x": 28,
+              "y": 26
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "CoordinateContainer_0",
+          "visible": false
+        },
+        "position": {
+          "height": 100,
+          "width": 300,
+          "y": 50
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tif self.props.selected:\n\t\tself.session.custom.visibleDisplays.append(\"RM PI\")\n\telse:\n\t\tself.session.custom.visibleDisplays.remove(\"RM PI\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Pressures"
+            },
+            "propConfig": {
+              "props.selected": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.visibleDisplays"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif \"RM PI\" in value:\n\t\treturn True\n\telse:\n\t\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Text/Text/SmallText",
+                "textAlign": "left"
+              },
+              "text": "Pressures"
+            },
+            "type": "ia.input.checkbox"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tif self.props.selected:\n\t\tself.session.custom.visibleDisplays.append(\"RM TEMP\")\n\telse:\n\t\tself.session.custom.visibleDisplays.remove(\"RM TEMP\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Temperatures"
+            },
+            "propConfig": {
+              "props.selected": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.visibleDisplays"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif \"RM TEMP\" in value:\n\t\treturn True\n\telse:\n\t\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Text/Text/SmallText",
+                "textAlign": "left"
+              },
+              "text": "Temperatures"
+            },
+            "type": "ia.input.checkbox"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tif self.props.selected:\n\t\tself.session.custom.visibleDisplays.append(\"RM HUM\")\n\telse:\n\t\tself.session.custom.visibleDisplays.remove(\"RM HUM\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Humidities"
+            },
+            "propConfig": {
+              "props.selected": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.visibleDisplays"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif \"RM HUM\" in value:\n\t\treturn True\n\telse:\n\t\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Text/Text/SmallText",
+                "textAlign": "left"
+              },
+              "text": "Humidities"
+            },
+            "type": "ia.input.checkbox"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tif self.props.selected:\n\t\tself.session.custom.visibleDisplays.append(\"Equipment\")\n\telse:\n\t\tself.session.custom.visibleDisplays.remove(\"Equipment\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Equipment"
+            },
+            "propConfig": {
+              "props.selected": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.visibleDisplays"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif \"Equipment\" in value:\n\t\treturn True\n\telse:\n\t\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Text/Text/SmallText",
+                "textAlign": "left"
+              },
+              "text": "Equipment"
+            },
+            "type": "ia.input.checkbox"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tif self.props.selected:\n\t\tself.session.custom.visibleDisplays.append(\"PV\")\n\telse:\n\t\tself.session.custom.visibleDisplays.remove(\"PV\")"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Present Values"
+            },
+            "propConfig": {
+              "props.selected": {
+                "binding": {
+                  "config": {
+                    "path": "session.custom.visibleDisplays"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif \"PV\" in value:\n\t\treturn True\n\telse:\n\t\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Text/Text/SmallText",
+                "textAlign": "left"
+              },
+              "text": "Present Values"
+            },
+            "type": "ia.input.checkbox"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "height": 119,
+          "width": 247,
+          "x": 26.5,
+          "y": 15.5
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "classes": "Background/Background"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

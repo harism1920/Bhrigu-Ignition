@@ -1,0 +1,268 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Layout Img"
+        },
+        "position": {
+          "height": 1,
+          "width": 0.85,
+          "x": 0.077
+        },
+        "props": {
+          "fit": {
+            "mode": "percent"
+          },
+          "source": "/system/images/Builtin/Large Images/QuVa/quv-phx-10502-temperature-humidity-sensor-locations v4.png"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "custom": {
+          "PLCName": "[Ignition_ubuntu_edge]",
+          "pointNameHum": "WEST_STOR_H_01",
+          "pointNameTemp": "WEST_STOR_T_01"
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "k6AmAoY0",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "title": "{/root/ZONEA_SensorsFP.custom.pointNameTemp} / {/root/ZONEA_SensorsFP.custom.pointNameHum}",
+                "type": "open",
+                "viewParams": {
+                  "PLCName": "{/root/ZONEA_SensorsFP.custom.PLCName}",
+                  "pointName": "{/root/ZONEA_SensorsFP.custom.pointNameTemp}",
+                  "pointName2": "{/root/ZONEA_SensorsFP.custom.pointNameHum}"
+                },
+                "viewPath": "QuVa/Templates/Point View",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\t\tbackground \u003d {\"classes\": \"Page/FaceplateHover\"}\n\t\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "ZONEA_SensorsFP"
+        },
+        "position": {
+          "height": 0.1338,
+          "rotate": {
+            "anchor": "50% 39%"
+          },
+          "width": 0.0194,
+          "x": 0.2643,
+          "y": 0.7876
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "PLCName": "[Ignition_ubuntu_edge]",
+          "pointNameHum": "WEST_STOR_H_02",
+          "pointNameTemp": "WEST_STOR_T_02"
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "6kvGjoxH",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "title": "{/root/ZONEB_SensorsFP.custom.pointNameTemp} / {/root/ZONEB_SensorsFP.custom.pointNameHum}",
+                "type": "open",
+                "viewParams": {
+                  "PLCName": "{/root/ZONEB_SensorsFP.custom.PLCName}",
+                  "pointName": "{/root/ZONEB_SensorsFP.custom.pointNameTemp}",
+                  "pointName2": "{/root/ZONEB_SensorsFP.custom.pointNameHum}"
+                },
+                "viewPath": "QuVa/Templates/Point View",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\t\tbackground \u003d {\"classes\": \"Page/FaceplateHover\"}\n\t\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "ZONEB_SensorsFP"
+        },
+        "position": {
+          "height": 0.1338,
+          "width": 0.0194,
+          "x": 0.4231,
+          "y": 0.751
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "PLCName": "[Ignition_ubuntu_edge]",
+          "pointNameHum": "EAST_STOR_H_01",
+          "pointNameTemp": "EAST_STOR_T_01"
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "Y-qon4oh",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "title": "{/root/ZONEC_SensorsFP.custom.pointNameTemp} / {/root/ZONEC_SensorsFP.custom.pointNameHum}",
+                "type": "open",
+                "viewParams": {
+                  "PLCName": "{/root/ZONEC_SensorsFP.custom.PLCName}",
+                  "pointName": "{/root/ZONEC_SensorsFP.custom.pointNameTemp}",
+                  "pointName2": "{/root/ZONEC_SensorsFP.custom.pointNameHum}"
+                },
+                "viewPath": "QuVa/Templates/Point View",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\t\tbackground \u003d {\"classes\": \"Page/FaceplateHover\"}\n\t\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "ZONEC_SensorsFP"
+        },
+        "position": {
+          "height": 0.1338,
+          "width": 0.0194,
+          "x": 0.6986,
+          "y": 0.0048
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "PLCName": "[Ignition_ubuntu_edge]",
+          "pointNameHum": "WEST_STOR_H_03",
+          "pointNameTemp": "WEST_STOR_T_03"
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "Y-qon4oh",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "title": "{/root/ZONED_SensorsFP.custom.pointNameTemp} / {/root/ZONED_SensorsFP.custom.pointNameHum}",
+                "type": "open",
+                "viewParams": {
+                  "PLCName": "{/root/ZONED_SensorsFP.custom.PLCName}",
+                  "pointName": "{/root/ZONED_SensorsFP.custom.pointNameTemp}",
+                  "pointName2": "{/root/ZONED_SensorsFP.custom.pointNameHum}"
+                },
+                "viewPath": "QuVa/Templates/Point View",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\t\tbackground \u003d {\"classes\": \"Page/FaceplateHover\"}\n\t\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "ZONED_SensorsFP"
+        },
+        "position": {
+          "height": 0.1338,
+          "width": 0.0194,
+          "x": 0.1193,
+          "y": 0.2145
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": 0.0347,
+      "y": -0.0678
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

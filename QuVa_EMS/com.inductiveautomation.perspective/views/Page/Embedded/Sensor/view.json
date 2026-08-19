@@ -1,0 +1,128 @@
+{
+  "custom": {
+    "PLCName": null
+  },
+  "params": {
+    "PLCName": null,
+    "pointName": "value"
+  },
+  "propConfig": {
+    "custom.PLCName": {
+      "binding": {
+        "config": {
+          "expression": ""
+        },
+        "transforms": [
+          {
+            "code": "\tPLCS \u003d [\"[EMSGRV01]\", \"[EMSGRV02]\"]\n\t\t\n\tresultsPLC1 \u003d system.tag.browse(PLCS[0])\n\t\n\tfor i in resultsPLC1.getResults():\n\t\tstringPath \u003d str(i[\u0027fullPath\u0027])\n\t\t#print stringPath\n\t\tif system.tag.exists(stringPath +  \"/\" + self.params.pointName):\n\t\t\tvalue \u003d stringPath+\"/\"\n\t\t\treturn value\n\tresultsPLC2 \u003d system.tag.browse(PLCS[1])\n\t\n\tfor i in resultsPLC2.getResults():\n\t\tstringPath \u003d str(i[\u0027fullPath\u0027])\n\t\t#print stringPath\n\t\tif system.tag.exists(stringPath + \"/\" + self.params.pointName):\n\t\t\tvalue \u003d stringPath+\"/\"\n\t\t\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "params.PLCName": {
+      "binding": {
+        "config": {
+          "expression": ""
+        },
+        "transforms": [
+          {
+            "code": "\tPLCS \u003d [\"[EMSGRV01]\", \"[EMSGRV02]\"]\n\t\t\t\n\tresultsPLC1 \u003d system.tag.browse(PLCS[0])\n\t\n\tfor i in resultsPLC1.getResults():\n\t\tstringPath \u003d str(i[\u0027fullPath\u0027])\n\t\t#print stringPath\n\t\tif system.tag.exists(stringPath +  \"/\" + self.params.pointName):\n\t\t\tvalue \u003d stringPath+\"/\"\n\t\t\treturn value\n\tresultsPLC2 \u003d system.tag.browse(PLCS[1])\n\t\n\tfor i in resultsPLC2.getResults():\n\t\tstringPath \u003d str(i[\u0027fullPath\u0027])\n\t\t#print stringPath\n\t\tif system.tag.exists(stringPath + \"/\" + self.params.pointName):\n\t\t\tvalue \u003d stringPath+\"/\"\n\t\t\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.pointName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 45,
+      "width": 101
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "MHHxT9M6",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "title": "{view.params.pointName}",
+                "type": "open",
+                "viewParams": {
+                  "PLCName": "{view.params.PLCName}",
+                  "pointName": "{view.params.pointName}"
+                },
+                "viewPath": "Equipment/Point View",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            }
+          }
+        },
+        "meta": {
+          "name": "Label",
+          "tooltip": {
+            "enabled": true
+          }
+        },
+        "position": {
+          "height": 0.8519,
+          "width": 0.9718,
+          "x": 0.0165,
+          "y": 0.0236
+        },
+        "propConfig": {
+          "meta.tooltip.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.pointName"
+              },
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.pointName"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Page/layoutPoint"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

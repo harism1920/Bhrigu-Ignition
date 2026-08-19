@@ -1,0 +1,101 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 900,
+      "width": 1700
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "props": {
+          "style": {
+            "classes": "Title/LargeTitle"
+          },
+          "text": "QC Bacterial Room 118"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "AlarmStatusTable"
+            },
+            "position": {
+              "height": 0.4706,
+              "width": 0.9447,
+              "x": 0.0288,
+              "y": 0.4918
+            },
+            "type": "ia.display.alarmstatustable"
+          },
+          {
+            "meta": {
+              "name": "EmbeddedView_1"
+            },
+            "position": {
+              "height": 0.3765,
+              "width": 0.1882,
+              "x": ".1959",
+              "y": 0.0835
+            },
+            "props": {
+              "params": {
+                "PLCName": "[EMSGRV01]Alarm Test/"
+              },
+              "path": "Equipment/Incubator"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "EmbeddedView_2"
+            },
+            "position": {
+              "height": 0.3765,
+              "width": 0.1882,
+              "x": ".6241",
+              "y": 0.0835
+            },
+            "props": {
+              "params": {
+                "PLCName": "[EMSGRV01]Alarm Test/"
+              },
+              "path": "Equipment/Incubator"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "CoordinateContainer"
+        },
+        "position": {
+          "basis": "850px"
+        },
+        "props": {
+          "mode": "percent"
+        },
+        "type": "ia.container.coord"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Page/Background"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

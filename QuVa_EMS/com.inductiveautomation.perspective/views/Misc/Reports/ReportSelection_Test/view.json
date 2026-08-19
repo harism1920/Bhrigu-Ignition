@@ -1,0 +1,296 @@
+{
+  "custom": {
+    "ActiveTab": 2
+  },
+  "params": {},
+  "propConfig": {
+    "custom.ActiveTab": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 636,
+      "width": 1403
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "HistoricalTrends"
+                },
+                "position": {
+                  "tabIndex": 2
+                },
+                "props": {
+                  "params": {
+                    "endDate": {
+                      "$": [
+                        "ts",
+                        192,
+                        1719556644433
+                      ],
+                      "$ts": 1719639540000
+                    },
+                    "startDate": {
+                      "$": [
+                        "ts",
+                        192,
+                        1719556339897
+                      ],
+                      "$ts": 1719291600000
+                    }
+                  },
+                  "path": "Misc/Reports/Tabs/HistoricalTrends TEST"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "AuditTrail"
+                },
+                "props": {
+                  "params": {
+                    "endDate": {
+                      "$": [
+                        "ts",
+                        192,
+                        1719614833363
+                      ],
+                      "$ts": 1719532800000
+                    },
+                    "startDate": {
+                      "$": [
+                        "ts",
+                        192,
+                        1719614843330
+                      ],
+                      "$ts": 1719446400000
+                    }
+                  },
+                  "path": "Misc/Reports/Tabs/AuditTrail"
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "Alarms"
+                },
+                "position": {
+                  "tabIndex": 1
+                },
+                "props": {
+                  "params": {
+                    "endDate": {
+                      "$": [
+                        "ts",
+                        192,
+                        1719614833363
+                      ],
+                      "$ts": 1719532800000
+                    },
+                    "startDate": {
+                      "$": [
+                        "ts",
+                        192,
+                        1719614843330
+                      ],
+                      "$ts": 1719446400000
+                    }
+                  },
+                  "path": "Misc/Reports/Tabs/Alarms_Test"
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tself.view.custom.ActiveTab \u003d self.props.currentTabIndex"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "TabContainer"
+            },
+            "position": {
+              "basis": "600px",
+              "grow": 1
+            },
+            "props": {
+              "currentTabIndex": 2,
+              "menuType": "modern",
+              "tabSize": {
+                "width": 125
+              },
+              "tabs": [
+                "Audit Trail",
+                "Alarms",
+                "Historical"
+              ]
+            },
+            "type": "ia.container.tab"
+          }
+        ],
+        "meta": {
+          "name": "ReportSelector"
+        },
+        "position": {
+          "basis": "800px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ReportViewer"
+            },
+            "position": {
+              "basis": "450px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.timeZoneId": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.timeZoneId"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.userName": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.auth.user.userName"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.ActiveTab"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "Null",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "Audit Trail Report New"
+                        },
+                        {
+                          "input": 1,
+                          "output": "Alarms Report_New_Test"
+                        },
+                        {
+                          "input": 2,
+                          "output": "Historical Trends Report_N timezonedebug"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "page": 1,
+              "pageCount": 2,
+              "params": {
+                "EndDate": {
+                  "$": [
+                    "ts",
+                    192,
+                    1771025700146
+                  ],
+                  "$ts": 1771025700145
+                },
+                "StartDate": {
+                  "$": [
+                    "ts",
+                    192,
+                    1771025700145
+                  ],
+                  "$ts": 1771023900145
+                },
+                "dpFilter": "All",
+                "interval": 30,
+                "interval_unit": "sec",
+                "priorityFilter": "All",
+                "selectedTags": []
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": null,
+              "messageHandlers": [
+                {
+                  "messageType": "historicalTrend",
+                  "pageScope": true,
+                  "script": "\n\tselectedTags \u003d payload[\"selectedTags\"]\n\treportName \u003d payload[\"reportName\"]\n\tstartDate \u003d payload[\"startDate\"]\n\tendDate \u003d payload[\"endDate\"]\n\tinterval \u003d payload[\"interval\"]\n\tinterval_unit \u003d payload[\"interval_unit\"]\n\t#timeZone \u003d payload[\"timeZoneId\"]\n\t\n\tself.props.params.StartDate \u003d startDate\n\tself.props.params.EndDate \u003d endDate\n\tself.props.params.selectedTags \u003d selectedTags\n\tself.props.source \u003d reportName\n\tself.props.params.interval \u003d interval\n\tself.props.params.interval_unit \u003d interval_unit\n\t#self.props.params.timeZoneId \u003d timeZone",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "auditTrail",
+                  "pageScope": true,
+                  "script": "\treportName \u003d payload[\"reportName\"]\n\tstartDate \u003d payload[\"startDate\"]\n\tendDate \u003d payload[\"endDate\"]\n\n\tself.props.params.StartDate \u003d startDate\n\tself.props.params.EndDate \u003d endDate\n\tself.props.source \u003d reportName",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "alarms",
+                  "pageScope": true,
+                  "script": "\n\tselectedTags \u003d payload[\"selectedTags\"]\n\treportName \u003d payload[\"reportName\"]\n\tstartDate \u003d payload[\"startDate\"]\n\tendDate \u003d payload[\"endDate\"]\n\tpriorityFilter \u003d payload[\"priorityFilter\"]\n\tdpFilter \u003d payload[\"dpFilter\"]\n\ttimezone \u003d payload[\"TimeZoneId\"]\n\n\tself.props.params.StartDate \u003d startDate\n\tself.props.params.EndDate \u003d endDate\n\tself.props.params.selectedTags \u003d selectedTags\n\tself.props.params.priorityFilter \u003d priorityFilter\n\tself.props.params.dpFilter \u003d dpFilter\n\tself.props.source \u003d reportName\n\tself.props.params.timeZoneId \u003d timezone",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "alarmCounts",
+                  "pageScope": true,
+                  "script": "\n\treportName \u003d payload[\"reportName\"]\n\tstartDate \u003d payload[\"startDate\"]\n\tendDate \u003d payload[\"endDate\"]\n\tpriorityFilter \u003d payload[\"priorityFilter\"]\n\tdpFilter \u003d payload[\"dpFilter\"]\n\tminAlarmCount \u003d payload[\"minAlarmCount\"]\n\n\tself.props.params.StartDate \u003d startDate\n\tself.props.params.EndDate \u003d endDate\n\tself.props.params.priorityFilter \u003d priorityFilter\n\tself.props.params.dpFilter \u003d dpFilter\n\tself.props.params.minAlarmCount \u003d minAlarmCount\n\tself.props.source \u003d reportName",
+                  "sessionScope": false,
+                  "viewScope": false
+                },
+                {
+                  "messageType": "tagConfigs",
+                  "pageScope": true,
+                  "script": "\t\n\tselectedTags \u003d payload[\"selectedTags\"]\n\treportName \u003d payload[\"reportName\"]\n\t\n\tself.props.params.selectedTags \u003d selectedTags\n\tself.props.source \u003d reportName\n\t# implement your handler here",
+                  "sessionScope": false,
+                  "viewScope": false
+                }
+              ]
+            },
+            "type": "ia.reporting.report-viewer"
+          }
+        ],
+        "meta": {
+          "name": "ReportViewer"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,5 @@
+.resources/
+*.gwbk
+*.gwbk.bak
+.DS_Store
+Thumbs.db

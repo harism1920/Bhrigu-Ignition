@@ -1,0 +1,439 @@
+{
+  "custom": {
+    "editingMode": false
+  },
+  "params": {
+    "ID": "value",
+    "emailAddress": "aaron.wong@jsatautomation.com",
+    "firstName": "Aaron",
+    "lastName": "Wong",
+    "phoneNumber": "510-123-4567"
+  },
+  "propConfig": {
+    "custom.editingMode": {
+      "persistent": true
+    },
+    "params.ID": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.emailAddress": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.firstName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.lastName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.phoneNumber": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tif self.view.custom.editingMode !\u003d True:\n\t\tsystem.perspective.openDock(\"EditUserAlarms\", params \u003d {\"firstName\": self.view.params.firstName, \"lastName\": self.view.params.lastName, \"id\": self.view.params.ID})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "path": "material/person",
+          "style": {
+            "borderStyle": "none",
+            "classes": "Hover",
+            "margin": "0 10px"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "meta": {
+          "name": "Name"
+        },
+        "position": {
+          "basis": "150px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "firstName": "{view.params.firstName}",
+                  "lastName": "{view.params.lastName}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "expression": "{value}[\u0027firstName\u0027] + \" \" + {value}[\u0027lastName\u0027]",
+                  "type": "expression"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Email"
+        },
+        "position": {
+          "basis": "350px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "path": "view.custom.editingMode"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.custom.editingMode"
+              },
+              "transforms": [
+                {
+                  "fallback": "transparent",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": "white"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.style.borderStyle": {
+            "binding": {
+              "config": {
+                "path": "view.custom.editingMode"
+              },
+              "transforms": [
+                {
+                  "fallback": "none",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": "solid"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.style.opacity": {
+            "binding": {
+              "config": {
+                "path": "view.custom.editingMode"
+              },
+              "transforms": [
+                {
+                  "fallback": "80%",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": "100%"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.emailAddress"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Text/SmallText",
+            "marginRight": "5px"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "Phone"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "path": "view.custom.editingMode"
+              },
+              "type": "property"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "path": "view.custom.editingMode"
+              },
+              "transforms": [
+                {
+                  "fallback": "transparent",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": "white"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.style.borderStyle": {
+            "binding": {
+              "config": {
+                "path": "view.custom.editingMode"
+              },
+              "transforms": [
+                {
+                  "fallback": "none",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": "solid"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.style.opacity": {
+            "binding": {
+              "config": {
+                "path": "view.custom.editingMode"
+              },
+              "transforms": [
+                {
+                  "fallback": "80%",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": "100%"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.phoneNumber"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Text/Text/SmallText"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.openPopup(str(self.view.params.ID), \"QuVa/Templates/Alarm Assignments/Framework/Confirm Update\", params \u003d {\"confirmType\": \"deleteUser\", \"id\": self.view.params.ID, \"confirmMessage\": \"Delete this user?\"}, showCloseIcon \u003d False)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Delete",
+          "tooltip": {
+            "enabled": true,
+            "text": "Delete user"
+          }
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.editingMode"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "color": "#D63A3A",
+          "path": "material/delete_forever",
+          "style": {
+            "borderStyle": "none",
+            "classes": "Hover"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\n\tif self.view.custom.editingMode \u003d\u003d True:\n\t\tif self.getSibling(\"Email\").props.text !\u003d self.view.params.emailAddress or self.getSibling(\"Phone\").props.text !\u003d self.view.params.phoneNumber:\n\t\t\tsystem.perspective.openPopup(self.view.params.ID, \"QuVa/Templates/Alarm Assignments/Framework/Confirm Update\", {\"id\": self.view.params.ID, \"confirmMessage\": \"Update this user?\", \"confirmType\": \"editUser\"}, showCloseIcon \u003d False)\n\t\telse:\n\t\t\tself.view.custom.editingMode \u003d not self.view.custom.editingMode\n\telse:\n\t\tself.view.custom.editingMode \u003d not self.view.custom.editingMode"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Edit",
+          "tooltip": {
+            "enabled": true,
+            "text": "Edit user info"
+          }
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "propConfig": {
+          "props.color": {
+            "binding": {
+              "config": {
+                "path": "view.custom.editingMode"
+              },
+              "transforms": [
+                {
+                  "fallback": "#000000",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": "#4672F5"
+                    }
+                  ],
+                  "outputType": "color",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "path": "material/edit",
+          "style": {
+            "borderStyle": "none",
+            "classes": "Hover",
+            "margin": "0 4px"
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "borderRadius": "20px",
+        "boxShadow": "0px 0px 5px black",
+        "classes": "Text/Text/SmallText",
+        "margin": "5px 0px",
+        "textAlign": "start"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "editUser",
+          "pageScope": true,
+          "script": "\t# implement your handler here\n\tif payload[\"confirm\"] \u003d\u003d False and self.view.params.ID \u003d\u003d payload[\"id\"]:\n\t\tself.getChild(\"Email\").props.text \u003d self.view.params.emailAddress\n\t\tself.getChild(\"Phone\").props.text \u003d self.view.params.phoneNumber\n\t\tself.view.custom.editingMode \u003d False\n\telif payload[\"confirm\"] \u003d\u003d True and self.view.params.ID \u003d\u003d payload[\"id\"]:\n\t\t#validate input\n\t\t#update if validated, error message if not\n\t\tif AlarmAssignments.validateUserInput(self.getChild(\"Email\").props.text, \"email\") \u003d\u003d False and AlarmAssignments.validateUserInput(self.getChild(\"Phone\").props.text, \"phone\") \u003d\u003d False:\n\t\t\tsystem.perspective.openPopup(self.getChild(\"Email\").props.text, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Email address and phone number are not correctly formatted.\"})\n\t\telif AlarmAssignments.validateUserInput(self.getChild(\"Email\").props.text, \"email\") \u003d\u003d False:\n\t\t\tsystem.perspective.openPopup(self.getChild(\"Email\").props.text, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Email address is not correctly formatted.\"})\n\t\telif self.getChild(\"Phone\").props.text !\u003d None and AlarmAssignments.validateUserInput(self.getChild(\"Phone\").props.text, \"phone\") \u003d\u003d False:\n\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Phone number is not correctly formatted.\"})\n\t\telse:\n\t\t\tif system.db.runNamedQuery(\"AlarmsScreen/editUser\", {\"userId\": self.view.params.ID, \"emailAddress\": self.getChild(\"Email\").props.text, \"phoneNumber\": self.getChild(\"Phone\").props.text}):\n\t\t\t\tself.view.custom.editingMode \u003d False\n\t\t\t\t#system.perspective.refresh()",
+          "sessionScope": false,
+          "viewScope": false
+        },
+        {
+          "messageType": "deleteUser",
+          "pageScope": true,
+          "script": "\t# implement your handler here\n\tif payload[\"confirm\"] \u003d\u003d True and str(self.view.params.ID) \u003d\u003d str(payload[\"id\"]):\n\t\tlogger \u003d system.util.getLogger(\"my logger\")\n\t\tlogger.info(\"Delete id:\" + str(self.view.params.ID))\n\t\tsystem.db.runNamedQuery(\"AlarmsScreen/deleteUser\",{\"userId\": int(self.view.params.ID)})\n\t\tself.view.custom.editingMode \u003d False\n\t\t#system.perspective.refresh()",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

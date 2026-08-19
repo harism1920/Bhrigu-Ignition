@@ -1,0 +1,668 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 260
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Features"
+        },
+        "position": {
+          "grow": 1,
+          "shrink": 0
+        },
+        "propConfig": {
+          "props.items[0].style.fontWeight": {
+            "binding": {
+              "config": {
+                "path": "page.props.path"
+              },
+              "transforms": [
+                {
+                  "expression": "if ({value} \u003d {this.props.items[0].target}, \"bold\", \"normal\")",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.items[1].items[0].items[5].visible": {
+            "binding": {
+              "config": {
+                "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_ADMIN\",\"Authenticated/Roles/JSATONE_OPR\",\"Authenticated/Roles/JSATONE_VIEW_ONLY\") \u003d True"
+              },
+              "type": "expr"
+            }
+          },
+          "props.items[1].items[0].items[6].visible": {
+            "binding": {
+              "config": {
+                "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_ADMIN\",\"Authenticated/Roles/JSATONE_OPR\",\"Authenticated/Roles/JSATONE_VIEW_ONLY\") \u003d True"
+              },
+              "type": "expr"
+            }
+          },
+          "props.items[1].items[1].visible": {
+            "binding": {
+              "config": {
+                "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_ADMIN\",\"Authenticated/Roles/JSATONE_OPR\",\"Authenticated/Roles/JSATONE_VIEW_ONLY\") \u003d True"
+              },
+              "type": "expr"
+            }
+          },
+          "props.items[1].style.fontWeight": {
+            "binding": {
+              "config": {
+                "path": "page.props.path"
+              },
+              "transforms": [
+                {
+                  "expression": "if ({value} \u003d {this.props.items[1].target}, \"bold\", \"normal\")",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.items[5].visible": {
+            "binding": {
+              "config": {
+                "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_ADMIN\",\"Authenticated/Roles/JSATONE_OPR\",\"Authenticated/Roles/JSATONE_VIEW_ONLY\") \u003d True"
+              },
+              "enabled": false,
+              "type": "expr"
+            }
+          },
+          "props.items[7].visible": {
+            "binding": {
+              "config": {
+                "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_ADMIN\",\"Authenticated/Roles/JSATONE_OPR\",\"Authenticated/Roles/JSATONE_VIEW_ONLY\") \u003d True"
+              },
+              "enabled": false,
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "backActionStyle": {
+            "backgroundColor": "#455A64",
+            "classes": "Menu/All_Header"
+          },
+          "backActionText": "Previous Menu",
+          "itemStyle": {
+            "backgroundColor": "#90A4AE",
+            "classes": "Menu/Navigation/Item"
+          },
+          "items": [
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/home"
+                },
+                "text": "Home"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": ""
+              },
+              "target": "/"
+            },
+            {
+              "items": [
+                {
+                  "backActionText": "",
+                  "enabled": true,
+                  "items": [
+                    {
+                      "enabled": true,
+                      "items": [],
+                      "label": {
+                        "icon": {
+                          "path": ""
+                        },
+                        "text": "Syringe Filler 1"
+                      },
+                      "navIcon": {
+                        "path": ""
+                      },
+                      "resetOnClick": false,
+                      "showHeader": true,
+                      "style": {
+                        "classes": ""
+                      },
+                      "target": "/Syringe-BMB1",
+                      "visible": true
+                    },
+                    {
+                      "backActionText": "",
+                      "enabled": true,
+                      "items": [],
+                      "label": {
+                        "icon": {
+                          "path": ""
+                        },
+                        "text": "Syringe Filler 2"
+                      },
+                      "navIcon": {
+                        "path": ""
+                      },
+                      "resetOnClick": false,
+                      "showHeader": true,
+                      "style": {
+                        "classes": ""
+                      },
+                      "target": "/Syringe-BMB2",
+                      "visible": true
+                    },
+                    {
+                      "backActionText": "",
+                      "enabled": true,
+                      "items": [],
+                      "label": {
+                        "icon": {
+                          "path": ""
+                        },
+                        "text": "Syringe Filler 3"
+                      },
+                      "navIcon": {
+                        "path": ""
+                      },
+                      "resetOnClick": false,
+                      "showHeader": true,
+                      "style": {
+                        "classes": ""
+                      },
+                      "target": "/Syringe-BMB3",
+                      "visible": true
+                    },
+                    {
+                      "backActionText": "",
+                      "enabled": true,
+                      "items": [],
+                      "label": {
+                        "icon": {
+                          "path": ""
+                        },
+                        "text": "Production Alarms"
+                      },
+                      "navIcon": {
+                        "path": ""
+                      },
+                      "resetOnClick": false,
+                      "showHeader": true,
+                      "style": {
+                        "classes": ""
+                      },
+                      "target": "/Production-Alarms",
+                      "visible": true
+                    },
+                    {
+                      "backActionText": "",
+                      "enabled": true,
+                      "items": [],
+                      "label": {
+                        "icon": {
+                          "path": ""
+                        },
+                        "text": "Plumat Dashboard"
+                      },
+                      "navIcon": {
+                        "path": ""
+                      },
+                      "resetOnClick": false,
+                      "showHeader": true,
+                      "style": {
+                        "classes": ""
+                      },
+                      "target": "/plumats",
+                      "visible": true
+                    },
+                    {
+                      "backActionText": "",
+                      "enabled": true,
+                      "items": [],
+                      "label": {
+                        "icon": {
+                          "path": ""
+                        },
+                        "text": "SFM Downtime Tracker Report"
+                      },
+                      "navIcon": {
+                        "path": ""
+                      },
+                      "resetOnClick": false,
+                      "showHeader": true,
+                      "style": {
+                        "classes": ""
+                      },
+                      "target": "/SFM-Downtime"
+                    },
+                    {
+                      "backActionText": "",
+                      "enabled": true,
+                      "items": [],
+                      "label": {
+                        "icon": {
+                          "path": ""
+                        },
+                        "text": "Plumat Report"
+                      },
+                      "navIcon": {
+                        "path": ""
+                      },
+                      "resetOnClick": false,
+                      "showHeader": true,
+                      "style": {
+                        "classes": ""
+                      },
+                      "target": "/plumat-report"
+                    },
+                    {
+                      "backActionText": "",
+                      "enabled": true,
+                      "items": [],
+                      "label": {
+                        "icon": {
+                          "path": ""
+                        },
+                        "text": "Production KPI\u0027s"
+                      },
+                      "navIcon": {
+                        "path": ""
+                      },
+                      "resetOnClick": false,
+                      "showHeader": false,
+                      "style": {
+                        "classes": ""
+                      },
+                      "target": "/ProductionKPI",
+                      "visible": true
+                    }
+                  ],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "Production Menu"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "",
+                  "visible": true
+                },
+                {
+                  "backActionText": "",
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "BMB Clean Room Facility Report"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/RoomReport"
+                },
+                {
+                  "backActionText": "",
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "EMS BLDG-1 Overview"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/EMS/Floor_Layout/1",
+                  "visible": true
+                },
+                {
+                  "backActionText": "",
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "EMS BLDG-2 Overview"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/EMS/Floor_Layout/2",
+                  "visible": true
+                },
+                {
+                  "backActionText": "",
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "Alarm BLDG-1 Overview"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/OverviewScreen/Building1",
+                  "visible": true
+                },
+                {
+                  "backActionText": "",
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "Alarm BLDG-2 Overview"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/OverviewScreen/Building2",
+                  "visible": true
+                }
+              ],
+              "label": {
+                "icon": {
+                  "path": "material/personal_video"
+                },
+                "text": "Bloomsbury, NJ"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": ""
+              },
+              "target": ""
+            },
+            {
+              "items": [
+                {
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "Floor Layout"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/Layout-PHX",
+                  "visible": true
+                },
+                {
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "Monitoring Summary"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/Summary-PHX",
+                  "visible": true
+                }
+              ],
+              "label": {
+                "icon": {
+                  "path": "material/personal_video"
+                },
+                "text": "Phoenix, AZ"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": ""
+            },
+            {
+              "items": [
+                {
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "West Airport"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/SL/WAP/FullSite",
+                  "visible": true
+                },
+                {
+                  "backActionText": "",
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": "Monitoring Summary"
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "/Summary-SL",
+                  "visible": true
+                }
+              ],
+              "label": {
+                "icon": {
+                  "path": "material/personal_video"
+                },
+                "text": "Sugar Land, TX"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": ""
+            },
+            {
+              "items": [
+                {
+                  "backActionText": "",
+                  "enabled": true,
+                  "items": [],
+                  "label": {
+                    "icon": {
+                      "path": ""
+                    },
+                    "text": ""
+                  },
+                  "navIcon": {
+                    "path": ""
+                  },
+                  "resetOnClick": false,
+                  "showHeader": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "target": "",
+                  "visible": false
+                }
+              ],
+              "label": {
+                "icon": {
+                  "path": "material/personal_video"
+                },
+                "text": "Temple, TX"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "",
+              "visible": false
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/show_chart"
+                },
+                "text": "Reports"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/Reports",
+              "visible": true
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/alarm"
+                },
+                "text": "Alarms"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/Alarms",
+              "visible": true
+            },
+            {
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/network_check"
+                },
+                "text": "Network Diagnostics"
+              },
+              "navIcon": {},
+              "showHeader": false,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/network-diagnostics",
+              "visible": true
+            },
+            {
+              "backActionText": "",
+              "enabled": true,
+              "items": [],
+              "label": {
+                "icon": {
+                  "path": "material/stacked_line_chart"
+                },
+                "text": "Trending"
+              },
+              "navIcon": {},
+              "resetOnClick": false,
+              "showHeader": true,
+              "style": {
+                "classes": "",
+                "fontWeight": "normal"
+              },
+              "target": "/trends",
+              "visible": true
+            }
+          ],
+          "style": {
+            "classes": "Menu/MenuBlueBackground"
+          }
+        },
+        "type": "ia.navigation.menutree"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Header/Header Menu/MenuBlueBackground"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

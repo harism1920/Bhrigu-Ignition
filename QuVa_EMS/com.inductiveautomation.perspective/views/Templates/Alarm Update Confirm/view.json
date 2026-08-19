@@ -1,0 +1,90 @@
+{
+  "custom": {},
+  "params": {
+    "message": "value",
+    "popupType": "value"
+  },
+  "propConfig": {
+    "params.message": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.popupType": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 150,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 0.32,
+          "width": 0.93,
+          "x": 0.0367,
+          "y": 0.1343
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.message"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Page/Alarm/TextCenter"
+          },
+          "textStyle": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tif self.view.params.popupType \u003d\u003d \"error\":\n\t\tsystem.perspective.closePopup(\u0027Alarm confirm\u0027)\n\t\tsystem.perspective.sendMessage(\u0027writeComplete\u0027, scope \u003d \u0027session\u0027)\n\t\n\telif self.view.params.popupType \u003d\u003d \"success\":\n\t\tsystem.perspective.closePopup(\u0027Alarm confirm\u0027)\n\t\tsystem.perspective.sendMessage(\u0027writeComplete\u0027, scope \u003d \u0027session\u0027)\n\telse:\n\t\tsystem.perspective.closePopup(\u0027Alarm confirm\u0027)\n\t\tsystem.perspective.sendMessage(\u0027writeComplete\u0027, scope \u003d \u0027session\u0027)\n\t"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button"
+        },
+        "position": {
+          "height": 0.2267,
+          "width": 0.2667,
+          "x": 0.3666,
+          "y": 0.5801
+        },
+        "props": {
+          "text": "Ok"
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

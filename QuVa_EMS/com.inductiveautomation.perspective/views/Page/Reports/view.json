@@ -1,0 +1,141 @@
+{
+  "custom": {},
+  "params": {
+    "tagPaths": {
+      "item_0": "test1",
+      "item_1": "test2"
+    }
+  },
+  "propConfig": {
+    "params.feature": {
+      "paramDirection": "input"
+    },
+    "params.tagPaths": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tier1": {
+      "paramDirection": "input"
+    },
+    "params.tier2": {
+      "paramDirection": "input"
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "56px",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "icon": "show_chart",
+            "text": "Reports"
+          },
+          "path": "Page/Embedded/Title"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "ReportViewer"
+        },
+        "position": {
+          "basis": "700px"
+        },
+        "propConfig": {
+          "props.params.EndDate": {
+            "binding": {
+              "config": {
+                "path": "../EndTimeInput.props.value"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.StartDate": {
+            "binding": {
+              "config": {
+                "path": "../StartTimeInput.props.value"
+              },
+              "type": "property"
+            }
+          },
+          "props.params.tagPaths": {
+            "binding": {
+              "config": {
+                "path": "view.params.tagPaths"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "page": 1,
+          "pageCount": 56,
+          "params": {
+            "EQ": "FRZ1"
+          },
+          "source": "JSat Report Template 2"
+        },
+        "type": "ia.reporting.report-viewer"
+      },
+      {
+        "meta": {
+          "name": "StartTimeInput"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "formattedValue": "Jul 14, 2022 10:00 AM",
+          "placeholder": "Select start date",
+          "value": {
+            "$": [
+              "ts",
+              0,
+              1657844608531
+            ],
+            "$ts": 1657792800000
+          }
+        },
+        "type": "ia.input.date-time-input"
+      },
+      {
+        "meta": {
+          "name": "EndTimeInput"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "formattedValue": "Jul 15, 2022 12:00 PM",
+          "placeholder": "Select end date",
+          "value": {
+            "$": [
+              "ts",
+              0,
+              1657844611450
+            ],
+            "$ts": 1657886400000
+          }
+        },
+        "type": "ia.input.date-time-input"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Page/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

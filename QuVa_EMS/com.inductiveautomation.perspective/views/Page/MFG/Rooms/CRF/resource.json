@@ -1,0 +1,17 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "view.json",
+    "thumbnail.png"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "Aaron Wong",
+      "timestamp": "2023-01-10T23:43:28Z"
+    },
+    "lastModificationSignature": "f1efc87d983d81fc4a22189711ded28046e54e0bda107218d6ed0e1c19b31bb1"
+  }
+}

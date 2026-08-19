@@ -1,0 +1,45 @@
+{
+  "scope": "DG",
+  "version": 2,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "query.sql"
+  ],
+  "attributes": {
+    "useMaxReturnSize": false,
+    "autoBatchEnabled": false,
+    "fallbackValue": "",
+    "maxReturnSize": 100,
+    "cacheUnit": "SEC",
+    "type": "Query",
+    "enabled": true,
+    "cacheAmount": 1,
+    "cacheEnabled": false,
+    "database": "sqldb_quv_bnb_eus_01_prod_01",
+    "fallbackEnabled": false,
+    "lastModificationSignature": "e672126724297f8c0c944d947c1ee8ae5d1fb51676f6b1cbad6608586b142cfa",
+    "permissions": [
+      {
+        "zone": "",
+        "role": ""
+      }
+    ],
+    "lastModification": {
+      "actor": "QVNBNB01",
+      "timestamp": "2025-03-27T19:40:31Z"
+    },
+    "parameters": [
+      {
+        "type": "Parameter",
+        "identifier": "tagName",
+        "sqlType": 7
+      },
+      {
+        "type": "Parameter",
+        "identifier": "alarmName",
+        "sqlType": 7
+      }
+    ]
+  }
+}

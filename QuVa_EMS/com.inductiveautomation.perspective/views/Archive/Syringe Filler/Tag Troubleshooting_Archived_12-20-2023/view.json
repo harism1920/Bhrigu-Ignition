@@ -1,0 +1,89 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1600,
+      "width": 1600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Syringe Filler 1"
+            },
+            "position": {
+              "basis": "525px"
+            },
+            "props": {
+              "params": {
+                "deviceName": "USBMBEDGE01",
+                "syringeName": "NJ-SFM-0001",
+                "syringeNumber": 1,
+                "tagPrecursor": "NJ_SFM_0001"
+              },
+              "path": "QuVa/Templates/Syringe Filler Tag Troubleshooting"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Syringe Filler 2"
+            },
+            "position": {
+              "basis": "525px"
+            },
+            "props": {
+              "params": {
+                "deviceName": "USBMBEDGE02",
+                "syringeName": "NJ-SFM-0002",
+                "syringeNumber": 2,
+                "tagPrecursor": "NJ_SFM_0002"
+              },
+              "path": "QuVa/Templates/Syringe Filler Tag Troubleshooting"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Syringe Filler 3"
+            },
+            "position": {
+              "basis": "525px"
+            },
+            "props": {
+              "params": {
+                "deviceName": "USBMBEDGE03",
+                "syringeName": "NJ-SFM-0003",
+                "syringeNumber": 3,
+                "tagPrecursor": "NJ_SFM_0003"
+              },
+              "path": "QuVa/Templates/Syringe Filler Tag Troubleshooting"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "height": 1600,
+          "width": 1600,
+          "x": 1,
+          "y": 1
+        },
+        "props": {
+          "justify": "space-around"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}

@@ -1,0 +1,534 @@
+{
+  "custom": {
+    "Manual_EndDate": {
+      "$": [
+        "ts",
+        192,
+        1777373672328
+      ],
+      "$ts": 1777373672328
+    },
+    "Manual_StartDate": {
+      "$": [
+        "ts",
+        192,
+        1777373672328
+      ],
+      "$ts": 1776768872328
+    }
+  },
+  "events": {
+    "system": {
+      "onStartup": {
+        "config": {
+          "script": "\ttzId \u003d \"America/New_York\"\n\n\t# Hardcode offset — update manually for DST\n\t# Eastern Standard Time  \u003d -5\n\t# Eastern Daylight Time  \u003d -4  (March to November)\n\toffsetHours \u003d -4   # currently EDT (DST active)\n\tabbrev      \u003d \"EDT\"\n\t\n\tself.session.props.custom.timezone     \u003d tzId\n\tself.session.props.custom.utcOffset    \u003d offsetHours\n\tself.session.props.custom.timezoneAbbr \u003d abbrev\n\tself.session.props.custom.siteName     \u003d \"Bloomsbury\"\n\t\n\tprint(\"Timezone set:\", tzId, abbrev, offsetHours)"
+        },
+        "scope": "G",
+        "type": "script"
+      }
+    }
+  },
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 736,
+      "width": 1334
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_SFM"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "props": {
+              "style": {
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "Select Clean Room",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_SFM"
+            },
+            "position": {
+              "basis": "35px"
+            },
+            "propConfig": {
+              "props.multiSelect": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.value[0]"
+                  },
+                  "enabled": false,
+                  "transforms": [
+                    {
+                      "code": "\tif len(value) \u003d\u003d 14:\n\t\treturn False\n\telse:\n\t\treturn True",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "multiSelect": true,
+              "options": [
+                {
+                  "label": "All",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 1/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 2/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 3/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 4/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 5/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 6/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 7/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 8/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 9/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 10/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 11/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 12/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 14/RM_OOT",
+                    "[JSOQUVBMBSRV01]RM CLEAN/Micro Lab/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 1",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 1/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 2",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 2/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 3",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 3/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 4",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 4/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 5",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 5/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 6",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 6/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 7",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 7/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 8",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 8/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 9",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 9/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 10",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 10/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 11",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 11/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 12",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 12/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Clean Room 14",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 14/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "Micro Lab",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/Micro Lab/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "B2 Controlled Areas",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/B2 Controlled Areas/RM_OOT"
+                  ]
+                },
+                {
+                  "label": "B1 Controlled Areas",
+                  "value": [
+                    "[JSOQUVBMBSRV01]RM CLEAN/B1 Controlled Areas/RM_OOT"
+                  ]
+                }
+              ],
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 5
+              },
+              "value": [
+                [
+                  "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 1/RM_OOT"
+                ]
+              ]
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_StartDate"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Start Date",
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "DateTimeInput_StartDate"
+                },
+                "position": {
+                  "basis": "32px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "expression": "dateArithmetic(now(1800000), -7, \u0027days\u0027)"
+                      },
+                      "type": "expr"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.Manual_StartDate \u003d self.props.value"
+                    }
+                  }
+                },
+                "props": {
+                  "format": "YYYY-MM-DD HH:mm:ss",
+                  "formattedValue": "2026-04-21 10:54:32",
+                  "style": {
+                    "borderBottomLeftRadius": 5,
+                    "borderBottomRightRadius": 5,
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": 5,
+                    "borderTopRightRadius": 5,
+                    "margin": 5,
+                    "padding": 5
+                  }
+                },
+                "type": "ia.input.date-time-input"
+              },
+              {
+                "meta": {
+                  "name": "Label_EndDate"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "End Date",
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "DateTimeInput_EndDate"
+                },
+                "position": {
+                  "basis": "32px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "expression": "now(1800000)"
+                      },
+                      "type": "expr"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.Manual_EndDate \u003d self.props.value"
+                    }
+                  }
+                },
+                "props": {
+                  "format": "YYYY-MM-DD HH:mm:ss",
+                  "formattedValue": "2026-04-28 10:54:32",
+                  "style": {
+                    "borderBottomLeftRadius": 5,
+                    "borderBottomRightRadius": 5,
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": 5,
+                    "borderTopRightRadius": 5,
+                    "margin": 5,
+                    "padding": 5
+                  }
+                },
+                "type": "ia.input.date-time-input"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_Dates"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "spacer"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").position.display \u003d True\n\tstartTime \u003d self.parent.parent.getChild(\"FlexContainer_Dates\").getChild(\"DateTimeInput_StartDate\").props.value\n\tendTime \u003d self.parent.parent.getChild(\"FlexContainer_Dates\").getChild(\"DateTimeInput_EndDate\").props.value\n\treportName \u003d \"Clean Room Facility Report TEST\"#\"Room Clean Report\"\n\ttagsSelected \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value\t\t\t\t\t\n\tuser \u003d self.session.props.auth.user.userName\n\ttimeZone \u003d \"America/New_York\" #self.session.props.timeZoneId\n\ttags \u003d []\n\tfrom datetime import datetime\n\ttime \u003d system.date.now()\n\tif tagsSelected is not None:\n\t\tfor row in tagsSelected:\n\t\t\tfor column in row:\n\t\t\t\tstring \u003d column\n\t\t\t\ttags.append([string])\n\t\ttagsSelectedCorrected \u003d system.dataset.toDataSet([\"TagsSelected\"],tags)\n\t\t#reportParameters \u003d {\u0027TagsSelected\u0027:tagsSelectedCorrected,\u0027FromGatewayServer\u0027:True,\u0027ReportName\u0027:reportName,\u0027StartDate\u0027:StartDate,\u0027EndDate\u0027:EndDate,\u0027CurrentUser\u0027:user, \u0027TimeZoneID\u0027:timeZone, \u0027ReportTimeStamp\u0027:currentTime}\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.StartDate \u003d startTime\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.EndDate \u003d endTime\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.TimeZoneID \u003d timeZone\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.CurrentUser \u003d user\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.ReportName \u003d reportName\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.TagsSelected \u003d tagsSelectedCorrected\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.ReportTimeStamp \u003d time\n\t\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.FromGatewayServer \u003d True\n\telse:\n\t\tsystem.perspective.openPopup(\"myPopupId\",\u0027PopUps/ErrorMessage\u0027, params \u003d {\u0027errorMessage\u0027:\"Must select at least one (1) valid room from dropdown.\"}, showCloseIcon \u003d True, resizable \u003d False)\n\t\n\t\n\t\n\t\n\t"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_Preview"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": "../Checkbox.props.selected"
+                      },
+                      "enabled": false,
+                      "transforms": [
+                        {
+                          "expression": "(isAuthorized(false,\"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_ADMIN\", \"Authenticated/Roles/JSATONE_VIEW_ONLY\",\"Authenticated/Roles/JSATONE_KIOSK\")) \u003d True",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "margin": 5,
+                    "padding": 5
+                  },
+                  "text": "Preview"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "meta": {
+                  "name": "spacer_0"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#000000",
+                    "fontWeight": "normal"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_Buttons"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_Menu"
+        },
+        "position": {
+          "basis": "300px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "ReportViewer"
+            },
+            "position": {
+              "basis": "450px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.params.TimeZoneID": {
+                "binding": {
+                  "config": {
+                    "expression": ""
+                  },
+                  "enabled": false,
+                  "previewEnabled": false,
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "page": 1,
+              "pageCount": 2,
+              "params": {
+                "CurrentUser": "QVNBNB01",
+                "EndDate": {
+                  "$": [
+                    "ts",
+                    192,
+                    1776449572411
+                  ],
+                  "$ts": 1776449114726
+                },
+                "FromGatewayServer": true,
+                "ReportName": "Clean Room Facility Report TEST",
+                "ReportTimeStamp": {
+                  "$": [
+                    "ts",
+                    192,
+                    1776449572412
+                  ],
+                  "$ts": 1776449572411
+                },
+                "StartDate": {
+                  "$": [
+                    "ts",
+                    192,
+                    1776449572411
+                  ],
+                  "$ts": 1775412254000
+                },
+                "TagsSelected": {
+                  "$": [
+                    "ds",
+                    192,
+                    1776449572412
+                  ],
+                  "$columns": [
+                    {
+                      "data": [
+                        "[JSOQUVBMBSRV01]RM CLEAN/Clean Room 1/RM_OOT"
+                      ],
+                      "name": "TagsSelected",
+                      "type": "String"
+                    }
+                  ]
+                },
+                "TimeZoneID": "America/New_York"
+              },
+              "source": "Clean Room Facility Report TEST",
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 5
+              },
+              "zoomLevel": 100
+            },
+            "type": "ia.reporting.report-viewer"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_Report"
+        },
+        "position": {
+          "basis": "250px",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

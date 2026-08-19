@@ -1,0 +1,147 @@
+{
+  "custom": {},
+  "params": {
+    "enabled": true,
+    "formatString": "value",
+    "label": "PV",
+    "tagFolder": "value",
+    "tagName": "value",
+    "tagProvider": "value",
+    "tagValue": "value"
+  },
+  "propConfig": {
+    "params.enabled": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.formatString": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.label": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagFolder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagValue": {
+      "paramDirection": "inout",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 80,
+      "width": 250
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": "50%",
+          "rotate": {
+            "anchor": "50% 25%"
+          },
+          "width": "100%"
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.label"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "font-weight": "bold"
+          },
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "NumericEntryField"
+        },
+        "position": {
+          "height": "50%",
+          "width": "100%",
+          "y": "50%"
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "path": "view.params.enabled"
+              },
+              "type": "property"
+            }
+          },
+          "props.format": {
+            "binding": {
+              "config": {
+                "path": "view.params.formatString"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "bidirectional": true,
+                "path": "view.params.tagValue"
+              },
+              "overlayOptOut": true,
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "containerStyle": {
+            "classes": "TemplateStyles/Inputfield/ContainerStyle"
+          },
+          "spinner": {
+            "enabled": false
+          },
+          "style": {
+            "backgroundColor": "#E0E0E0E0",
+            "borderStyle": "none",
+            "classes": "TemplateStyles/Inputfield/InputStyle",
+            "color": "#000000",
+            "font-weight": "bold"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

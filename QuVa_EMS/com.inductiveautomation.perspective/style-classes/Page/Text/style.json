@@ -1,0 +1,9 @@
+{
+  "base": {
+    "style": {
+      "fontFamily": "Noto Sans",
+      "fontSize": "14px",
+      "lineHeight": "20px"
+    }
+  }
+}

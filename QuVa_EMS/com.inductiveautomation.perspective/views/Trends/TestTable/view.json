@@ -1,0 +1,82 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Table"
+        },
+        "position": {
+          "height": 400,
+          "width": 570,
+          "x": 68,
+          "y": 161
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "config": {
+                "avoidScanClassValidation": true,
+                "dateRange": {
+                  "mostRecent": "60",
+                  "mostRecentUnits": "MIN"
+                },
+                "enableValueCache": true,
+                "ignoreBadQuality": false,
+                "polling": {
+                  "enabled": false,
+                  "rate": "30"
+                },
+                "preventInterpolation": false,
+                "returnFormat": "Wide",
+                "returnSize": {
+                  "type": "RAW"
+                },
+                "tags": [
+                  {
+                    "alias": "2578",
+                    "path": "[JSOQUVBMBSRV01]FILL/FILL_2578/batch_no"
+                  },
+                  {
+                    "alias": "2580",
+                    "path": "[JSOQUVBMBSRV01]FILL/FILL_2580/batch_no"
+                  },
+                  {
+                    "alias": "2579",
+                    "path": "[JSOQUVBMBSRV01]FILL/FILL_2579/batch_no"
+                  },
+                  {
+                    "alias": "2581",
+                    "path": "[JSOQUVBMBSRV01]FILL/FILL_2581/batch_no"
+                  },
+                  {
+                    "alias": "2652",
+                    "path": "[JSOQUVBMBSRV01]FILL/FILL_2652/batch_no"
+                  },
+                  {
+                    "alias": "2665",
+                    "path": "[JSOQUVBMBSRV01]FILL/FILL_2665/batch_no"
+                  }
+                ],
+                "valueFormat": "DATASET"
+              },
+              "type": "tag-history"
+            }
+          }
+        },
+        "props": {
+          "pager": {
+            "activePage": 26
+          }
+        },
+        "type": "ia.display.table"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 702,
+      "width": 1100
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Dashboard2"
+            },
+            "position": {
+              "basis": "33%",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "color": "#A8448C",
+                "tagName": "PLUMAT_2578"
+              },
+              "path": "Templates/Dashboard_Templates/Dashboard2"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Dashboard3"
+            },
+            "position": {
+              "basis": "33%",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "color": "#BD2020",
+                "tagName": "PLUMAT_2579"
+              },
+              "path": "Templates/Dashboard_Templates/Dashboard2"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Dashboard4"
+            },
+            "position": {
+              "basis": "33%",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "color": "#4E5AE5",
+                "tagName": "PLUMAT_2580"
+              },
+              "path": "Templates/Dashboard_Templates/Dashboard2"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "50%",
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Dashboard2"
+            },
+            "position": {
+              "basis": "33%",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "color": "#E6AE4F",
+                "tagName": "PLUMAT_2581"
+              },
+              "path": "Templates/Dashboard_Templates/Dashboard2"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Dashboard3"
+            },
+            "position": {
+              "basis": "33%",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "color": "#833DD0",
+                "tagName": "PLUMAT_2652"
+              },
+              "path": "Templates/Dashboard_Templates/Dashboard2"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "Dashboard4"
+            },
+            "position": {
+              "basis": "33%",
+              "grow": 1
+            },
+            "props": {
+              "params": {
+                "color": "#00A413",
+                "tagName": "PLUMAT_2665"
+              },
+              "path": "Templates/Dashboard_Templates/Dashboard2"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "50%",
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "data.bin"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "emsadmin",
+      "timestamp": "2022-10-05T16:30:35Z"
+    },
+    "lastModificationSignature": "584c1c822dc1b2059d08bbedeb144b90d3843c312b0d42340955e08b0e593fdb"
+  }
+}

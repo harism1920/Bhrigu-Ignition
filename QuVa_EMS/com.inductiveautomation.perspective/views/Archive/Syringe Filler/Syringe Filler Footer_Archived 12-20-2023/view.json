@@ -1,0 +1,507 @@
+{
+  "custom": {},
+  "params": {
+    "deviceName": "",
+    "syringeName": "",
+    "syringeNumber": "",
+    "tagPrecursor": ""
+  },
+  "propConfig": {
+    "params.deviceName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.syringeName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.syringeNumber": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPrecursor": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 131,
+      "width": 1100
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Rejects"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "style": {
+                    "textDecoration": "underline"
+                  },
+                  "text": "Rejects",
+                  "textStyle": {
+                    "classes": "SyringeFiller/HeaderLabel"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Syringe Fill"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  },
+                  "text": "SYRINGE FILL"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Cap Torque"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  },
+                  "text": "CAP TORQUE"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Vision"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  },
+                  "text": "VISION"
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Labels"
+            },
+            "position": {
+              "basis": "40%",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "justify": "space-between",
+              "style": {
+                "paddingLeft": "25pt"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Quantity"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "text": "QTY",
+                  "textStyle": {
+                    "classes": "SyringeFiller/HeaderLabel"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Syringe Fill"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_SyringeFill_CNT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Cap Torque"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_CapTorque_CNT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Vision"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_Vision_CNT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Quantity_Values"
+            },
+            "position": {
+              "basis": "25%",
+              "grow": 1
+            },
+            "props": {
+              "alignItems": "flex-end",
+              "direction": "column",
+              "justify": "space-between",
+              "style": {
+                "paddingRight": "25pt"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Percent"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "text": "%",
+                  "textStyle": {
+                    "classes": "SyringeFiller/HeaderLabel"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Syringe Fill"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_SyringeFill_PCT"
+                      },
+                      "transforms": [
+                        {
+                          "formatType": "numeric",
+                          "formatValue": "#0",
+                          "type": "format"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Cap Torque"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_CapTorque_PCT"
+                      },
+                      "transforms": [
+                        {
+                          "formatType": "numeric",
+                          "formatValue": "#0",
+                          "type": "format"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Vision"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_Vision_PCT"
+                      },
+                      "transforms": [
+                        {
+                          "formatType": "numeric",
+                          "formatValue": "#0",
+                          "type": "format"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Percent_Values"
+            },
+            "position": {
+              "basis": "48%",
+              "grow": 1
+            },
+            "props": {
+              "alignItems": "flex-start",
+              "direction": "column",
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Data Table"
+        },
+        "position": {
+          "basis": "48%",
+          "grow": 1
+        },
+        "props": {
+          "alignItems": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "PPM_Label"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "style": {
+                    "fontSize": "17pt",
+                    "fontWeight": "bold",
+                    "paddingLeft": 5
+                  },
+                  "text": "PPM"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "PPM_Value"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_PPM"
+                      },
+                      "transforms": [
+                        {
+                          "formatType": "numeric",
+                          "formatValue": "#0.0",
+                          "type": "format"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label SyringeFiller/TagLabel",
+                    "fontSize": "17pt",
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "alignItems": "center",
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "PPM"
+        },
+        "position": {
+          "basis": "52%",
+          "grow": 1
+        },
+        "props": {
+          "alignItems": "flex-start",
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "space-between",
+      "style": {
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

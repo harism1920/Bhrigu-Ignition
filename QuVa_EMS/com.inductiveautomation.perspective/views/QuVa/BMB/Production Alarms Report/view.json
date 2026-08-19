@@ -1,0 +1,2183 @@
+{
+  "custom": {
+    "Duration": "14:29:54",
+    "EndDate": {
+      "$": [
+        "ts",
+        192,
+        1729285799941
+      ],
+      "$ts": 1727864399096
+    },
+    "LotNumber": 30041370,
+    "Manual_EndDate": {
+      "$": [
+        "ts",
+        192,
+        1785214777791
+      ],
+      "$ts": 1785214777791
+    },
+    "Manual_StartDate": {
+      "$": [
+        "ts",
+        192,
+        1785214777791
+      ],
+      "$ts": 1784609977791
+    },
+    "PC_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002_PV_EnvironmentScreen_ParticulateCounter_InRange",
+    "StartDate": {
+      "$": [
+        "ts",
+        192,
+        1729285799941
+      ],
+      "$ts": 1727812204976
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.Duration": {
+      "persistent": true
+    },
+    "custom.EndDate": {
+      "persistent": true
+    },
+    "custom.LotNumber": {
+      "persistent": true
+    },
+    "custom.Manual_EndDate": {
+      "persistent": true
+    },
+    "custom.Manual_StartDate": {
+      "persistent": true
+    },
+    "custom.PC_Alarm_Tag": {
+      "persistent": true
+    },
+    "custom.StartDate": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 736,
+      "width": 1334
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_SFM"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "props": {
+              "style": {
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "Production Critical Alarms",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_SFM"
+            },
+            "position": {
+              "basis": "36px",
+              "display": false
+            },
+            "propConfig": {
+              "props.value": {
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tself.view.custom.PC_Alarm_Tag \u003d currentValue.value[\"PC_Alarm_Tag\"]\n\n\tself.view.custom.EStop003 \u003d currentValue.value[\"EStop003\"]\n\tself.view.custom.EStop004 \u003d currentValue.value[\"EStop004\"]\n\tself.view.custom.EStop005 \u003d currentValue.value[\"EStop005\"]\n\tself.view.custom.EStop006 \u003d currentValue.value[\"EStop006\"]\n\tself.view.custom.EStop007 \u003d currentValue.value[\"EStop007\"]\n\tself.view.custom.EStop008 \u003d currentValue.value[\"EStop008\"]\n\tself.view.custom.EStop009 \u003d currentValue.value[\"EStop009\"]\n\tself.view.custom.EStop012 \u003d currentValue.value[\"EStop012\"]\n\t\n\tself.view.custom.CStop035 \u003d currentValue.value[\"CStop035\"]\n\tself.view.custom.CStop036 \u003d currentValue.value[\"CStop036\"]\n\tself.view.custom.CStop037 \u003d currentValue.value[\"CStop037\"]\n\tself.view.custom.CStop038 \u003d currentValue.value[\"CStop038\"]\n\tself.view.custom.CStop040 \u003d currentValue.value[\"CStop040\"]\n\tself.view.custom.CStop042 \u003d currentValue.value[\"CStop042\"]\n\tself.view.custom.CStop043 \u003d currentValue.value[\"CStop043\"]\n\tself.view.custom.CStop044 \u003d currentValue.value[\"CStop044\"]"
+                }
+              }
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "SFM01",
+                  "value": {
+                    "CStop035": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/035_EN",
+                    "CStop036": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/036_EN",
+                    "CStop037": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/037_EN",
+                    "CStop038": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/038_EN",
+                    "CStop040": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/040_EN",
+                    "CStop042": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/042_EN",
+                    "CStop043": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/043_EN",
+                    "CStop044": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/044_EN",
+                    "EStop003": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/003_EN",
+                    "EStop004": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/004_EN",
+                    "EStop005": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/005_EN",
+                    "EStop006": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/006_EN",
+                    "EStop007": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/007_EN",
+                    "EStop008": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/008_EN",
+                    "EStop009": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/009_EN",
+                    "EStop012": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/012_EN",
+                    "PC_Alarm_Tag": "[USBMBEDGE01]Syringe Filler NJ-SFM-0001/NJ_SFM_0001_PV_EnvironmentScreen_ParticulateCounter_InRange",
+                    "batchTag": "[USBMBEDGE01]NJ_SFM_0001_PROD_BatchRunning",
+                    "lotNumTag": "[USBMBEDGE01]PROD_Setup_LOT_Number/NJ_SFM_0001_PROD_Setup_LOT_Number/Present_Value"
+                  }
+                },
+                {
+                  "label": "SFM02",
+                  "value": {
+                    "CStop035": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/035_EN",
+                    "CStop036": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/036_EN",
+                    "CStop037": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/037_EN",
+                    "CStop038": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/038_EN",
+                    "CStop040": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/040_EN",
+                    "CStop042": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/042_EN",
+                    "CStop043": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/043_EN",
+                    "CStop044": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/044_EN",
+                    "EStop003": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/003_EN",
+                    "EStop004": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/004_EN",
+                    "EStop005": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/005_EN",
+                    "EStop006": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/006_EN",
+                    "EStop007": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/007_EN",
+                    "EStop008": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/008_EN",
+                    "EStop009": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/009_EN",
+                    "EStop012": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/012_EN",
+                    "PC_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002_PV_EnvironmentScreen_ParticulateCounter_InRange",
+                    "batchTag": "[USBMBEDGE02]NJ_SFM_0002_PROD_BatchRunning",
+                    "lotNumTag": "[USBMBEDGE02]PROD_Setup_LOT_Number/NJ_SFM_0002_PROD_Setup_LOT_Number/Present_Value"
+                  }
+                },
+                {
+                  "label": "SFM03",
+                  "value": {
+                    "CStop035": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/035_EN",
+                    "CStop036": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/036_EN",
+                    "CStop037": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/037_EN",
+                    "CStop038": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/038_EN",
+                    "CStop040": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/040_EN",
+                    "CStop042": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/042_EN",
+                    "CStop043": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/043_EN",
+                    "CStop044": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/044_EN",
+                    "EStop003": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/003_EN",
+                    "EStop004": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/004_EN",
+                    "EStop005": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/005_EN",
+                    "EStop006": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/006_EN",
+                    "EStop007": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/007_EN",
+                    "EStop008": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/007_EN",
+                    "EStop009": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/009_EN",
+                    "EStop012": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/012_EN",
+                    "PC_Alarm_Tag": "[USBMBEDGE03]Syringe Filler NJ-SFM-0003/NJ_SFM_0003_PV_EnvironmentScreen_ParticulateCounter_InRange",
+                    "batchTag": "[USBMBEDGE03]NJ_SFM_0003_PROD_BatchRunning",
+                    "lotNumTag": "[USBMBEDGE03]PROD_Setup_LOT_Number/NJ_SFM_0003_PROD_Setup_LOT_Number/Present_Value"
+                  }
+                }
+              ],
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 5
+              },
+              "value": {
+                "CStop035": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/035_EN",
+                "CStop036": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/036_EN",
+                "CStop037": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/037_EN",
+                "CStop038": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/038_EN",
+                "CStop040": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/040_EN",
+                "CStop042": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/042_EN",
+                "CStop043": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/043_EN",
+                "CStop044": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/044_EN",
+                "EStop003": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/003_EN",
+                "EStop004": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/004_EN",
+                "EStop005": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/005_EN",
+                "EStop006": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/006_EN",
+                "EStop007": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/007_EN",
+                "EStop008": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/008_EN",
+                "EStop009": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/009_EN",
+                "EStop012": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/012_EN",
+                "PC_Alarm_Tag": "[USBMBEDGE02]Syringe Filler NJ-SFM-0002/NJ_SFM_0002_PV_EnvironmentScreen_ParticulateCounter_InRange",
+                "batchTag": "[USBMBEDGE02]NJ_SFM_0002_PROD_BatchRunning",
+                "lotNumTag": "[USBMBEDGE02]PROD_Setup_LOT_Number/NJ_SFM_0002_PROD_Setup_LOT_Number/Present_Value"
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label_StartDate"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "Start Date",
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "DateTimeInput_StartDate"
+                },
+                "position": {
+                  "basis": "32px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "expression": "dateArithmetic(now(1800000),-7,\"days\")"
+                      },
+                      "type": "expr"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.Manual_StartDate \u003d self.props.value"
+                    }
+                  }
+                },
+                "props": {
+                  "format": "YYYY-MM-DD HH:mm:ss",
+                  "formattedValue": "2026-07-21 04:59:37",
+                  "style": {
+                    "borderBottomLeftRadius": 5,
+                    "borderBottomRightRadius": 5,
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": 5,
+                    "borderTopRightRadius": 5,
+                    "margin": 5,
+                    "padding": 5
+                  }
+                },
+                "type": "ia.input.date-time-input"
+              },
+              {
+                "meta": {
+                  "name": "Label_EndDate"
+                },
+                "position": {
+                  "basis": "100px",
+                  "shrink": 0
+                },
+                "props": {
+                  "text": "End Date",
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "DateTimeInput_EndDate"
+                },
+                "position": {
+                  "basis": "32px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "expression": "now(1800000)"
+                      },
+                      "type": "expr"
+                    },
+                    "onChange": {
+                      "enabled": null,
+                      "script": "\tself.view.custom.Manual_EndDate \u003d self.props.value"
+                    }
+                  }
+                },
+                "props": {
+                  "format": "YYYY-MM-DD HH:mm:ss",
+                  "formattedValue": "2026-07-28 04:59:37",
+                  "style": {
+                    "borderBottomLeftRadius": 5,
+                    "borderBottomRightRadius": 5,
+                    "borderStyle": "none",
+                    "borderTopLeftRadius": 5,
+                    "borderTopRightRadius": 5,
+                    "margin": 5,
+                    "padding": 5
+                  }
+                },
+                "type": "ia.input.date-time-input"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_Dates"
+            },
+            "position": {
+              "basis": "50px",
+              "display": false,
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "Label_BatchList"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{../RadioGroup_Auto_Man.props.value}\u003d\"Auto\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "margin": 5,
+                "padding": 5
+              },
+              "text": "Batches",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Table",
+              "visible": false
+            },
+            "position": {
+              "basis": "50%",
+              "display": false,
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.PC_Alarm_Tag"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t\t\n\tsfm_num \u003d \"SFM1\" if \"0001\" in value else \"SFM2\" if \"0002\" in value else \"SFM3\" \n\t\n\tstartDate \u003d self.view.custom.Manual_StartDate\n\tendDate \u003d self.view.custom.Manual_EndDate\n\talarms \u003d []\n\t\n\tif sfm_num\u003d\u003d\"SFM1\":\n\t\tEstop003 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/003_EN\"\n\t\tEstop004 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/004_EN\"\n\t\tEstop005 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/005_EN\"\n\t\tEstop006 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/006_EN\"\n\t\tEstop007 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/007_EN\"\n\t\tEstop008 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/008_EN\"\n\t\tEstop009 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/009_EN\"\n\t\tEstop012 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/EStop/012_EN\"\n\t\tCstop035 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/035_EN\"\n\t\tCstop036 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/036_EN\"\n\t\tCstop037 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/037_EN\"\n\t\tCstop038 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/038_EN\"\n\t\tCstop040 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/040_EN\"\n\t\tCstop042 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/042_EN\"\n\t\tCstop043 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/043_EN\"\n\t\tCstop044 \u003d \"[USBMBEDGE01]Syringe Filler NJ-SFM-0001/CStop/044_EN\"\n\telif sfm_num\u003d\u003d\"SFM2\":\n\t\tEstop003 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/003_EN\"\n\t\tEstop004 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/004_EN\"\n\t\tEstop005 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/005_EN\"\n\t\tEstop006 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/006_EN\"\n\t\tEstop007 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/007_EN\"\n\t\tEstop008 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/008_EN\"\n\t\tEstop009 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/009_EN\"\n\t\tEstop012 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/EStop/012_EN\"\n\t\tCstop035 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/035_EN\"\n\t\tCstop036 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/036_EN\"\n\t\tCstop037 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/037_EN\"\n\t\tCstop038 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/038_EN\"\n\t\tCstop040 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/040_EN\"\n\t\tCstop042 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/042_EN\"\n\t\tCstop043 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/043_EN\"\n\t\tCstop044 \u003d \"[USBMBEDGE02]Syringe Filler NJ-SFM-0002/CStop/044_EN\"\n\telif sfm_num\u003d\u003d\"SFM3\":\n\t\tEstop003 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/003_EN\"\n\t\tEstop004 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/004_EN\"\n\t\tEstop005 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/005_EN\"\n\t\tEstop006 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/006_EN\"\n\t\tEstop007 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/007_EN\"\n\t\tEstop008 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/008_EN\"\n\t\tEstop009 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/009_EN\"\n\t\tEstop012 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/EStop/012_EN\"\n\t\tCstop035 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/035_EN\"\n\t\tCstop036 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/036_EN\"\n\t\tCstop037 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/037_EN\"\n\t\tCstop038 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/038_EN\"\n\t\tCstop040 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/040_EN\"\n\t\tCstop042 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/042_EN\"\n\t\tCstop043 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/043_EN\"\n\t\tCstop044 \u003d \"[USBMBEDGE03]Syringe Filler NJ-SFM-0003/CStop/044_EN\"\n\t\t\n\tESTOP003Data \u003d system.tag.queryTagHistory([Estop003], startDate, endDate)\n\tESTOP003Data \u003d system.dataset.toPyDataSet(ESTOP003Data)\n\tESTOP003 \u003d [[row[0]] for row in ESTOP003Data if int(row[1]) \u003d\u003d 1]\n\t\n\tESTOP004Data \u003d system.tag.queryTagHistory([Estop004], startDate, endDate)\n\tESTOP004Data \u003d system.dataset.toPyDataSet(ESTOP004Data)\n\tESTOP004 \u003d [[row[0]] for row in ESTOP004Data if int(row[1]) \u003d\u003d 1]\n\n\tESTOP005Data \u003d system.tag.queryTagHistory([Estop005], startDate, endDate)\n\tESTOP005Data \u003d system.dataset.toPyDataSet(ESTOP005Data)\n\tESTOP005 \u003d [[row[0]] for row in ESTOP005Data if int(row[1]) \u003d\u003d 1]\n\n\tESTOP006Data \u003d system.tag.queryTagHistory([Estop006], startDate, endDate)\n\tESTOP006Data \u003d system.dataset.toPyDataSet(ESTOP006Data)\n\tESTOP006 \u003d [[row[0]] for row in ESTOP006Data if int(row[1]) \u003d\u003d 1]\n\n\tESTOP007Data \u003d system.tag.queryTagHistory([Estop007], startDate, endDate)\n\tESTOP007Data \u003d system.dataset.toPyDataSet(ESTOP007Data)\n\tESTOP007 \u003d [[row[0]] for row in ESTOP007Data if int(row[1]) \u003d\u003d 1]\n\t\n\tESTOP008Data \u003d system.tag.queryTagHistory([Estop008], startDate, endDate)\n\tESTOP008Data \u003d system.dataset.toPyDataSet(ESTOP008Data)\n\tESTOP008 \u003d [[row[0]] for row in ESTOP008Data if int(row[1]) \u003d\u003d 1]\n\t\n\tESTOP009Data \u003d system.tag.queryTagHistory([Estop009], startDate, endDate)\n\tESTOP009Data \u003d system.dataset.toPyDataSet(ESTOP009Data)\n\tESTOP009 \u003d [[row[0]] for row in ESTOP009Data if int(row[1]) \u003d\u003d 1]\n\t\n\tESTOP012Data \u003d system.tag.queryTagHistory([Estop012], startDate, endDate)\n\tESTOP012Data \u003d system.dataset.toPyDataSet(ESTOP012Data)\n\tESTOP012 \u003d [[row[0]] for row in ESTOP012Data if int(row[1]) \u003d\u003d 1]\n\t\n\tCSTOP035Data \u003d system.tag.queryTagHistory([Cstop035], startDate, endDate)\n\tCSTOP035Data \u003d system.dataset.toPyDataSet(CSTOP035Data)\n\tCSTOP035 \u003d [[row[0]] for row in CSTOP035Data if int(row[1]) \u003d\u003d 1]\n\n\tCSTOP036Data \u003d system.tag.queryTagHistory([Cstop036], startDate, endDate)\n\tCSTOP036Data \u003d system.dataset.toPyDataSet(CSTOP036Data)\n\tCSTOP036 \u003d [[row[0]] for row in CSTOP036Data if int(row[1]) \u003d\u003d 1]\n\n\tCSTOP037Data \u003d system.tag.queryTagHistory([Cstop037], startDate, endDate)\n\tCSTOP037Data \u003d system.dataset.toPyDataSet(CSTOP037Data)\n\tCSTOP037 \u003d [[row[0]] for row in CSTOP037Data if int(row[1]) \u003d\u003d 1]\n\n\tCSTOP038Data \u003d system.tag.queryTagHistory([Cstop038], startDate, endDate)\n\tCSTOP038Data \u003d system.dataset.toPyDataSet(CSTOP038Data)\n\tCSTOP038 \u003d [[row[0]] for row in CSTOP038Data if int(row[1]) \u003d\u003d 1]\n\n\tCSTOP040Data \u003d system.tag.queryTagHistory([Cstop040], startDate, endDate)\n\tCSTOP040Data \u003d system.dataset.toPyDataSet(CSTOP040Data)\n\tCSTOP040 \u003d [[row[0]] for row in CSTOP040Data if int(row[1]) \u003d\u003d 1]\n\n\tCSTOP042Data \u003d system.tag.queryTagHistory([Cstop042], startDate, endDate)\n\tCSTOP042Data \u003d system.dataset.toPyDataSet(CSTOP042Data)\n\tCSTOP042 \u003d [[row[0]] for row in CSTOP042Data if int(row[1]) \u003d\u003d 1]\n\t\n\tCSTOP043Data \u003d system.tag.queryTagHistory([Cstop043], startDate, endDate)\n\tCSTOP043Data \u003d system.dataset.toPyDataSet(CSTOP043Data)\n\tCSTOP043 \u003d [[row[0]] for row in CSTOP043Data if int(row[1]) \u003d\u003d 1]\n\t\n\tCSTOP044Data \u003d system.tag.queryTagHistory([Cstop044], startDate, endDate)\n\tCSTOP044Data \u003d system.dataset.toPyDataSet(CSTOP044Data)\n\tCSTOP044 \u003d [[row[0]] for row in CSTOP044Data if int(row[1]) \u003d\u003d 1]\n\t\n\talarms.append([ESTOP003,ESTOP004,ESTOP005,ESTOP006,ESTOP007,ESTOP008,ESTOP009,ESTOP012,CSTOP035,CSTOP036,CSTOP037,CSTOP038,CSTOP040,CSTOP042,CSTOP043,CSTOP044])\n\t\n\treturn system.dataset.toDataSet([\"ESTOP003\",\"ESTOP004\",\"ESTOP005\",\"ESTOP006\",\"ESTOP007\",\"ESTOP008\",\"ESTOP009\",\"ESTOP012\",\"CSTOP035\",\"CSTOP036\",\n\t\"CSTOP037\",\"CSTOP038\",\"CSTOP040\",\"CSTOP042\",\"CSTOP043\",\"CSTOP044\"], alarms)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "ESTOP003",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "ESTOP003"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "none",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "number",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "ESTOP004",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "ESTOP004"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "ESTOP005",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "ESTOP005"
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY HH:mm:ss",
+                  "editable": false,
+                  "field": "ESTOP006",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "date",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "ESTOP007",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "ESTOP008",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "ESTOP009",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "ESTOP012",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "CSTOP035",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "CSTOP036",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "CSTOP037",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "CSTOP038",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "CSTOP040",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "CSTOP042",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "descending",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "CSTOP043",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "top",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "CSTOP044",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                }
+              ],
+              "emptyMessage": {
+                "noData": {
+                  "text": "none"
+                }
+              },
+              "nullFormat": {
+                "includeNullStrings": true,
+                "nullFormatValue": "N/A"
+              },
+              "pager": {
+                "initialOption": 5
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "marginLeft": 5,
+                "marginRight": 5
+              }
+            },
+            "type": "ia.display.table"
+          },
+          {
+            "meta": {
+              "name": "AlarmStatusTable",
+              "visible": false
+            },
+            "position": {
+              "basis": "100%",
+              "display": false
+            },
+            "props": {
+              "filters": {
+                "active": {
+                  "conditions": {
+                    "displayPath": "Cycle Stop 035, Cycle Stop 036, Cycle Stop 037, Cycle Stop 038, Cycle Stop 040, Cycle Stop 042, Cycle Stop 043, Cycle Stop 044, Emergency Stop 003, Emergency Stop 004, Emergency Stop 005, Emergency Stop 006, Emergency Stop 007, Emergency Stop 008, Emergency Stop 009, Emergency Stop 012",
+                    "provider": "USBMBEDGE01,USBMBEDGE02,USBMBEDGE03"
+                  },
+                  "priorities": {
+                    "critical": false,
+                    "medium": false
+                  }
+                }
+              }
+            },
+            "type": "ia.display.alarmstatustable"
+          },
+          {
+            "meta": {
+              "name": "AlarmJournalTable"
+            },
+            "position": {
+              "basis": "400px",
+              "grow": 1
+            },
+            "props": {
+              "columns": {
+                "displayPath": {
+                  "enabled": true,
+                  "order": 2,
+                  "width": 70
+                },
+                "eventId": {
+                  "enabled": false
+                },
+                "eventState": {
+                  "enabled": false,
+                  "width": 70
+                },
+                "eventTime": {
+                  "sort": "descending",
+                  "width": 80
+                },
+                "label": {
+                  "enabled": true,
+                  "order": 1,
+                  "width": 150
+                },
+                "name": {
+                  "enabled": true,
+                  "width": 40
+                },
+                "priority": {
+                  "order": 3,
+                  "width": 50
+                },
+                "source": {
+                  "order": 6
+                },
+                "state": {
+                  "enabled": true,
+                  "order": 5,
+                  "width": 110
+                }
+              },
+              "dateRange": {
+                "historical": {
+                  "endDate": {
+                    "$": [
+                      "ts",
+                      0,
+                      1730774529834
+                    ],
+                    "$ts": 1730774359470
+                  },
+                  "startDate": {
+                    "$": [
+                      "ts",
+                      0,
+                      1730774529834
+                    ],
+                    "$ts": 1730745559470
+                  }
+                },
+                "realtime": {
+                  "interval": 1
+                }
+              },
+              "filter": {
+                "events": {
+                  "acked": false,
+                  "active": false,
+                  "cleared": false
+                },
+                "priorities": {
+                  "critical": false,
+                  "high": false,
+                  "low": false,
+                  "medium": false
+                },
+                "results": {
+                  "enabled": true
+                }
+              },
+              "name": "Alarm_Journal"
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": [
+                {
+                  "enabled": true,
+                  "name": "filterAlarm",
+                  "script": "\tdispP \u003d  str(alarmEvent.getDisplayPath())\n\tsource \u003d str(alarmEvent.getSource())\n\tif \u0027Cycle Stop\u0027 in dispP or \u0027Emergency Stop\u0027 in dispP or \u0027HEPA\u0027 in dispP or \u0027PLUMAT\u0027 in source:\n\t\treturn True\n\telse:\n\t\treturn False"
+                }
+              ],
+              "messageHandlers": []
+            },
+            "type": "ia.display.alarmjournaltable"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "spacer"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tbatchTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.batchTag\n\tlotNumTag \u003d self.parent.parent.getChild(\"Dropdown_SFM\").props.value.lotNumTag\n\n\tstartDate \u003d self.view.custom.Manual_StartDate\n\tendDate \u003d self.view.custom.Manual_EndDate\n\tself.parent.parent.getChild(\"Table\").props.data \u003d SFM.getBatchData(batchTag, lotNumTag, startDate, endDate)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_Refresh",
+                  "visible": false
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "{view.custom.reportSelection}\u003d\"Auto\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "margin": 5,
+                    "padding": 5
+                  },
+                  "text": "Refresh"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\treportType \u003d self.view.custom.reportSelection\n\tif reportType \u003d\u003d \"Auto\":\n\t\tstartTime \u003d self.view.custom.StartDate\n\t\tendTime \u003d self.view.custom.EndDate\n\t\tduration \u003d self.view.custom.Duration\n\t\tlotNum \u003d self.view.custom.LotNumber\n\t\tcomplete \u003d self.view.custom.Complete\n\telse:\n\t\tstartTime \u003d self.view.custom.Manual_StartDate\n\t\tendTime \u003d self.view.custom.Manual_EndDate\n\t\tduration \u003d SFM.convert_seconds(system.date.secondsBetween(startTime, endTime))\n\t\tlotNum \u003d self.parent.parent.getChild(\"TextField_LotNumber\").props.text\n\t\tcomplete \u003d None\n\t\n\tPC_Alarm_Tag \u003d self.view.custom.PC_Alarm_Tag\n\n\tEStop003 \u003d self.view.custom.EStop003\n\tEStop004 \u003d self.view.custom.EStop004 \n\tEStop005 \u003d self.view.custom.EStop005  \n\tEStop006 \u003d self.view.custom.EStop006 \n\tEStop007 \u003d self.view.custom.EStop007 \n\tEStop008 \u003d self.view.custom.EStop008 \n\tEStop009 \u003d self.view.custom.EStop009\n\tEStop012 \u003d self.view.custom.EStop012\n\t\n\tCStop035 \u003d self.view.custom.CStop035 \n\tCStop036 \u003d self.view.custom.CStop036\n\tCStop037 \u003d self.view.custom.CStop037 \n\tCStop038 \u003d self.view.custom.CStop038 \n\tCStop040 \u003d self.view.custom.CStop040 \n\tCStop042 \u003d self.view.custom.CStop042 \n\tCStop043 \u003d self.view.custom.CStop043 \n\tCStop044 \u003d self.view.custom.CStop044 \n\t\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.StartDate \u003d startTime\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.EndDate \u003d endTime\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.Duration \u003d duration\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.LotNumber \u003d lotNum\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.Complete \u003d complete\n\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.PC_Alarm_Tag \u003d PC_Alarm_Tag\n\t\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.EStop003\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.EStop004\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.EStop005\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.EStop006\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.EStop007\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.EStop008\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.EStop009\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.EStop012\n\t\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.CStop035\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.CStop036\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.CStop037\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.CStop038\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.CStop040\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.CStop042\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.CStop043\n\tself.parent.parent.parent.getChild(\"FlexContainer_Report\").getChild(\"ReportViewer\").props.params.CStop044"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_Preview",
+                  "visible": false
+                },
+                "position": {
+                  "basis": "100px",
+                  "display": false
+                },
+                "props": {
+                  "style": {
+                    "margin": 5,
+                    "padding": 5
+                  },
+                  "text": "Preview"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tfrom com.inductiveautomation.ignition.common.config import BasicProperty\n\teventTime \u003d BasicProperty(\"eventTime\", BasicProperty().getType())\n\tmode \u003d self.parent.parent.getChild(\"AlarmJournalTable\").props.dateRange.mode\n\t\n\tif mode \u003d\u003d \u0027realtime\u0027:\n\t\tend \u003d system.date.now()\n\t\tnum \u003d self.parent.parent.getChild(\"AlarmJournalTable\").props.dateRange.realtime.interval\n\t\tunit \u003d self.parent.parent.getChild(\"AlarmJournalTable\").props.dateRange.realtime.unit\n\n\t\tif unit \u003d\u003d \u0027minutes\u0027:\n\t\t\tstart \u003d system.date.addMinutes(end, -num)\n\t\tif unit \u003d\u003d \u0027hours\u0027:\n\t\t\tstart \u003d system.date.addHours(end, -num)\n\t\telif unit \u003d\u003d \u0027days\u0027:\n\t\t\tstart \u003d system.date.addDays(end, -num)\n\t\telif unit \u003d\u003d \u0027weeks\u0027:\n\t\t\tstart \u003d system.date.addWeeks(end, -num)\n\t\telif unit \u003d\u003d \u0027months\u0027:\n\t\t\tstart \u003d system.date.addMonths(end, -num)\n\t\telif unit \u003d\u003d \u0027years\u0027:\n\t\t\tstart \u003d system.date.addYears(end, -num)\n\t\t\t\n\telif mode \u003d\u003d \u0027historical\u0027:\n\t\n\t\tstart \u003d self.parent.parent.getChild(\"AlarmJournalTable\").props.dateRange.historical.startDate\n\t\tend \u003d self.parent.parent.getChild(\"AlarmJournalTable\").props.dateRange.historical.endDate\n\t\t\n\t#journal \u003d system.alarm.queryJournal(startDate\u003dstart, endDate\u003dend, displaypath \u003d [\"Cycle Stop 035\",\"Cycle Stop 036\", \"Cycle Stop 037\", \"Cycle Stop 038\", \"Cycle Stop 040\", \"Cycle Stop 042\", \"Cycle Stop 043\", \"Cycle Stop 044\", \"Emergency Stop 003\", \"Emergency Stop 004\", \"Emergency Stop 005\", \"Emergency Stop 006\", \"Emergency Stop 007\", \"Emergency Stop 008\", \"Emergency Stop 009\", \"Emergency Stop 012\"], includeSystem \u003d False).getDataset\n\talarms \u003d system.alarm.queryJournal(startDate\u003dstart, endDate\u003dend, displaypath \u003d [\"Cycle Stop 035\",\"Cycle Stop 036\", \"Cycle Stop 037\", \"Cycle Stop 038\", \"Cycle Stop 040\", \"Cycle Stop 042\", \"Cycle Stop 043\", \"Cycle Stop 044\", \"Emergency Stop 003\", \"Emergency Stop 004\", \"Emergency Stop 005\", \"Emergency Stop 006\", \"Emergency Stop 007\", \"Emergency Stop 008\", \"Emergency Stop 009\", \"Emergency Stop 012\"], includeSystem \u003d False, isSystem \u003d False)\n\t\n\t\n\theaders \u003d [\"EventTime\", \"Label\", \"Status\", \"Priority\", \"SourcePath\"]\n\tdata \u003d []\n\t\n\tfor alarm in alarms:\n\t\tdata.append([alarm.get(eventTime), alarm.getLabel(), alarm.getState(), alarm.getPriority(), alarm.getSource()])\n\t\t\n\tjournal \u003d system.dataset.toDataSet(headers, data)\n\tcsv \u003d system.dataset.toCSV(journal)\n\t\n\t\n\tsystem.perspective.download(\"alarms.csv\", csv)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "Button_Download"
+                },
+                "position": {
+                  "basis": "100px"
+                },
+                "propConfig": {
+                  "props.enabled": {
+                    "binding": {
+                      "config": {
+                        "path": "../Checkbox.props.selected"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "(isAuthorized(false,\"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_ADMIN\", \"Authenticated/Roles/JSATONE_VIEW_ONLY\")) \u003d True",
+                          "type": "expression"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "margin": 5,
+                    "padding": 5
+                  },
+                  "text": "Export"
+                },
+                "type": "ia.input.button"
+              },
+              {
+                "meta": {
+                  "name": "spacer_0"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "textStyle": {
+                    "color": "#000000",
+                    "fontWeight": "normal"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_Buttons"
+            },
+            "position": {
+              "basis": "50px",
+              "shrink": 0
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_Batches"
+        },
+        "position": {
+          "basis": "100%",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

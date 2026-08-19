@@ -1,0 +1,31 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "90A4AE",
+      "borderBottomStyle": "none",
+      "borderTopColor": "90A4AE",
+      "borderTopStyle": "solid",
+      "borderTopWidth": "1px",
+      "color": "Black",
+      "fontSize": "14px",
+      "lineHeight": "16px",
+      "textTransform": "uppercase"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "last-child",
+      "style": {
+        "borderBottomColor": "var(--neutral-60)",
+        "borderBottomStyle": "solid",
+        "borderBottomWidth": "1px"
+      }
+    },
+    {
+      "pseudo": "hover",
+      "style": {
+        "backgroundColor": "var(--callToActionHighlight)"
+      }
+    }
+  ]
+}

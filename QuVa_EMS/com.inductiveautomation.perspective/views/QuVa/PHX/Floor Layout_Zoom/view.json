@@ -1,0 +1,524 @@
+{
+  "custom": {
+    "presentValuesOn": true,
+    "sensorLargeSize": {
+      "height": 0.04,
+      "width": 0.05
+    },
+    "sensorSmallSize": {
+      "height": 0.04,
+      "width": 0.025
+    }
+  },
+  "params": {
+    "EMSBannerTags": [
+      {
+        "tagFolder": "RM HUM",
+        "tagName": "WEST_STOR_H_02",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "WEST_STOR_T_02",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "RM HUM",
+        "tagName": "WEST_STOR_H_01",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "WEST_STOR_T_01",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "RM HUM",
+        "tagName": "EAST_STOR_H_02",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "EAST_STOR_T_02",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "RM HUM",
+        "tagName": "EAST_STOR_H_01",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "EAST_STOR_T_01",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "Coolers",
+        "tagName": "WI_COOLER_T_02",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "Coolers",
+        "tagName": "WI_COOLER_T_01",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "DEA_VAULT_T_02",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "DEA_VAULT_T_01",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "Coolers",
+        "tagName": "PHX_REF_0004",
+        "tagProvider": "Ignition_ubuntu_edge"
+      },
+      {
+        "tagFolder": "Coolers",
+        "tagName": "PHX_REF_0003",
+        "tagProvider": "Ignition_ubuntu_edge"
+      }
+    ],
+    "alarmTags": [],
+    "manufacturingSystem": "EMS",
+    "syncViewTags": false,
+    "viewTags": [
+      "WEST_STOR_H_02",
+      "WEST_STOR_T_02",
+      "WEST_STOR_H_01",
+      "WEST_STOR_T_01",
+      "EAST_STOR_H_02",
+      "EAST_STOR_T_02",
+      "EAST_STOR_H_01",
+      "EAST_STOR_T_01",
+      "WI_COOLER_T_02",
+      "WI_COOLER_T_01",
+      "DEA_VAULT_T_02",
+      "DEA_VAULT_T_01",
+      "PHX_REF_0004",
+      "PHX_REF_0003"
+    ]
+  },
+  "propConfig": {
+    "custom.presentValuesOn": {
+      "persistent": true
+    },
+    "custom.sensorLargeSize": {
+      "persistent": true
+    },
+    "custom.sensorSmallSize": {
+      "persistent": true
+    },
+    "params.EMSBannerTags": {
+      "paramDirection": "output"
+    },
+    "params.manufacturingSystem": {
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.syncViewTags": {
+      "onChange": {
+        "enabled": null,
+        "script": "\tif currentValue.value:\n\t\tself.view.params.viewTags, self.view.params.alarmTags\u003d View_Functions.syncViewTags(self.view)\n\t\tself.view.params.EMSBannerTags \u003d View_Functions.syncEMSBanner(self.view)\n\t\tself.params.syncViewTags \u003d False"
+      },
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.viewTags": {
+      "paramDirection": "output",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 641,
+      "width": 1104
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Layout Img"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "fit": {
+            "mode": "percent"
+          },
+          "source": "/system/images/FAC_PHX_Plan.svg"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "WEST STOR 02 Sensors"
+        },
+        "position": {
+          "height": 0.05,
+          "width": 0.102,
+          "x": 0.1853,
+          "y": 0.5352
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "WEST_STOR_H_02 / WEST_STOR_T_02",
+            "invertDisplay": false,
+            "tagFolder": [
+              "RM HUM",
+              "RM TEMP"
+            ],
+            "tagName": [
+              "WEST_STOR_H_02",
+              "WEST_STOR_T_02"
+            ],
+            "tagProvider": [
+              "Ignition_ubuntu_edge",
+              "Ignition_ubuntu_edge"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "WEST STOR 01 Sensors"
+        },
+        "position": {
+          "height": 0.05,
+          "width": 0.102,
+          "x": 0.2437,
+          "y": 0.85
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "enabledPV": true,
+            "faceplateTitle": "WEST_STOR_H_01 / WEST_STOR_T_01",
+            "sensorType": "RH TEMP",
+            "tagFolder": [
+              "RM HUM",
+              "RM TEMP"
+            ],
+            "tagName": [
+              "WEST_STOR_H_01",
+              "WEST_STOR_T_01"
+            ],
+            "tagProvider": [
+              "Ignition_ubuntu_edge",
+              "Ignition_ubuntu_edge"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EAST STOR 02 Sensors"
+        },
+        "position": {
+          "height": 0.05,
+          "width": 0.102,
+          "x": 0.7,
+          "y": 0.7458
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "enabledPV": true,
+            "faceplateTitle": "EAST_STOR_H_02 / EAST_STOR_T_02",
+            "sensorType": "RH TEMP",
+            "tagFolder": [
+              "RM HUM",
+              "RM TEMP"
+            ],
+            "tagName": [
+              "EAST_STOR_H_02",
+              "EAST_STOR_T_02"
+            ],
+            "tagProvider": [
+              "Ignition_ubuntu_edge",
+              "Ignition_ubuntu_edge"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EAST STOR 01 Sensors"
+        },
+        "position": {
+          "height": 0.05,
+          "width": 0.102,
+          "x": 0.6998,
+          "y": 0.3745
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "enabledPV": true,
+            "faceplateTitle": "EAST_STOR_H_01 / EAST_STOR_T_01",
+            "sensorType": "RH TEMP",
+            "tagFolder": [
+              "RM HUM",
+              "RM TEMP"
+            ],
+            "tagName": [
+              "EAST_STOR_H_01",
+              "EAST_STOR_T_01"
+            ],
+            "tagProvider": [
+              "Ignition_ubuntu_edge",
+              "Ignition_ubuntu_edge"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "WI_COOLER_T_02 Sensor"
+        },
+        "position": {
+          "height": 0.05,
+          "width": 0.102,
+          "x": 0.6172,
+          "y": 0.4394
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "WI_COOLER_T_02",
+            "invertDisplay": false,
+            "tagFolder": [
+              "Coolers"
+            ],
+            "tagName": [
+              "WI_COOLER_T_02"
+            ],
+            "tagProvider": [
+              "Ignition_ubuntu_edge"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "WI_COOLER_T_01 Sensor"
+        },
+        "position": {
+          "height": 0.05,
+          "width": 0.102,
+          "x": 0.6172,
+          "y": 0.5769
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "WI_COOLER_T_01",
+            "invertDisplay": false,
+            "tagFolder": [
+              "Coolers"
+            ],
+            "tagName": [
+              "WI_COOLER_T_01"
+            ],
+            "tagProvider": [
+              "Ignition_ubuntu_edge"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "DEA_VAULT_T_02 Sensor"
+        },
+        "position": {
+          "height": 0.05,
+          "width": 0.102,
+          "x": 0.5023,
+          "y": 0.5763
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "enabledPV": true,
+            "faceplateTitle": "DEA_VAULT_T_02",
+            "sensorType": "RM TEMP",
+            "tagFolder": [
+              "RM TEMP"
+            ],
+            "tagName": [
+              "DEA_VAULT_T_02"
+            ],
+            "tagProvider": [
+              "Ignition_ubuntu_edge"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "DEA_VAULT_T_01 Sensor"
+        },
+        "position": {
+          "height": 0.05,
+          "width": 0.102,
+          "x": 0.5041,
+          "y": 0.4416
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "enabledPV": true,
+            "faceplateTitle": "DEA_VAULT_T_01",
+            "sensorType": "RM TEMP",
+            "tagFolder": [
+              "RM TEMP"
+            ],
+            "tagName": [
+              "DEA_VAULT_T_01"
+            ],
+            "tagProvider": [
+              "Ignition_ubuntu_edge"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Settings Button"
+        },
+        "position": {
+          "height": 0.0986,
+          "width": 0.9864,
+          "x": 0.0006,
+          "y": 0.8955
+        },
+        "props": {
+          "path": "Layout Template/Page/Settings Banner/Settings Repeater"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 0.0501,
+          "width": 0.9988,
+          "x": 0.0013,
+          "y": 0.0005
+        },
+        "props": {
+          "text": "FLOOR LAYOUT",
+          "textStyle": {
+            "classes": "Page/Text Title/LargeTitle",
+            "color": "Black"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "PHX_REF_0004 Sensor"
+        },
+        "position": {
+          "height": 0.05,
+          "width": 0.102,
+          "x": 0.5085,
+          "y": 0.498
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "PHX_REF_0004",
+            "invertDisplay": false,
+            "tagFolder": [
+              "Coolers"
+            ],
+            "tagName": [
+              "PHX_REF_0004"
+            ],
+            "tagProvider": [
+              "Ignition_ubuntu_edge"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "PHX_REF_0003 Sensor"
+        },
+        "position": {
+          "height": 0.05,
+          "width": 0.102,
+          "x": 0.5076,
+          "y": 0.3766
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "PHX_REF_0003",
+            "invertDisplay": false,
+            "tagFolder": [
+              "Coolers"
+            ],
+            "tagName": [
+              "PHX_REF_0003"
+            ],
+            "tagProvider": [
+              "Ignition_ubuntu_edge"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "aspectRatio": "1920:1080",
+      "mode": "percent"
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "toggle-pv",
+          "pageScope": true,
+          "script": "\t# implement your handler here\n\t#This message handler will resize all components placed inside the root container with \"Sensor\" in their name\n\t#The sensorLargeSize and sensorSmallSize custom variables may need to be adjusted depending on view size\n\t#If you decide to place sensors in lower level containers instead of the root container you will need to use the recurse_sensors function\n\t#to iterate over the sensors. An example is written below\n\tcomponents \u003d self.getChildren()\n\tLayout_Functions.resizeSensors(components, self.view.custom.sensorSmallSize.width, self.view.custom.sensorLargeSize.width, payload)\n\t\n\t\u0027\u0027\u0027\n\tfor component in components:\n\t\tif \"Sensor\" in component.meta.name and payload[\u0027toggle\u0027] \u003d\u003d 1 and component.props.params.enabledPV \u003d\u003d True:\n\t\t\tcomponent.position.width \u003d self.view.custom.sensorLargeSize.width\n\t\t\tsystem.perspective.sendMessage(\u0027toggle-pv-response\u0027, payload\u003d{\u0027toggle\u0027: True}, scope \u003d \"page\")\n\t\telif \"Sensor\" in component.meta.name and payload[\u0027toggle\u0027] \u003d\u003d 0:\n\t\t\tcomponent.position.width \u003d self.view.custom.sensorSmallSize.width\n\t\t\tself.view.custom.presentValuesOn \u003d False\n\t\t\tsystem.perspective.sendMessage(\u0027toggle-pv-response\u0027, payload\u003d{\u0027toggle\u0027: False}, scope \u003d \"page\")\n\t\n\t\t\n\tsensorList \u003d Layout_Functions.recurse_sensors(self, \"Embedded\")\n\t\n\tfor component in sensorList:\n\t\tif payload[\u0027toggle\u0027] \u003d\u003d 1 and component.props.params.enabledPV \u003d\u003d True:\n\t\t\tcomponent.position.width \u003d self.view.custom.sensorLargeSize.width\n\t\t\tsystem.perspective.sendMessage(\u0027toggle-pv-response\u0027, payload\u003d{\u0027toggle\u0027: True}, scope \u003d \"page\")\n\t\telif payload[\u0027toggle\u0027] \u003d\u003d 0:\n\t\t\tcomponent.position.width \u003d self.view.custom.sensorSmallSize.width\n\t\t\tsystem.perspective.sendMessage(\u0027toggle-pv-response\u0027, payload\u003d{\u0027toggle\u0027: False}, scope \u003d \"page\")\n\t\t\t\u0027\u0027\u0027",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.coord"
+  }
+}

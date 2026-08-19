@@ -1,0 +1,609 @@
+{
+  "custom": {
+    "Users": [
+      {
+        "ID": 29,
+        "emailAddress": "Alfonso.Palomo@QuVaPharma.com",
+        "firstName": "Alfonso",
+        "lastName": "Palomo",
+        "phoneNumber": null
+      },
+      {
+        "ID": 16,
+        "emailAddress": "anders.warfel@quvapharma.com",
+        "firstName": "Andres",
+        "lastName": "Warfel",
+        "phoneNumber": null
+      },
+      {
+        "ID": 15,
+        "emailAddress": "Andrew.Khela@QuVaPharma.com",
+        "firstName": "Andrew",
+        "lastName": "Khela",
+        "phoneNumber": null
+      },
+      {
+        "ID": 23,
+        "emailAddress": "Annie.Tran@QuVaPharma.com",
+        "firstName": "Annie",
+        "lastName": "Tran",
+        "phoneNumber": null
+      },
+      {
+        "ID": 11,
+        "emailAddress": "brendan.mullery@quvapharma.com",
+        "firstName": "Brendan",
+        "lastName": "Mullery",
+        "phoneNumber": null
+      },
+      {
+        "ID": 27,
+        "emailAddress": "Bryan.Hanlin@QuVaPharma.com",
+        "firstName": "Bryan",
+        "lastName": "Hanlin",
+        "phoneNumber": null
+      },
+      {
+        "ID": 1,
+        "emailAddress": "casey.weismiller@quvapharma.com",
+        "firstName": "Casey",
+        "lastName": "Weismiller",
+        "phoneNumber": null
+      },
+      {
+        "ID": 17,
+        "emailAddress": "corey.wilson@quvapharma.com",
+        "firstName": "Corey",
+        "lastName": "Wilson",
+        "phoneNumber": null
+      },
+      {
+        "ID": 2,
+        "emailAddress": "Cory.Garis@QuVaPharma.com",
+        "firstName": "Cory",
+        "lastName": "Garis",
+        "phoneNumber": null
+      },
+      {
+        "ID": 32,
+        "emailAddress": "danielle.yarbrough@quvapharma.com",
+        "firstName": "Danielle",
+        "lastName": "Yarbrough",
+        "phoneNumber": null
+      },
+      {
+        "ID": 5,
+        "emailAddress": "Darren.Orfanides@QuVaPharma.com",
+        "firstName": "Darren",
+        "lastName": "Orfanides",
+        "phoneNumber": null
+      },
+      {
+        "ID": 6,
+        "emailAddress": "david.simmons@QuVaPharma.com",
+        "firstName": "David",
+        "lastName": "Simmons",
+        "phoneNumber": null
+      },
+      {
+        "ID": 7,
+        "emailAddress": "Ellsworth.Price@QuVaPharma.com",
+        "firstName": "Ellsworth",
+        "lastName": "Price",
+        "phoneNumber": null
+      },
+      {
+        "ID": 24,
+        "emailAddress": "Guy.Thompson@QuVaPharma.com",
+        "firstName": "Guy",
+        "lastName": "Thompson",
+        "phoneNumber": null
+      },
+      {
+        "ID": 20,
+        "emailAddress": "ihab.guirguis@quvapharma.com",
+        "firstName": "Ihab",
+        "lastName": "Guirguis",
+        "phoneNumber": null
+      },
+      {
+        "ID": 26,
+        "emailAddress": "Ilda.Malaquias@QuVaPharma.com",
+        "firstName": "Ilda",
+        "lastName": "Malaquias",
+        "phoneNumber": null
+      },
+      {
+        "ID": 30,
+        "emailAddress": "Jacob.Parker@Quvapharma.com",
+        "firstName": "Jacob",
+        "lastName": "Parker",
+        "phoneNumber": null
+      },
+      {
+        "ID": 40,
+        "emailAddress": "james.wu@jsatautomation.com",
+        "firstName": "james",
+        "lastName": "",
+        "phoneNumber": null
+      },
+      {
+        "ID": 18,
+        "emailAddress": "joel.martinez@quvapharma.com",
+        "firstName": "Joel",
+        "lastName": "Martinez",
+        "phoneNumber": null
+      },
+      {
+        "ID": 42,
+        "emailAddress": "jsatone_alerts@jsatautomation.com",
+        "firstName": "JSatOne Support",
+        "lastName": " ",
+        "phoneNumber": null
+      },
+      {
+        "ID": 12,
+        "emailAddress": "keith.scheffler@quvapharma.com",
+        "firstName": "Keith",
+        "lastName": "Scheffler",
+        "phoneNumber": null
+      },
+      {
+        "ID": 13,
+        "emailAddress": "Kevin.Allen@QuVaPharma.com",
+        "firstName": "Kevin",
+        "lastName": "Allen",
+        "phoneNumber": null
+      },
+      {
+        "ID": 33,
+        "emailAddress": "lynn.hacker@quvapharma.com",
+        "firstName": "Lynn",
+        "lastName": "Hacker",
+        "phoneNumber": null
+      },
+      {
+        "ID": 25,
+        "emailAddress": "Mark.Vecchio@QuVaPharma.com",
+        "firstName": "Mark",
+        "lastName": "Vecchio",
+        "phoneNumber": null
+      },
+      {
+        "ID": 19,
+        "emailAddress": "matthew.eible@quvapharma.com",
+        "firstName": "Matthew",
+        "lastName": "Eible",
+        "phoneNumber": null
+      },
+      {
+        "ID": 28,
+        "emailAddress": "Mike.Hartley@QuVaPharma.com",
+        "firstName": "Mike",
+        "lastName": "Hartley",
+        "phoneNumber": null
+      },
+      {
+        "ID": 10,
+        "emailAddress": "milan.davidek@quvapharma.com",
+        "firstName": "Milan",
+        "lastName": "Davidek",
+        "phoneNumber": null
+      },
+      {
+        "ID": 41,
+        "emailAddress": "Mohammed.Panjwani@Quvapharma.com",
+        "firstName": "Mohammed",
+        "lastName": "Panjwani",
+        "phoneNumber": null
+      },
+      {
+        "ID": 35,
+        "emailAddress": "oliver.cruz@quvapharma.com",
+        "firstName": "Oliver",
+        "lastName": "Cruz",
+        "phoneNumber": null
+      },
+      {
+        "ID": 31,
+        "emailAddress": "richard.rivera@quvapharma.com",
+        "firstName": "Richard",
+        "lastName": "Rivera",
+        "phoneNumber": null
+      },
+      {
+        "ID": 36,
+        "emailAddress": "suzanne.stair@quvapharma.com",
+        "firstName": "Suzanne",
+        "lastName": "Stair",
+        "phoneNumber": null
+      },
+      {
+        "ID": 37,
+        "emailAddress": "thomas.hoellen@quvapharma.com",
+        "firstName": "Thomas",
+        "lastName": "Hoellen",
+        "phoneNumber": null
+      },
+      {
+        "ID": 21,
+        "emailAddress": "elsa.obando@quvapharma.com",
+        "firstName": "Veronica",
+        "lastName": "Obando",
+        "phoneNumber": null
+      },
+      {
+        "ID": 38,
+        "emailAddress": "william.anderson2@quvapharma.com",
+        "firstName": "William",
+        "lastName": "Anderson",
+        "phoneNumber": null
+      },
+      {
+        "ID": 22,
+        "emailAddress": "yvonne.castelan@quvapharma.com",
+        "firstName": "Yvonne",
+        "lastName": "Castelan",
+        "phoneNumber": null
+      }
+    ]
+  },
+  "params": {},
+  "propConfig": {
+    "custom.Users": {
+      "binding": {
+        "config": {
+          "enableValueCache": false,
+          "queryPath": "AlarmsScreen/getUsers",
+          "returnFormat": "json"
+        },
+        "type": "query"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 1000
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "5%"
+        },
+        "props": {
+          "style": {
+            "classes": "Title/SummaryTitle"
+          },
+          "text": "Alarm Users"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "basis": "320px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "enableValueCache": false,
+                "queryPath": "AlarmsScreen/getUsers",
+                "returnFormat": "json"
+              },
+              "type": "query"
+            }
+          }
+        },
+        "props": {
+          "alignItems": "center",
+          "direction": "column",
+          "path": "QuVa/Templates/Alarm Assignments/Framework/User",
+          "style": {
+            "backgroundColor": "#D5D5D54D"
+          }
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "editUser",
+              "pageScope": true,
+              "script": "\timport time\n\ttime.sleep(2)\n\t\n\tself.refreshBinding(\"props.instances\")",
+              "sessionScope": false,
+              "viewScope": false
+            },
+            {
+              "messageType": "deleteUser",
+              "pageScope": true,
+              "script": "\timport time\n\ttime.sleep(2)\n\t\n\tself.refreshBinding(\"props.instances\")",
+              "sessionScope": false,
+              "viewScope": false
+            },
+            {
+              "messageType": "addUser",
+              "pageScope": true,
+              "script": "\timport time\n\ttime.sleep(2)\n\t\n\tself.refreshBinding(\"props.instances\")",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "FirstNameInput"
+                    },
+                    "position": {
+                      "basis": "300px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "placeholder": "First Name",
+                      "style": {
+                        "classes": "TemplateStyles/Inputfield/InputStyle",
+                        "margin": "20px 0"
+                      }
+                    },
+                    "type": "ia.input.text-field"
+                  },
+                  {
+                    "meta": {
+                      "name": "LastNameInput"
+                    },
+                    "position": {
+                      "basis": "300px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "placeholder": "Last Name",
+                      "style": {
+                        "classes": "TemplateStyles/Inputfield/InputStyle",
+                        "margin": "20px 0"
+                      }
+                    },
+                    "type": "ia.input.text-field"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "150px",
+                  "grow": 1
+                },
+                "props": {
+                  "justify": "space-around"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "EmailAddressInput"
+                    },
+                    "position": {
+                      "basis": "300px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "placeholder": "Email Address",
+                      "style": {
+                        "classes": "TemplateStyles/Inputfield/InputStyle",
+                        "margin": "20px 0"
+                      }
+                    },
+                    "type": "ia.input.text-field"
+                  },
+                  {
+                    "meta": {
+                      "name": "PhoneNumberInput"
+                    },
+                    "position": {
+                      "basis": "300px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "placeholder": "Phone Number (optional)",
+                      "style": {
+                        "classes": "TemplateStyles/Inputfield/InputStyle",
+                        "margin": "20px 0"
+                      }
+                    },
+                    "type": "ia.input.text-field"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_0"
+                },
+                "position": {
+                  "basis": "150px",
+                  "grow": 1
+                },
+                "props": {
+                  "justify": "space-around"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": [
+                          {
+                            "config": {
+                              "script": "\timport re\n\t\t\n\temailAddress \u003d self.parent.parent.getChild(\"FlexContainer_0\").getChild(\"EmailAddressInput\").props.text\n\tphoneNumber \u003d self.parent.parent.getChild(\"FlexContainer_0\").getChild(\"PhoneNumberInput\").props.text if self.parent.parent.getChild(\"FlexContainer_0\").getChild(\"PhoneNumberInput\").props.text else None\n\tfirstName \u003d self.parent.parent.getChild(\"FlexContainer\").getChild(\"FirstNameInput\").props.text\n\tlastName \u003d self.parent.parent.getChild(\"FlexContainer\").getChild(\"LastNameInput\").props.text\n\t\n\tif AlarmAssignments.validateUserInput(emailAddress, \"email\") \u003d\u003d False and AlarmAssignments.validateUserInput(phoneNumber, \"phone\") \u003d\u003d False:\n\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Email address and phone number are not correctly formatted.\"})\n\telif AlarmAssignments.validateUserInput(emailAddress, \"email\") \u003d\u003d False:\n\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Email address is not correctly formatted.\"})\n\telif phoneNumber !\u003d None and AlarmAssignments.validateUserInput(phoneNumber, \"phone\") \u003d\u003d False:\n\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Phone number is not correctly formatted.\"})\n\telse:\n\t\ttry:\n\t\t\tqueryResult \u003d system.db.runNamedQuery(\"AlarmsScreen/addUser\", {\"firstName\": firstName, \"lastName\": lastName, \"emailAddress\": emailAddress, \"phoneNumber\": phoneNumber})\n\t\t\t\n\t\t\tif queryResult \u003d\u003d 1:\n\t\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/SuccessMessage\", params \u003d {\"successMessage\": \"User added.\"})\n\t\t\t\tsystem.perspective.sendMessage(\"addUser\")\n\t\t\telif queryResult \u003d\u003d -1:\n\t\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"A user with this email address already exists. Please enter a unique email address.\"})\n\t\t\telse:\n\t\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Unknown error occured.\"})\n\t\texcept:\n\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Unknown error occured.\"})\n\t\t\t\n\tself.props.value \u003d 0"
+                            },
+                            "scope": "G",
+                            "type": "script"
+                          },
+                          {
+                            "config": {
+                              "script": "\timport re\n\t\t\n\temailRegex \u003d \u0027^[a-zA-Z0-9_.±]+@[a-zA-Z0-9-]+.[a-zA-Z0-9-.]+$\u0027\n\tphoneNumberRegex \u003d \u0027^[\\+]?[(]?[0-9]{3}[)]?[-\\s\\.]?[0-9]{3}[-\\s\\.]?[0-9]{4,6}$\u0027\n\temailAddress \u003d self.parent.parent.getChild(\"FlexContainer_0\").getChild(\"EmailAddressInput\").props.text\n\tphoneNumber \u003d self.parent.parent.getChild(\"FlexContainer_0\").getChild(\"PhoneNumberInput\").props.text if self.parent.parent.getChild(\"FlexContainer_0\").getChild(\"PhoneNumberInput\").props.text else None\n\tfirstName \u003d self.parent.parent.getChild(\"FlexContainer\").getChild(\"FirstNameInput\").props.text\n\tlastName \u003d self.parent.parent.getChild(\"FlexContainer\").getChild(\"LastNameInput\").props.text\n\t\n\tif re.search(emailRegex, emailAddress) is None and re.search(phoneNumberRegex, phoneNumber) is None:\n\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Email address and phone number are not correctly formatted.\"})\n\telif re.search(emailRegex, emailAddress) is None:\n\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Email address is not correctly formatted.\"})\n\telif phoneNumber !\u003d None and re.search(phoneNumberRegex, phoneNumber) is None:\n\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Phone number is not correctly formatted.\"})\n\telse:\n\t\ttry:\n\t\t\tqueryResult \u003d system.db.runNamedQuery(\"AlarmsScreen/addUser\", {\"firstName\": firstName, \"lastName\": lastName, \"emailAddress\": emailAddress, \"phoneNumber\": phoneNumber})\n\t\t\tif queryResult \u003d\u003d 1:\n\t\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/SuccessMessage\", params \u003d {\"successMessage\": \"User added.\"})\n\t\t\telif queryResult \u003d\u003d -1:\n\t\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"A user with this email address already exists. Please enter a unique email address.\"})\n\t\t\telse:\n\t\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Unknown error occured.\"})\n\t\texcept:\n\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Unknown error occured.\"})\n\t\t\t\n\tself.props.value \u003d 0"
+                            },
+                            "enabled": false,
+                            "scope": "G",
+                            "type": "script"
+                          }
+                        ]
+                      }
+                    },
+                    "meta": {
+                      "name": "AddUserButton"
+                    },
+                    "position": {
+                      "basis": "35px"
+                    },
+                    "props": {
+                      "confirm": {
+                        "enabled": true
+                      },
+                      "readyState": {
+                        "icon": {
+                          "style": {
+                            "height": "24px",
+                            "width": "2rem"
+                          }
+                        },
+                        "text": "Add User"
+                      },
+                      "style": {
+                        "classes": "LayoutTemplateStyles/page/general-button_dark",
+                        "margin": "3px 45%"
+                      },
+                      "writingState": {
+                        "icon": {
+                          "path": "material/hourglass_empty",
+                          "style": {
+                            "height": "24px",
+                            "width": "2rem"
+                          }
+                        },
+                        "text": "Writing..."
+                      }
+                    },
+                    "type": "ia.input.oneshotbutton"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_1"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "UserInput"
+            },
+            "position": {
+              "display": false
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "borderColor": "#87898c",
+                "borderStyle": "solid",
+                "borderWidth": "1px 0px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "custom": {
+              "expanded": false
+            },
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tself.getSibling(\"UserInput\").position.display \u003d not self.getSibling(\"UserInput\").position.display\n\tself.custom.expanded \u003d not self.custom.expanded"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Expand",
+              "tooltip": {
+                "text": "Add User"
+              }
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.path": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.expanded"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "if({value}\u003dTrue, \"material/expand_more\", \"material/expand_less\")",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Add Users"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.key": {
+        "binding": {
+          "config": {
+            "enableValueCache": false,
+            "queryPath": "AlarmsScreen/getUsers",
+            "returnFormat": "json"
+          },
+          "type": "query"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "justify": "flex-end"
+    },
+    "type": "ia.container.flex"
+  }
+}

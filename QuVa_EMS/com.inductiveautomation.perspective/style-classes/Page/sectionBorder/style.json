@@ -1,0 +1,14 @@
+{
+  "base": {
+    "style": {
+      "borderColor": "#9b9b9b",
+      "borderStyle": "solid",
+      "borderWidth": "3px",
+      "borderTopLeftRadius": "17px",
+      "borderTopRightRadius": "17px",
+      "borderBottomLeftRadius": "17px",
+      "borderBottomRightRadius": "17px",
+      "margin": "5px"
+    }
+  }
+}

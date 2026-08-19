@@ -1,0 +1,451 @@
+{
+  "custom": {
+    "edgeGateway_value": "USBMBEDGE01",
+    "index": 0,
+    "selectedTag": "NJ-SFM-0001-HEPA-2",
+    "tagFolder_value": "HEPA",
+    "tagProvider_value": "USBMBEDGE01",
+    "units_value": null
+  },
+  "params": {
+    "edgeGateway": [
+      "USBMBEDGE01"
+    ],
+    "tagFolder": [
+      "HEPA"
+    ],
+    "tagName": [
+      "NJ-SFM-0001-HEPA-2"
+    ],
+    "tagProvider": [
+      "USBMBEDGE01"
+    ]
+  },
+  "propConfig": {
+    "custom.edgeGateway_value": {
+      "binding": {
+        "config": {
+          "path": "this.custom.index"
+        },
+        "transforms": [
+          {
+            "code": "\t\n\t# Get value of edgeGateway array at that index\n\tedgeGateway \u003d self.view.params.edgeGateway\n\tedgeGateway_value \u003d edgeGateway[value]\n\t\n\treturn edgeGateway_value",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.index": {
+      "binding": {
+        "config": {
+          "path": "/root/Content/Dropdown.props.value"
+        },
+        "transforms": [
+          {
+            "code": "\t# Get the index of the selected tag\n\ttagName \u003d self.view.params.tagName\n\tindex \u003d tagName.index(value)\n\t\n\treturn index",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.selectedTag": {
+      "binding": {
+        "config": {
+          "struct": {
+            "dropdown": "{/root/Content/Dropdown.props.value}",
+            "tagName": "{view.params.tagName}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\tif len(value[\u0027tagName\u0027]) \u003c 1:\n\t\treturn value[\u0027tagName\u0027][0]\n\telse:\n\t\treturn value[\u0027dropdown\u0027]",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.tagFolder_value": {
+      "binding": {
+        "config": {
+          "path": "this.custom.index"
+        },
+        "transforms": [
+          {
+            "code": "\t# Get value of tagFolder array at that index\n\ttagFolder \u003d self.view.params.tagFolder\n\ttagFolder_value \u003d tagFolder[value]\n\t\t\n\treturn tagFolder_value",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.tagProvider_value": {
+      "binding": {
+        "config": {
+          "path": "this.custom.index"
+        },
+        "transforms": [
+          {
+            "code": "\t# Get value of tagProvider array at that index\n\ttagProvider \u003d self.view.params.tagProvider\n\ttagProvider_value \u003d tagProvider[value]\n\t\n\treturn tagProvider_value",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.units_value": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.custom.tagProvider_value}",
+            "2": "{view.custom.tagFolder_value}",
+            "3": "{view.custom.selectedTag}"
+          },
+          "tagPath": "[{1}]{2}/{3}/Present_Value.EngUnit"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.edgeGateway": {
+      "binding": {
+        "config": {
+          "path": "view.params.tagProvider"
+        },
+        "transforms": [
+          {
+            "code": "\t\n\t# Get the edge gateway value based on the tag provider\n\t# Note: Currently only configured to do for PHX edge gateway and would need to be updated to accomodate others\n\tedgeGateway \u003d []\n\t\n\tfor index in range(len(value)):\n\t\ttagProvider_value \u003d value[index]\n\t\tif tagProvider_value \u003d\u003d \"Ignition_ubuntu_edge\":\n\t\t\tedgeGateway_value \u003d \"ignition-ubuntu\"\n\t\t\n\t\t# This would indicate an issue\n\t\t\n\t\telif tagProvider_value \u003d\u003d \"JSOQUVBMBSRV01\":\n\t\t\tedgeGateway_value \u003d \"JSOQUVBMBSRV01\"\n\t\telif tagProvider_value \u003d\u003d\"jso-quv-sl-ems-edge-01\":\n\t\t\tedgeGateway_value \u003d \"Ignition-jso-quv-sl-ems-edge-01\"\n\t\t\n\t\telse:\n\t\t\tedgeGateway_value \u003d value[0]\n\t\t\n\t\t# Add the edge gateway values to the array\n\t\tedgeGateway.append(edgeGateway_value)\n\t\n\treturn edgeGateway",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.tagFolder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 400,
+      "width": 400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Dropdown"
+            },
+            "position": {
+              "basis": "30px",
+              "display": false
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tagName"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif len(value) \u003e 1:\n\t\treturn True\n\telse:\n\t\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                },
+                "persistent": true
+              },
+              "props.options": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tagName"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t\n\t# Get view param values\n\ttagName \u003d self.view.params.tagName\n\t\t\t\n\t# Create options for each tag in the tagNames array\n\toptions \u003d []\n\tfor index in range(len(tagName)):\n\t\ttagName_value \u003d tagName[index]\n\t\toptions.append({\u0027value\u0027:tagName_value,\u0027label\u0027:tagName_value})\n\t\t\t\t\n\treturn options",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.options[0].value"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "search": {
+                "enabled": false
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "custom": {
+              "key": [
+                {}
+              ]
+            },
+            "meta": {
+              "name": "TimeSeriesChart"
+            },
+            "position": {
+              "basis": "85%",
+              "grow": 0.8
+            },
+            "propConfig": {
+              "custom.key[0].path": {
+                "binding": {
+                  "config": {
+                    "expression": "\"[sqldb_quv_bnb_eus_01_prod_01\"+\"/\"+{view.custom.edgeGateway_value}+\":\"+{view.custom.tagProvider_value}+\"]\"+{view.custom.tagFolder_value}+\"/\"+{view.custom.selectedTag}+\"/Present_Value\""
+                  },
+                  "overlayOptOut": true,
+                  "transforms": [
+                    {
+                      "code": "\t\n\t# Ignition_ubuntu_edge gateway requires \"edge\" instead of tag provider in the path\n\tif self.view.custom.tagProvider_value \u003d\u003d \"Ignition_ubuntu_edge\":\n\t\tvalue \u003d value.replace(\"Ignition_ubuntu_edge\",\"edge\",1)\n\telif self.view.custom.tagProvider_value \u003d\u003d \"jso-quv-sl-ems-edge-01\":\n\t\tvalue \u003d value.replace(\":jso-quv-sl-ems-edge-01\", \":edge\",1)\n\telse:\n\t\tvalue \u003d value\n\t\n\treturn value",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.plots[0].axes[0].label.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.units_value"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.plots[0].axes[0].max": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagProvider}",
+                      "2": "{view.custom.tagFolder_value}",
+                      "3": "{../Dropdown.props.value}"
+                    },
+                    "tagPath": "[{1}]{2}/{3}/Value.EngHigh"
+                  },
+                  "enabled": false,
+                  "type": "tag"
+                }
+              },
+              "props.plots[0].axes[0].min": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagProvider}",
+                      "2": "{view.custom.tagFolder_value}",
+                      "3": "{../Dropdown.props.value}"
+                    },
+                    "tagPath": "[{1}]{2}/{3}/Value.EngLow"
+                  },
+                  "enabled": false,
+                  "type": "tag"
+                }
+              },
+              "props.series[0].data": {
+                "binding": {
+                  "config": {
+                    "aggregate": "MinMax",
+                    "avoidScanClassValidation": true,
+                    "dateRange": {
+                      "mostRecent": "1",
+                      "mostRecentUnits": "HOUR"
+                    },
+                    "enableValueCache": true,
+                    "ignoreBadQuality": false,
+                    "polling": {
+                      "enabled": true,
+                      "rate": "5"
+                    },
+                    "preventInterpolation": false,
+                    "returnFormat": "Wide",
+                    "returnSize": {
+                      "delay": "1",
+                      "delayUnits": "MIN",
+                      "type": "INTERVAL"
+                    },
+                    "tags": "{this.custom.key}",
+                    "valueFormat": "DATASET"
+                  },
+                  "type": "tag-history"
+                }
+              }
+            },
+            "props": {
+              "defaultStyles": {
+                "colors": [
+                  "#000041"
+                ]
+              },
+              "plots": [
+                {
+                  "axes": [
+                    {
+                      "alignment": "left",
+                      "grid": {
+                        "color": "",
+                        "dashArray": 0,
+                        "opacity": 0.9,
+                        "style": {
+                          "classes": ""
+                        },
+                        "visible": false
+                      },
+                      "label": {
+                        "font": {
+                          "color": "",
+                          "size": 10
+                        },
+                        "offset": 10,
+                        "style": {
+                          "classes": ""
+                        },
+                        "visible": true
+                      },
+                      "max": "",
+                      "min": "",
+                      "name": "default_axes",
+                      "style": {
+                        "classes": ""
+                      },
+                      "tick": {
+                        "color": "",
+                        "count": "Auto",
+                        "label": {
+                          "font": {
+                            "color": "",
+                            "size": 10
+                          },
+                          "format": "Auto",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "width": 40
+                    }
+                  ],
+                  "markers": [],
+                  "relativeWeight": 1,
+                  "trends": [
+                    {
+                      "axis": "default_axes",
+                      "baselines": [],
+                      "breakLine": true,
+                      "columns": [],
+                      "interpolation": "curveLinear",
+                      "radius": 2,
+                      "series": "default_series",
+                      "stack": true,
+                      "type": "line",
+                      "visible": true
+                    }
+                  ]
+                }
+              ],
+              "series": [
+                {
+                  "name": "default_series"
+                }
+              ],
+              "timeAxis": {
+                "height": 25
+              },
+              "timeRange": {
+                "visible": false
+              }
+            },
+            "type": "ia.chart.timeseries"
+          },
+          {
+            "meta": {
+              "name": "Time Label"
+            },
+            "position": {
+              "basis": "2%",
+              "shrink": 0
+            },
+            "props": {
+              "text": "Time",
+              "textStyle": {
+                "color": "#B5B5B5",
+                "fontFamily": "sans-serif",
+                "fontSize": "8pt",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Content"
+        },
+        "position": {
+          "height": "98%",
+          "width": "100%"
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": 0,
+      "y": 0
+    },
+    "props": {
+      "style": {
+        "classes": "Background/Background",
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "G",
+  "documentation": "Resource Type: Desktop-view template instance\nDevice Type: EMS Sensor\nUpdated: 28FEB2024\nEngineer: Nichole Yacoub\n\nUsed as an embedded view within Sensor_Large.",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "view.json",
+    "thumbnail.png"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "QVNBNB01",
+      "timestamp": "2025-04-30T20:07:35Z"
+    },
+    "lastModificationSignature": "8636076eeb3d9dd5a9b42bdc41daf8eb23e1768cf78f82d9efa57281b5867d1e"
+  }
+}

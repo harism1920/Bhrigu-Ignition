@@ -1,0 +1,159 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Warehouse Layout"
+        },
+        "position": {
+          "height": 1,
+          "width": 0.52,
+          "x": 0.2466
+        },
+        "props": {
+          "fit": {
+            "mode": "percent"
+          },
+          "source": "/system/images/Builtin/Large Images/Warehouse and LN2 Storage Layout.png"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "page": "/Warehouse-General-Room-133"
+              },
+              "scope": "C",
+              "type": "nav"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"Page/Alarm/Hover\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Warehouse_Navi"
+        },
+        "position": {
+          "height": 0.5613,
+          "width": 0.2888,
+          "x": 0.4754,
+          "y": 0.3226
+        },
+        "props": {
+          "textstyle": {
+            "classes": ""
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "RM133_REF0003_T_01"
+        },
+        "position": {
+          "height": 0.0413,
+          "width": 0.055,
+          "x": 0.7106,
+          "y": 0.5844
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM133_REF0003_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM133_FRZ0001_T_01"
+        },
+        "position": {
+          "height": 0.0413,
+          "width": 0.055,
+          "x": 0.7106,
+          "y": 0.7156
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM133_FRZ0003_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM133_REF0003_T_1"
+        },
+        "position": {
+          "height": 0.0413,
+          "width": 0.055,
+          "x": 0.7106,
+          "y": 0.5337
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM133_TI0015_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM133_REF0003_T_2"
+        },
+        "position": {
+          "height": 0.0413,
+          "width": 0.055,
+          "x": 0.4193,
+          "y": 0.7237
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM156_TI0017_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": 0.0347,
+      "y": -0.0678
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

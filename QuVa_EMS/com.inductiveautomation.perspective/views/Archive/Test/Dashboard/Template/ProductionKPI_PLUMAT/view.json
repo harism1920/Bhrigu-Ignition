@@ -1,0 +1,750 @@
+{
+  "custom": {
+    "MachineDetails": {
+      "data": {
+        "$": [
+          "ds",
+          192,
+          1786464335170
+        ],
+        "$columns": [
+          {
+            "data": [
+              "30053879"
+            ],
+            "name": "LotNum",
+            "type": "String"
+          },
+          {
+            "data": [
+              "2026-08-11 11:42:43"
+            ],
+            "name": "StartTime",
+            "type": "String"
+          },
+          {
+            "data": [
+              "2026-08-11 16:05:33"
+            ],
+            "name": "EndTime",
+            "type": "String"
+          },
+          {
+            "data": [
+              "4:22:49"
+            ],
+            "name": "Duration",
+            "type": "String"
+          },
+          {
+            "data": [
+              true
+            ],
+            "name": "Complete",
+            "type": "Boolean"
+          },
+          {
+            "data": [
+              1661
+            ],
+            "name": "Total Parts",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              3
+            ],
+            "name": "Total Rejects",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              0
+            ],
+            "name": "Total Purged",
+            "type": "Integer"
+          }
+        ]
+      },
+      "downtime": 3.21,
+      "isActive": 0,
+      "totalParts": 1661,
+      "uptime": 96.79
+    },
+    "MachineStatus": false
+  },
+  "params": {
+    "MachineName": "PLUMAT_2578",
+    "Name": "",
+    "TagProvider": "JSOQUVBMBSRV01"
+  },
+  "propConfig": {
+    "custom.MachineDetails": {
+      "binding": {
+        "config": {
+          "expression": "now(10000)"
+        },
+        "transforms": [
+          {
+            "code": "\ttagProvider \u003d self.view.params.TagProvider\n\tmachineName \u003d self.view.params.MachineName\n\t\n\tif len(str(tagProvider)) \u003e\u003d 5:\n\t\t\n\t\t\n\t\tnow      \u003d system.date.now()\n\t\ttodaySix \u003d system.date.addHours(system.date.midnight(now), 6)\n\t\tnextSix  \u003d system.date.addHours(system.date.midnight(system.date.addDays(now, 1)), 6)\n\t\t\n\t\t# If before 6AM → yesterday 6AM to today 6AM\n\t\t# If after 6AM  → today 6AM to now (live), end caps at tomorrow 6AM\n\t\tif now.getTime() \u003c todaySix.getTime():\n\t\t    startDate \u003d system.date.addHours(system.date.midnight(system.date.addDays(now, -1)), 6)\n\t\t    endDate   \u003d todaySix\n\t\telse:\n\t\t    startDate \u003d todaySix\n\t\t    endDate   \u003d now  # live — grows until tomorrow 6AM\n\t\t\n\t\tresult \u003d Test.KPI.Plumat.getPlumatGaugeData(\n\t\t    tagProvider,\n\t\t    machineName,\n\t\t    startDate,\n\t\t    endDate\n\t\t)\n\t\t\n\t\treturn result",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.MachineStatus": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2,
+          "mode": "indirect",
+          "references": {
+            "01": "{view.params.TagProvider}",
+            "02": "{view.params.MachineName}"
+          },
+          "tagPath": "[{01}]FILL/{02}/batch_activ"
+        },
+        "overlayOptOut": true,
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.MachineName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.TagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 355,
+      "width": 275
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Machine Name"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "path": "view.params.Name"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "color": "#ffffff",
+                    "fontSize": "22px",
+                    "fontWeight": "700",
+                    "letterSpacing": "2px",
+                    "textIndent": "5px",
+                    "textTransform": "uppercase"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Icon"
+                    },
+                    "position": {
+                      "grow": 1
+                    },
+                    "propConfig": {
+                      "props.color": {
+                        "binding": {
+                          "config": {
+                            "expression": "if({view.custom.MachineStatus} \u003d 1, \"#00cc66\", \"#ff3355\")"
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      },
+                      "props.path": {
+                        "binding": {
+                          "config": {
+                            "expression": "if({view.custom.MachineStatus} \u003d 1, \r\n   \"material/arrow_circle_up\", \r\n   \"material/arrow_circle_down\")"
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "type": "ia.display.icon"
+                  },
+                  {
+                    "meta": {
+                      "name": "Count Label"
+                    },
+                    "position": {
+                      "basis": "30.5px"
+                    },
+                    "propConfig": {
+                      "props.style.color": {
+                        "binding": {
+                          "config": {
+                            "expression": "if({view.custom.MachineStatus} \u003d 1, \"#00cc66\", \"#ff3355\")"
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "expression": "if({view.custom.MachineStatus} \u003d 1, \"Active\", \"Inactive\")"
+                          },
+                          "overlayOptOut": true,
+                          "type": "expr"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "fontSize": "12px",
+                        "fontWeight": "600",
+                        "letterSpacing": "1.5",
+                        "textAlign": "center",
+                        "textTransform": "uppercase"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "64px"
+                },
+                "props": {
+                  "direction": "column",
+                  "style": {
+                    "marginRight": "5px"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "20px",
+              "grow": 1
+            },
+            "props": {
+              "justify": "flex-end"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "55px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Gauge"
+                },
+                "position": {
+                  "basis": "175px"
+                },
+                "propConfig": {
+                  "props.value": {
+                    "binding": {
+                      "config": {
+                        "path": ".../FlexContainer_0/FlexContainer_1/Count.props.text"
+                      },
+                      "overlayOptOut": true,
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "backgroundColor": "",
+                  "innerAxis": {
+                    "data": "secondaryValue",
+                    "maxValue": 80,
+                    "percentRadius": 85,
+                    "show": false,
+                    "width": 1
+                  },
+                  "outerAxis": {
+                    "color": "#1A1A2E00",
+                    "data": "value",
+                    "maxValue": 5000,
+                    "percentRadius": 70,
+                    "ranges": [
+                      {
+                        "color": "#77B6D8",
+                        "end": 5000,
+                        "start": 0,
+                        "width": 8
+                      },
+                      {
+                        "color": "#6E94D7",
+                        "end": 8000,
+                        "start": 5000,
+                        "width": 12
+                      },
+                      {
+                        "color": "#7A6BD5",
+                        "end": 10000,
+                        "start": 8000,
+                        "width": 16
+                      }
+                    ],
+                    "show": true,
+                    "tickMarks": {
+                      "color": "#FFFFFF"
+                    },
+                    "width": 1
+                  }
+                },
+                "type": "ia.chart.gauge"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "150px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "overflow": "hidden"
+              },
+              "wrap": "wrap"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Count Label"
+                    },
+                    "position": {
+                      "basis": "159px"
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#666688",
+                        "fontSize": "12px",
+                        "fontWeight": "600",
+                        "letterSpacing": "1.5",
+                        "textIndent": "10px",
+                        "textTransform": "uppercase"
+                      },
+                      "text": "PRODUCTION COUNT"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Count"
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.custom.MachineDetails.totalParts"
+                          },
+                          "overlayOptOut": true,
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "color": "#00e5ff",
+                        "fontFamily": "monospace",
+                        "fontSize": "36px",
+                        "fontWeight": "700"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_1"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "justify": "space-between",
+                  "style": {
+                    "marginLeft": "5px",
+                    "marginRight": "5px",
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Count Label"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#666688",
+                            "fontSize": "12px",
+                            "fontWeight": "600",
+                            "letterSpacing": "1.5",
+                            "textIndent": "10px",
+                            "textTransform": "uppercase"
+                          },
+                          "text": "% UPTIME"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Count"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.MachineDetails.uptime"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#00cc66",
+                            "fontFamily": "monospace",
+                            "fontSize": 28,
+                            "fontWeight": "700"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_0"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "5px",
+                        "marginRight": "5px",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Progress"
+                        },
+                        "position": {
+                          "basis": "100px",
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.MachineDetails.uptime"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "bar": {
+                            "color": "#0CEE13"
+                          },
+                          "track": {
+                            "color": "#2E2E45",
+                            "style": {
+                              "borderBottomLeftRadius": "2px",
+                              "borderBottomRightRadius": "8px",
+                              "borderTopLeftRadius": "8px",
+                              "borderTopRightRadius": "2px"
+                            }
+                          }
+                        },
+                        "type": "ia.display.progress"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "100px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "padding": "5px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_3"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Count Label"
+                        },
+                        "position": {
+                          "grow": 1
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#666688",
+                            "fontSize": "12px",
+                            "fontWeight": "600",
+                            "letterSpacing": "1.5",
+                            "textIndent": "10px",
+                            "textTransform": "uppercase"
+                          },
+                          "text": "% Downtime"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Count"
+                        },
+                        "propConfig": {
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.MachineDetails.downtime"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "color": "#F40B0B",
+                            "fontFamily": "monospace",
+                            "fontSize": 28,
+                            "fontWeight": "700"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer_0"
+                    },
+                    "position": {
+                      "basis": "200px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "marginLeft": "5px",
+                        "marginRight": "5px",
+                        "overflow": "hidden"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "Progress"
+                        },
+                        "position": {
+                          "basis": "100px",
+                          "grow": 1
+                        },
+                        "propConfig": {
+                          "props.value": {
+                            "binding": {
+                              "config": {
+                                "path": "view.custom.MachineDetails.downtime"
+                              },
+                              "overlayOptOut": true,
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "bar": {
+                            "color": "#F40B0B"
+                          },
+                          "track": {
+                            "color": "#2E2E45",
+                            "style": {
+                              "borderBottomLeftRadius": "2px",
+                              "borderBottomRightRadius": "8px",
+                              "borderTopLeftRadius": "8px",
+                              "borderTopRightRadius": "2px"
+                            }
+                          }
+                        },
+                        "type": "ia.display.progress"
+                      }
+                    ],
+                    "meta": {
+                      "name": "FlexContainer"
+                    },
+                    "position": {
+                      "basis": "100px",
+                      "grow": 1
+                    },
+                    "props": {
+                      "style": {
+                        "padding": "5px",
+                        "paddingBottom": "8px",
+                        "paddingTop": "2px"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_4"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 1
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "space-between"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "180px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "221px",
+          "grow": 1
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#1a1a2e",
+        "borderBottomLeftRadius": "10px",
+        "borderBottomRightRadius": "10px",
+        "borderColor": "#808080",
+        "borderStyle": "solid",
+        "borderTopLeftRadius": "10px",
+        "borderTopRightRadius": "10px",
+        "borderWidth": "1px",
+        "margin": "1px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

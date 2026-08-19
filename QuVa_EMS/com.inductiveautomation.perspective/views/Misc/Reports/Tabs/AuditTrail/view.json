@@ -1,0 +1,592 @@
+{
+  "custom": {
+    "instCounts": {}
+  },
+  "params": {
+    "endDate": {
+      "$": [
+        "ts",
+        192,
+        1719614833363
+      ],
+      "$ts": 1719532800000
+    },
+    "startDate": {
+      "$": [
+        "ts",
+        192,
+        1719614843330
+      ],
+      "$ts": 1719446400000
+    }
+  },
+  "propConfig": {
+    "custom.instCounts": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 296,
+      "width": 676
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Site"
+            },
+            "position": {
+              "basis": "74px",
+              "grow": ""
+            },
+            "props": {
+              "style": {
+                "margin": "",
+                "marginRight": ""
+              },
+              "text": "Site",
+              "textStyle": {
+                "classes": "Text/TinyText",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_Site"
+            },
+            "position": {
+              "basis": "153px"
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "ALL",
+                  "value": ""
+                },
+                {
+                  "label": "Bloomsbury",
+                  "value": "JSOQUVBMBSRV01"
+                },
+                {
+                  "label": "Phoenix",
+                  "value": "ubuntu"
+                },
+                {
+                  "label": "Sugarland",
+                  "value": "jso-quv-sl-ems-edge"
+                }
+              ],
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText",
+                "margin": 10
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "Site"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_RangeType"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Range Type"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "RadioGroup"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "props": {
+              "radios": [
+                {
+                  "selected": true,
+                  "text": "Most Recent",
+                  "value": 0
+                },
+                {
+                  "selected": false,
+                  "text": "Fixed Date",
+                  "value": 1
+                }
+              ],
+              "style": {
+                "classes": "Text/TeenyText",
+                "marginBottom": 10,
+                "marginTop": 10,
+                "paddingBottom": 5,
+                "paddingTop": 5
+              },
+              "value": 0
+            },
+            "type": "ia.input.radio-group"
+          }
+        ],
+        "meta": {
+          "name": "RangeType"
+        },
+        "position": {
+          "basis": "20%",
+          "grow": 1
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_Interval"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Last"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "NumericEntryField_TimeAmount"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.inputBounds.maximum": {
+                "binding": {
+                  "config": {
+                    "path": "../Dropdown_Range_Unit.props.value"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value \u003d\u003d \"days\":\n\t\treturn 31\n\telif value \u003d\u003d \"weeks\":\n\t\treturn 52\n\telse:\n\t\treturn 59",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "inputBounds": {
+                "minimum": 1
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText"
+              },
+              "value": 30
+            },
+            "type": "ia.input.numeric-entry-field"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_Range_Unit"
+            },
+            "position": {
+              "basis": "110px"
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "minutes",
+                  "value": "minutes"
+                },
+                {
+                  "label": "hours",
+                  "value": "hours"
+                },
+                {
+                  "label": "days",
+                  "value": "days"
+                },
+                {
+                  "label": "weeks",
+                  "value": "weeks"
+                }
+              ],
+              "placeholder": {
+                "text": ""
+              },
+              "search": {
+                "enabled": false
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText",
+                "margin": 10,
+                "marginBottom": 15,
+                "marginTop": 15
+              },
+              "value": "minutes"
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "MostRecent"
+        },
+        "position": {
+          "basis": "20%"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{../RangeType/RadioGroup.props.value}\u003d0"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "center",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "StartDate"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Start Date"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.params.startDate \u003d self.props.value"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "DateTimeInput_StartDate"
+            },
+            "position": {
+              "basis": "210px"
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "expression": "dateArithmetic(now(600000), -8, \"hours\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "dismissOnSelect": false,
+              "format": "YYYY-MM-DD HH:mm:ss",
+              "formattedValue": "2026-06-10 01:40:45",
+              "inputProps": {
+                "style": {
+                  "borderRadius": 5,
+                  "fontSize": 20,
+                  "textAlign": "start"
+                }
+              },
+              "placeholder": "",
+              "style": {
+                "classes": "Text/TinyText"
+              }
+            },
+            "type": "ia.input.date-time-input"
+          },
+          {
+            "meta": {
+              "name": "spacer"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/SmallText",
+                "marginLeft": 25,
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "EndDate"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 25,
+                "textAlign": "left"
+              },
+              "text": "End Date"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.params.endDate \u003d self.props.value"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "DateTimeInput_EndDate"
+            },
+            "position": {
+              "basis": "210px"
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "expression": "now(600000)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "dismissOnSelect": false,
+              "format": "YYYY-MM-DD HH:mm:ss",
+              "formattedValue": "2026-06-10 09:41:01",
+              "inputProps": {
+                "style": {
+                  "borderRadius": 5,
+                  "fontSize": 20,
+                  "textAlign": "start"
+                }
+              },
+              "placeholder": "",
+              "style": {
+                "classes": "Text/TinyText",
+                "marginRight": 25
+              }
+            },
+            "type": "ia.input.date-time-input"
+          }
+        ],
+        "meta": {
+          "name": "FixedDate"
+        },
+        "position": {
+          "basis": "20%",
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{../RangeType/RadioGroup.props.value}\u003d1"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\treportName \u003d \"Audit Trail Report New\"\n\tSite \u003d self.parent.parent.getChild(\"Site\").getChild(\"Dropdown_Site\").props.value\n\trangeType \u003d self.parent.parent.getChild(\"RangeType\").getChild(\"RadioGroup\").props.value\n\tif rangeType \u003d\u003d 0:\n\t\ttimeAmount \u003d self.parent.parent.getChild(\"MostRecent\").getChild(\"NumericEntryField_TimeAmount\").props.value\n\t\ttimeUnit \u003d self.parent.parent.getChild(\"MostRecent\").getChild(\"Dropdown_Range_Unit\").props.value\n\t\tstartDate, endDate \u003d utilFunctions.calcReportDates(timeAmount, timeUnit)\n\telse:\n\t\tstartDate \u003d self.parent.parent.getChild(\"FixedDate\").getChild(\"DateTimeInput_StartDate\").props.value\n\t\tendDate \u003d self.parent.parent.getChild(\"FixedDate\").getChild(\"DateTimeInput_EndDate\").props.value\n\n\tpayload \u003d {\n\t\t\t\t\t\"reportName\" : reportName,\n\t\t\t\t\t\"StartDate\" : startDate,\n\t\t\t\t\t\"EndDate\" : endDate,\n\t\t\t\t\t\"GatewayName\": \u0027%\u0027+str(Site)+\u0027%\u0027\n\t\t\t\t}\n\n\tsystem.perspective.sendMessage(\"auditTrail\", payload)\n#\temail_selected \u003d self.parent.parent.getChild(\"EMail\").getChild(\"Checkbox\").props.selected\n#\tif email_selected:\n#\t\tpayload[\"userName\"] \u003d self.session.props.auth.user.userName\n#\t\tpayload[\"timeZoneId\"] \u003d self.session.props.timeZoneId\n#\t\temails \u003d self.parent.parent.getChild(\"EMail\").getChild(\"Dropdown\").props.value\n#\t\temail_smtpServerName \u003d \"TBD\"\n#\t\temail_from \u003d \"TBD\"\n#\t\temail_subject \u003d \"TBD\"\n#\t\tactionSettings \u003d {\"to\":emails, \"smtpServerName\":email_smtpServerName, \"from\":email_from, \"subject\":email_subject}\n#\n#\t\t# Executes and distributes the report to an email address.\n#\t\tsystem.report.executeAndDistribute(path \u003d reportName, project \u003d \"ImmPACT\", action \u003d \"email\", parameters \u003d payload, actionSettings \u003d actionSettings)"
+                  },
+                  "permissions": {
+                    "securityLevels": [],
+                    "type": "AnyOf"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Generate"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "session.props.auth.authenticated"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontWeight": "500",
+                "margin": 5
+              },
+              "text": "Generate"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "Execution"
+        },
+        "position": {
+          "basis": "15%"
+        },
+        "props": {
+          "alignContent": "space-between",
+          "alignItems": "center",
+          "justify": "center",
+          "style": {
+            "marginBottom": 5,
+            "marginTop": 5,
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "30%"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

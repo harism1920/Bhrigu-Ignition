@@ -1,0 +1,165 @@
+{
+  "custom": {},
+  "params": {
+    "firstName": "Aaron",
+    "lastName": "Wong",
+    "userId": "value",
+    "userInGroup": 0
+  },
+  "propConfig": {
+    "params.firstName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.lastName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.userId": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.userInGroup": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 45,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "32px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "firstName": "{view.params.firstName}",
+                  "lastName": "{view.params.lastName}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "expression": "{value}[\"firstName\"] + \" \" + {value}[\"lastName\"]",
+                  "type": "expression"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.openPopup(self.view.params.userId, \"QuVa/Templates/Alarm Assignments/Framework/Confirm Update\", {\"confirmType\": \"removeGroupUser\", \"confirmMessage\": \"Do you want to remove this user?\", \"id\": self.view.params.userId})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Remove"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.userInGroup"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "color": "#EC2424",
+          "path": "material/remove_circle",
+          "style": {
+            "borderStyle": "none",
+            "classes": "Hover",
+            "marginRight": "3px"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tconfirmMessage \u003d \"Do you want to add {} {} to the group?\".format(self.view.params.firstName, self.view.params.lastName)\n\tsystem.perspective.openPopup(self.view.params.userId, \"QuVa/Templates/Alarm Assignments/Framework/Confirm Update\", {\"confirmType\": \"addGroupUser\", \"confirmMessage\": confirmMessage, \"id\": self.view.params.userId})"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Add"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.userInGroup"
+              },
+              "transforms": [
+                {
+                  "expression": "!{value}",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "color": "#666666",
+          "path": "material/add_circle",
+          "style": {
+            "borderStyle": "none",
+            "classes": "Hover",
+            "marginRight": "3px"
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "borderColor": "grey",
+        "borderRadius": "2px",
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "classes": "Text/TinyText",
+        "margin": "2px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

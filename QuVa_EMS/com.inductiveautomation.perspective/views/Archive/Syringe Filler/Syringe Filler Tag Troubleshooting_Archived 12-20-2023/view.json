@@ -1,0 +1,2394 @@
+{
+  "custom": {},
+  "params": {
+    "deviceName": "Ignition_ubuntu_edge",
+    "syringeName": "NJ-SFM-0001",
+    "syringeNumber": "",
+    "tagPrecursor": "NJ_SFM_0001"
+  },
+  "propConfig": {
+    "params.deviceName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.syringeName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.syringeNumber": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPrecursor": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1400,
+      "width": 506
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PS_PV_QuantityRemaining"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PS_PV_QuantityRemaining"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_RemainingSyringeCount"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_RemainingSyringeCount"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_1"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_Timers_ProductionTime"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_Timers_ProductionTime"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_2"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_PPM"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_PPM"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_3"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_PPM_AVG"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_PPM_AVG"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_4"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "Rate_CycleTime"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_Rate_CycleTime"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_5"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_TotalParts"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_TotalParts"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_6"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_GoodParts_CNT"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_GoodParts_CNT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_7"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_RejectParts_CNT"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_RejectParts_CNT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_8"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Rejects_SyringeFill_CNT"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_SyringeFill_CNT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_9"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Rejects_CapTorque_CNT"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_CapTorque_CNT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_10"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Rejects_Vision_CNT"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_Vision_CNT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_11"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_PurgedSyringeQTY"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_PurgedSyringeQTY"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_12"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_EnvironmentScreen_HEPA1_Pressure"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_EnvironmentScreen_HEPA1_Pressure"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_13"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_EnvironmentScreen_HEPA2_Pressure"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_EnvironmentScreen_HEPA2_Pressure"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_14"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_EnvironmentScreen_ParticulateCounter"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_EnvironmentScreen_ParticulateCounter"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_15"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Cap_Torque_Live"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Cap_Torque_Live"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_16"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Syring_Fill_Dial_Indicators_0"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syring_Fill_Dial_Indicators_0"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_17"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Syring_Fill_Dial_Indicators_1"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syring_Fill_Dial_Indicators_1"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_18"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Syring_Fill_Dial_Indicators_2"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syring_Fill_Dial_Indicators_2"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_19"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Syringe_Load_Dial_Indicators_0"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syringe_Load_Dial_Indicators_0"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_20"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Syringe_Load_Dial_Indicators_0"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syringe_Load_Dial_Indicators_0"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_21"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Syringe_Load_Dial_Indicators_2"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syringe_Load_Dial_Indicators_2"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_22"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Syringe_Load_Dial_Indicators_3"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syringe_Load_Dial_Indicators_3"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_23"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Syringe_Load_Dial_Indicators_4"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Syringe_Load_Dial_Indicators_4"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_24"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Robot1_Indicator"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Robot1_Indicator"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_25"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Robot2_Indicator"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Robot2_Indicator"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_26"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_CapCount"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_CapCount"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_27"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Cap_Results"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Cap_Results"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_28"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_GoodParts_PCT"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_GoodParts_PCT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_29"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_RejectParts_PCT"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_RejectParts_PCT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_30"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Rejects_SyringeFill_PCT"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_SyringeFill_PCT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_31"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Rejects_CapTorque_PCT"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_CapTorque_PCT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_32"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_AutoScreen_Rejects_Vision_PCT"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_Vision_PCT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_33"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_Work_Order_PurgeCycleActive "
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_Work_Order_PurgeCycleActive"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_34"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PV_DryCycle_DryCycleEnabled "
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_DryCycle_DryCycleEnabled"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_35"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PROD_IsActivated"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PROD_IsActivated"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_36"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PROD_Activated_Syringe_Size"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PROD_Activated_Syringe_Size"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_37"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "309px"
+                },
+                "props": {
+                  "text": "PROD_Activated_Fill_Volume"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "110px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PROD_Activated_Fill_Volume"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "textStyle": {
+                    "backgroundColor": "#000000",
+                    "color": "#FFFF00",
+                    "padding": "5pt"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_38"
+            },
+            "position": {
+              "basis": "42px"
+            },
+            "props": {
+              "justify": "space-between"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_14"
+        },
+        "position": {
+          "height": 1400,
+          "width": 494,
+          "x": 6,
+          "y": 30
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 32,
+          "width": 488,
+          "x": 6,
+          "y": -2
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "expression": "\u0027Syringe Filler \u0027+{view.params.syringeNumber}+\u0027 Tags (Precursor not shown)\u0027"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "fontSize": "15pt",
+            "fontWeight": "bold"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "borderColor": "#AAAAAA",
+        "borderStyle": "solid",
+        "borderWidth": "3pt"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

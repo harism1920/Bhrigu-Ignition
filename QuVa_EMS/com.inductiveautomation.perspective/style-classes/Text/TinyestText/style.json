@@ -1,0 +1,10 @@
+{
+  "base": {
+    "style": {
+      "fontFamily": "sans-serif",
+      "fontSize": "calc(.55*(1vh + 0.7vw)) ",
+      "fontWeight": "bold",
+      "textAlign": "center"
+    }
+  }
+}

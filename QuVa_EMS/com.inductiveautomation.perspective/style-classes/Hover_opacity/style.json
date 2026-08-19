@@ -1,0 +1,21 @@
+{
+  "base": {
+    "style": {
+      "opacity": "0.70"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "hover",
+      "style": {
+        "borderStyle": "solid",
+        "borderTopLeftRadius": "5px",
+        "borderTopRightRadius": "5px",
+        "borderBottomLeftRadius": "5px",
+        "borderBottomRightRadius": "5px",
+        "cursor": "pointer",
+        "opacity": "0.50"
+      }
+    }
+  ]
+}

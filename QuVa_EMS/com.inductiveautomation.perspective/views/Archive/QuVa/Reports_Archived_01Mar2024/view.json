@@ -1,0 +1,56 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "ReportViewer"
+        },
+        "position": {
+          "basis": "700px"
+        },
+        "props": {
+          "page": 1,
+          "pageCount": 1,
+          "source": "Historial Trends QuVa"
+        },
+        "type": "ia.reporting.report-viewer"
+      },
+      {
+        "meta": {
+          "name": "DateTimeInput"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "formattedValue": null,
+          "placeholder": "Select start date"
+        },
+        "type": "ia.input.date-time-input"
+      },
+      {
+        "meta": {
+          "name": "DateTimeInput_0"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "formattedValue": null,
+          "placeholder": "Select end date"
+        },
+        "type": "ia.input.date-time-input"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

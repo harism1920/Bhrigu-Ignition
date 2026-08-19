@@ -1,0 +1,191 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 900,
+      "width": 1700
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "props": {
+          "style": {
+            "classes": "Title/LargeTitle"
+          },
+          "text": "Controlled Rate Freezers Room 131"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "AlarmStatusTable"
+            },
+            "position": {
+              "height": 0.4706,
+              "width": 0.9447,
+              "x": 0.0288,
+              "y": 0.4918
+            },
+            "propConfig": {
+              "props.enableAcknowledge": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/EMS Administrator\",\"Authenticated/Roles/EMS Engineering\", \"Authenticated/Roles/EMS Maintenance\", \"Authenticated/Roles/EMS Supervisor\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableShelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/EMS Administrator\",\"Authenticated/Roles/EMS Engineering\", \"Authenticated/Roles/EMS Maintenance\", \"Authenticated/Roles/EMS Supervisor\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableUnshelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/EMS Administrator\",\"Authenticated/Roles/EMS Engineering\", \"Authenticated/Roles/EMS Maintenance\", \"Authenticated/Roles/EMS Supervisor\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "rowStyles": {
+                "activeAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ActAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ActAck"
+                    }
+                  }
+                },
+                "activeUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Blinking_High__ActUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Blinking_Low__ActUnack"
+                    }
+                  }
+                },
+                "clearAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrAck"
+                    }
+                  }
+                },
+                "clearUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrUnack"
+                    }
+                  }
+                }
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": [
+                {
+                  "enabled": true,
+                  "name": "filterAlarm",
+                  "script": "\tPaths \u003d [\"RM131_CRF\", \"RM131_CRF\", \"RM131_CYS\"]\n\t\t\n\tdisplay \u003d str(alarmEvent.get(\u0027source\u0027))\n\t\n\talarmResult \u003d False\n\t\n\n\tfor i in Paths:\n\t\tif display.find(i) !\u003d -1:\n\t\t\talarmResult \u003d True\n\t\t\n\t\n\treturn alarmResult"
+                },
+                {
+                  "enabled": false,
+                  "name": "filterShelvedAlarm",
+                  "script": null
+                }
+              ],
+              "messageHandlers": []
+            },
+            "type": "ia.display.alarmstatustable"
+          },
+          {
+            "meta": {
+              "name": "EmbeddedView_2"
+            },
+            "position": {
+              "height": 0.3765,
+              "width": 0.1882,
+              "x": ".1959",
+              "y": 0.0835
+            },
+            "props": {
+              "params": {
+                "PLCName": "[EMSGRV01]LRG CRYO (-180C)/",
+                "pointName1": "RM131_CYS0001_T_01",
+                "pointName2": "RM131_CYS0001_T_02"
+              },
+              "path": "Equipment/Large Cryo Freezer"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "EmbeddedView_3"
+            },
+            "position": {
+              "height": 0.3765,
+              "width": 0.1882,
+              "x": ".6241",
+              "y": 0.0835
+            },
+            "props": {
+              "params": {
+                "PLCName": "[EMSGRV01]LRG CRYO (-180C)/",
+                "pointName1": "RM131_CYS0002_T_01",
+                "pointName2": "RM131_CYS0002_T_02"
+              },
+              "path": "Equipment/Large Cryo Freezer"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "CoordinateContainer"
+        },
+        "position": {
+          "basis": "850px"
+        },
+        "props": {
+          "mode": "percent"
+        },
+        "type": "ia.container.coord"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "classes": "Page/Background"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

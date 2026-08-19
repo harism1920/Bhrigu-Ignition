@@ -1,0 +1,11 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "#E0E0E080",
+      "color": "#00000080",
+      "fontFamily": "sans-serif",
+      "fontSize": "calc(1.2*(1vh + 1vw)) ",
+      "fontWeight": "bold"
+    }
+  }
+}

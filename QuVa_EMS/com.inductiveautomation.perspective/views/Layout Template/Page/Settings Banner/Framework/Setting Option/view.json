@@ -1,0 +1,118 @@
+{
+  "custom": {},
+  "params": {
+    "code": "",
+    "setting": ""
+  },
+  "propConfig": {
+    "custom.testLog": {
+      "persistent": true
+    },
+    "params.code": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.setting": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "props.defaultSize.width": {
+      "binding": {
+        "config": {
+          "expression": "toStr(round(len({/root/Body/Note.props.text})*10+30,0))+\"px\""
+        },
+        "enabled": false,
+        "type": "expr"
+      }
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 21,
+      "width": 201
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tif self.props.selected:\n\t\tself.session.custom.visibleDisplays.append(self.view.params.code)\n\telse:\n\t\tself.session.custom.visibleDisplays.remove(self.view.params.code)\n\t\t"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Checkbox"
+        },
+        "propConfig": {
+          "props.selected": {
+            "binding": {
+              "config": {
+                "path": "session.custom.visibleDisplays"
+              },
+              "transforms": [
+                {
+                  "code": "\n\tif self.view.params.code in value:\n\t\treturn True\n\telse:\n\t\treturn False",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.setting"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "checkedIcon": {
+            "color": {
+              "enabled": "#FFFFFF"
+            }
+          },
+          "indeterminateIcon": {
+            "color": {
+              "enabled": "#FFFFFF"
+            }
+          },
+          "style": {
+            "classes": "Text/SmallText",
+            "color": "#FFFFFF"
+          },
+          "uncheckedIcon": {
+            "color": {
+              "enabled": "#FFFFFF"
+            }
+          }
+        },
+        "type": "ia.input.checkbox"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-start",
+      "direction": "row-reverse",
+      "justify": "center",
+      "style": {
+        "overflow": "visible",
+        "whiteSpace": "nowrap"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

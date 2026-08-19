@@ -1,0 +1,2334 @@
+{
+  "custom": {
+    "activeAlarmPriorities": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "alarmEvalEnabled": [
+      true,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "enabledPV": true,
+    "highestAlarmPriority": 0
+  },
+  "params": {
+    "alarmMessaging": null,
+    "faceplateTitle": "value",
+    "invertDisplay": false,
+    "tagFolder": [
+      "RM TEMP"
+    ],
+    "tagName": [
+      "B2_1409_RA_T_01"
+    ],
+    "tagProvider": [
+      "JSOQUVBMBSRV01"
+    ]
+  },
+  "propConfig": {
+    "custom.activeAlarmPriorities": {
+      "persistent": true
+    },
+    "custom.activeAlarmPriorities[0]": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[0]}",
+            "2": "{view.params.tagFolder[0]} + \u0027/\u0027",
+            "3": "{view.params.tagName[0]}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value/Alarms.HighestActivePriority"
+        },
+        "type": "tag"
+      },
+      "persistent": false
+    },
+    "custom.activeAlarmPriorities[1]": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[1]}",
+            "2": "{view.params.tagFolder[1]} + \u0027/\u0027",
+            "3": "{view.params.tagName[1]}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value/Alarms.HighestActivePriority"
+        },
+        "type": "tag"
+      },
+      "persistent": false
+    },
+    "custom.activeAlarmPriorities[2]": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[2]}",
+            "2": "{view.params.tagFolder[2]} + \u0027/\u0027",
+            "3": "{view.params.tagName[2]}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value/Alarms.HighestActivePriority"
+        },
+        "type": "tag"
+      },
+      "persistent": false
+    },
+    "custom.activeAlarmPriorities[3]": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[3]}",
+            "2": "{view.params.tagFolder[3]} + \u0027/\u0027",
+            "3": "{view.params.tagName[2]}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value/Alarms.HighestActivePriority"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.activeAlarmPriorities[4]": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[4]}",
+            "2": "{view.params.tagFolder[4]} + \u0027/\u0027",
+            "3": "{view.params.tagName[4]}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value/Alarms.HighestActivePriority"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.activeAlarmPriorities[5]": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[5]}",
+            "2": "{view.params.tagFolder[5]} + \u0027/\u0027",
+            "3": "{view.params.tagName[5]}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value/Alarms.HighestActivePriority"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.alarmEvalEnabled": {
+      "persistent": true
+    },
+    "custom.alarmEvalEnabled[0]": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[0]}",
+            "2": "{view.params.tagFolder[0]} + \u0027/\u0027",
+            "3": "{view.params.tagName[0]}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value.AlarmEvalEnabled"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.alarmEvalEnabled[1]": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[1]}",
+            "2": "{view.params.tagFolder[1]} + \u0027/\u0027",
+            "3": "{view.params.tagName[1]}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value.AlarmEvalEnabled"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.alarmEvalEnabled[2]": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[2]}",
+            "2": "{view.params.tagFolder[2]} + \u0027/\u0027",
+            "3": "{view.params.tagName[2]}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value.AlarmEvalEnabled"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.alarmEvalEnabled[3]": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[3]}",
+            "2": "{view.params.tagFolder[3]} + \u0027/\u0027",
+            "3": "{view.params.tagName[3]}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value.AlarmEvalEnabled"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.alarmEvalEnabled[4]": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[4]}",
+            "2": "{view.params.tagFolder[4]} + \u0027/\u0027",
+            "3": "{view.params.tagName[4]}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value.AlarmEvalEnabled"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.alarmEvalEnabled[5]": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider[5]}",
+            "2": "{view.params.tagFolder[5]} + \u0027/\u0027",
+            "3": "{view.params.tagName[5]}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value.AlarmEvalEnabled"
+        },
+        "type": "tag"
+      }
+    },
+    "custom.enabledPV": {
+      "binding": {
+        "config": {
+          "path": "session.custom.visibleDisplays"
+        },
+        "transforms": [
+          {
+            "code": "\tif \"PV\" in value:\n\t\treturn True\n\telse:\n\t\treturn False",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.highestAlarmPriority": {
+      "binding": {
+        "config": {
+          "path": "view.custom.activeAlarmPriorities"
+        },
+        "transforms": [
+          {
+            "code": "\t# Returns the highest priority from the array of active alarm priorities for the array of tags. \n\t\t# 1 - 5 going highest to lowest (1 \u003d Critical, 5 \u003d Diagnostic)\n\thighest \u003d 0\n\tfor alarm in value:\n\t\tif alarm and (alarm \u003e highest or highest \u003d\u003d 0):\n\t\t\thighest \u003d alarm\n\treturn highest",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.alarmMessaging": {
+      "binding": {
+        "config": {
+          "struct": {
+            "tagFolder": "{view.params.tagFolder}",
+            "tagName": "{view.params.tagName}",
+            "tagProvider": "{view.params.tagProvider}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\t# Cycles through the alarm properties of each tag to determine if any have an alarm configured of priority greater than Diagnostic.\n\t# If they do, then alarmMessaging is set to true.\n\t\n\t#1A: Tries to cycle through the alarms configured on the tags.\n\t\t#2A: Checks if the tagName property is a string. If it is then tagName is placed in an array. \n\t\t\t\t# Otherwise, if it is already an array, it is set to the local variable as is.\n\t\t#2B: Checks if the tagFolder property is a string. If it is then tagFolder is placed in an array. \n\t\t\t\t# Otherwise, if it is already an array, it is set to the local variable as is.\n\t\t#2C: Loops through the number of tagNames and defines the tag provider, folder, and name of one tag. \n\t\t\t\t# Then browses for the tag\u0027s alarm properties.\n\t\t\t#3A: Loops through the alarms of the tag. If the alarm has child properties, this will check if the associated priority.\n\t\t\t\t\t# The script will immediately return True and end if any alarm is found to have a priority above Diagnostic.\n\t#1B: If no alarms fit the above criteria, False is returned.\n\n\t#1A\n\ttry:\n\t\t#2A\n\t\tif isinstance(value[\u0027tagName\u0027],basestring):\n\t\t\ttagNames \u003d [value[\u0027tagName\u0027]]\n\t\telse:\n\t\t\ttagNames \u003d value[\u0027tagName\u0027]\n\t\t\n\t\t#2B\t\n\t\tif isinstance(value[\u0027tagFolder\u0027],basestring):\n\t\t\ttagFolders \u003d [value[\u0027tagFolder\u0027]]\n\t\telse:\n\t\t\ttagFolders \u003d value[\u0027tagFolder\u0027]\n\t\t\t\n\t\t#2B\t\n\t\tif isinstance(value[\u0027tagProvider\u0027],basestring):\n\t\t\tprovider \u003d [value[\u0027tagProvider\u0027]]\n\t\telse:\n\t\t\tprovider \u003d value[\u0027tagProvider\u0027]\n\t\t\n\t\t#2C\n\t\tfor index in range(len(tagNames)):\n\t\t\ttagName \u003d tagNames[index]\n\t\t\tprovider \u003d provider[index]\n\t\t\tfolder \u003d tagFolders[index]\n\t\t\tresults \u003d system.tag.browse(\u0027[\u0027+provider+\u0027]\u0027+folder+\u0027/\u0027+tagName+\u0027/Value/Alarms/\u0027, filter \u003d {\u0027name\u0027:\u0027Property\u0027,\u0027recursive\u0027: True})\n\t\t\t\n\t\t\t#3A\n\t\t\tfor alarm in results:\n\t\t\t\tif alarm[\u0027hasChildren\u0027] \u003d\u003d True:\n\t\t\t\t\tpriority \u003d system.tag.readBlocking(str(alarm[\u0027fullPath\u0027])+\".Priority\")[0]\n\t\t\t\t\tif str(priority.value) !\u003d \"Diagnostic\" and priority.value !\u003d None:\n\t\t\t\t\t\treturn True\n\t#1B\t\t\t\t\t\n\texcept:\n\t\treturn False",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.faceplateTitle": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.invertDisplay": {
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.tagFolder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 26,
+      "width": 99
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "LN2"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 27% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002727%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# Determines if the icon should be visible based on the tagFolder property and whether alarm evaluation is enabled on all tags.\n\tfor i in range(len(value[\u0027tagFolder\u0027])):\n\t\tif \"CRYO\" in value[\u0027tagFolder\u0027][i]:    \n\t\t\tif not value[\u0027alarmEvalEnabled\u0027][i]:\n\t\t\t\treturn False\n\t\telse:\n\t\t\treturn False\n\treturn True",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.elements[0].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#000000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M 344 64 L 680 64 C 696 64 704 72 704 88 C 704 104 696 112 680 112 L 543.188 112 L 571.949 176 L 784 176 C 789.716 176 794.998 179.05 797.856 184 C 804.015 194.667 796.317 208 784 208 L 704 208 L 704 246.049 C 786.811 267.363 848 342.535 848 432 L 848 768 C 848 874.039 762.039 960 656 960 L 368 960 C 261.961 960 176 874.039 176 768 L 176 432 C 176 342.535 237.189 267.363 320 246.049 L 320 208 L 240 208 C 234.284 208 229.002 204.95 226.144 200 C 219.985 189.333 227.683 176 240 176 L 451.476 176 L 479.809 112 L 344 112 C 328 112 320 104 320 88 C 320 72 328 64 344 64 Z M 512 156.32 L 503.153 176 L 520.847 176 Z M 368 288 C 288.471 288 224 352.471 224 432 L 224 768 C 224 847.529 288.471 912 368 912 L 656 912 C 735.529 912 800 847.529 800 768 L 800 432 C 800 352.471 735.529 288 656 288 L 591.535 288 C 589.179 288.321 586.819 288.314 584.516 288 L 439.484 288 C 437.181 288.314 434.821 288.321 432.465 288 Z M 368 240 L 423.144 240 L 437.31 208 L 352 208 L 352 240.657 C 357.276 240.222 362.612 240 368 240 Z M 656 240 C 661.388 240 666.724 240.222 672 240.657 L 672 208 L 586.329 208 L 600.709 240 Z M 549.617 240 L 535.232 208 L 488.768 208 L 474.383 240 Z M 686.007 607.307 C 688.538 605.906 691.454 605.102 694.563 605.102 C 704.335 605.102 712.267 613.034 712.267 622.806 C 712.267 629.392 708.655 635.156 703.217 638.244 L 658.348 663.199 L 692.594 682.971 L 692.679 683.014 C 697.849 686.101 701.319 691.767 701.319 698.225 C 701.319 708.012 693.387 715.929 683.615 715.929 C 680.414 715.929 677.397 715.065 674.89 713.62 L 640.601 693.834 L 641.494 745.247 C 641.494 745.355 641.494 745.45 641.494 745.558 C 641.494 755.232 633.732 763.092 624.087 763.262 L 623.776 763.262 C 614.102 763.262 606.256 755.501 606.086 745.856 L 604.825 673.185 L 529.718 629.817 L 529.718 716.623 L 591.979 753.929 L 592.064 753.971 C 597.177 757.073 600.59 762.696 600.59 769.111 C 600.59 778.884 592.659 786.815 582.887 786.815 C 582.872 786.815 582.872 786.815 582.858 786.815 C 582.844 786.815 582.844 786.815 582.83 786.815 C 579.487 786.815 576.357 785.881 573.78 784.294 L 529.718 757.894 L 529.718 797.438 C 529.718 807.21 521.787 815.142 512.014 815.142 C 502.242 815.142 494.31 807.21 494.31 797.438 L 494.31 757.894 L 450.263 784.365 L 450.348 784.323 C 447.671 785.951 444.527 786.886 441.156 786.886 C 431.369 786.886 423.438 778.955 423.438 769.168 C 423.438 762.752 426.851 757.144 432.035 753.985 L 494.31 716.566 L 494.31 629.831 L 419.175 673.213 L 417.914 745.799 L 417.914 745.813 C 417.744 755.444 409.884 763.191 400.21 763.191 L 399.899 763.191 C 390.268 763.007 382.506 755.147 382.506 745.473 C 382.506 745.374 382.506 745.261 382.506 745.176 L 383.399 693.849 L 349.152 713.62 L 349.237 713.578 C 346.589 715.164 343.501 716.07 340.187 716.07 C 330.4 716.07 322.483 708.139 322.483 698.367 C 322.483 691.795 326.052 686.073 331.448 682.971 L 365.737 663.171 L 320.769 638.187 L 320.684 638.145 C 315.302 635.1 311.662 629.321 311.662 622.707 C 311.662 612.935 319.58 605.003 329.366 605.003 C 332.525 605.003 335.485 605.825 337.963 607.227 L 401.457 642.535 L 476.606 599.154 L 401.457 555.772 L 337.949 590.982 L 338.034 590.939 C 335.456 592.398 332.482 593.234 329.31 593.234 C 319.537 593.234 311.606 585.302 311.606 575.53 C 311.606 568.887 315.26 563.094 320.755 560.021 L 365.681 535.122 L 331.434 515.35 L 331.349 515.308 C 326.109 512.235 322.582 506.527 322.582 500.012 C 322.582 490.239 330.499 482.308 340.286 482.308 C 343.544 482.308 346.603 483.186 349.138 484.673 L 383.385 504.445 L 382.549 453.061 C 382.549 452.967 382.549 452.872 382.549 452.778 C 382.549 443.104 390.31 435.244 399.97 435.074 L 399.984 435.074 C 409.685 435.145 417.574 442.821 417.971 452.48 L 419.146 525.081 L 494.296 568.476 L 494.296 481.685 L 432.063 444.308 L 431.992 444.266 C 426.922 441.15 423.537 435.555 423.537 429.168 C 423.537 419.395 431.468 411.464 441.241 411.464 C 444.583 411.464 447.714 412.384 450.305 413.957 L 494.296 440.385 L 494.296 400.841 C 494.296 391.069 502.227 383.138 512 383.138 C 521.773 383.138 529.704 391.069 529.704 400.841 L 529.704 440.413 L 573.822 413.985 L 573.737 414.027 C 576.414 412.399 579.558 411.464 582.915 411.464 C 592.687 411.464 600.619 419.395 600.619 429.168 C 600.619 435.584 597.205 441.206 592.022 444.351 L 529.704 481.685 L 529.704 568.462 L 604.882 525.052 L 606.043 452.48 L 606.043 452.438 C 606.454 442.835 614.329 435.159 624.016 435.06 L 624.03 435.06 C 633.676 435.215 641.451 443.076 641.451 452.764 C 641.451 452.863 641.451 452.962 641.451 453.047 L 640.63 504.388 L 674.876 484.616 L 674.791 484.659 C 677.411 483.115 680.471 482.237 683.728 482.237 C 693.501 482.237 701.432 490.154 701.432 499.941 C 701.432 506.456 697.92 512.164 692.58 515.28 L 658.305 535.066 L 703.259 559.979 L 703.344 560.021 C 708.74 563.052 712.394 568.83 712.394 575.459 C 712.394 585.231 704.477 593.149 694.705 593.149 C 694.69 593.149 694.676 593.149 694.662 593.149 C 694.648 593.149 694.634 593.149 694.62 593.149 C 691.489 593.149 688.558 592.327 686.107 590.925 L 622.557 555.687 L 547.422 599.069 L 622.614 642.479 L 685.994 607.213 Z",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path4",
+                  "name": "path4",
+                  "type": "path"
+                }
+              ],
+              "style": {
+                "padding": "2px"
+              },
+              "viewBox": "0 0 1024 1024"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "LN2_ALMoff"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 27% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002727%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# Determines if the icon should be visible based on the tagFolder property and whether disabled alarm evaluation is enabled on any tag.\n\tfor i in range(len(value[\u0027tagFolder\u0027])):\n\t\tif \"CRYO\" in value[\u0027tagFolder\u0027][i] and not value[\u0027alarmEvalEnabled\u0027][i]:\n\t\t\treturn True\n\t\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.elements[0].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#00000061",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#00000061"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#00000061"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[1].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#800000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[2].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#FAFAFB",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FAFAFB"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M 344 64 L 680 64 C 696 64 704 72 704 88 C 704 104 696 112 680 112 L 543.188 112 L 571.949 176 L 784 176 C 789.716 176 794.998 179.05 797.856 184 C 804.015 194.667 796.317 208 784 208 L 704 208 L 704 246.049 C 786.811 267.363 848 342.535 848 432 L 848 768 C 848 874.039 762.039 960 656 960 L 368 960 C 261.961 960 176 874.039 176 768 L 176 432 C 176 342.535 237.189 267.363 320 246.049 L 320 208 L 240 208 C 234.284 208 229.002 204.95 226.144 200 C 219.985 189.333 227.683 176 240 176 L 451.476 176 L 479.809 112 L 344 112 C 328 112 320 104 320 88 C 320 72 328 64 344 64 Z M 512 156.32 L 503.153 176 L 520.847 176 Z M 368 288 C 288.471 288 224 352.471 224 432 L 224 768 C 224 847.529 288.471 912 368 912 L 656 912 C 735.529 912 800 847.529 800 768 L 800 432 C 800 352.471 735.529 288 656 288 L 591.535 288 C 589.179 288.321 586.819 288.314 584.516 288 L 439.484 288 C 437.181 288.314 434.821 288.321 432.465 288 Z M 368 240 L 423.144 240 L 437.31 208 L 352 208 L 352 240.657 C 357.276 240.222 362.612 240 368 240 Z M 656 240 C 661.388 240 666.724 240.222 672 240.657 L 672 208 L 586.329 208 L 600.709 240 Z M 549.617 240 L 535.232 208 L 488.768 208 L 474.383 240 Z M 686.007 607.307 C 688.538 605.906 691.454 605.102 694.563 605.102 C 704.335 605.102 712.267 613.034 712.267 622.806 C 712.267 629.392 708.655 635.156 703.217 638.244 L 658.348 663.199 L 692.594 682.971 L 692.679 683.014 C 697.849 686.101 701.319 691.767 701.319 698.225 C 701.319 708.012 693.387 715.929 683.615 715.929 C 680.414 715.929 677.397 715.065 674.89 713.62 L 640.601 693.834 L 641.494 745.247 C 641.494 745.355 641.494 745.45 641.494 745.558 C 641.494 755.232 633.732 763.092 624.087 763.262 L 623.776 763.262 C 614.102 763.262 606.256 755.501 606.086 745.856 L 604.825 673.185 L 529.718 629.817 L 529.718 716.623 L 591.979 753.929 L 592.064 753.971 C 597.177 757.073 600.59 762.696 600.59 769.111 C 600.59 778.884 592.659 786.815 582.887 786.815 C 582.872 786.815 582.872 786.815 582.858 786.815 C 582.844 786.815 582.844 786.815 582.83 786.815 C 579.487 786.815 576.357 785.881 573.78 784.294 L 529.718 757.894 L 529.718 797.438 C 529.718 807.21 521.787 815.142 512.014 815.142 C 502.242 815.142 494.31 807.21 494.31 797.438 L 494.31 757.894 L 450.263 784.365 L 450.348 784.323 C 447.671 785.951 444.527 786.886 441.156 786.886 C 431.369 786.886 423.438 778.955 423.438 769.168 C 423.438 762.752 426.851 757.144 432.035 753.985 L 494.31 716.566 L 494.31 629.831 L 419.175 673.213 L 417.914 745.799 L 417.914 745.813 C 417.744 755.444 409.884 763.191 400.21 763.191 L 399.899 763.191 C 390.268 763.007 382.506 755.147 382.506 745.473 C 382.506 745.374 382.506 745.261 382.506 745.176 L 383.399 693.849 L 349.152 713.62 L 349.237 713.578 C 346.589 715.164 343.501 716.07 340.187 716.07 C 330.4 716.07 322.483 708.139 322.483 698.367 C 322.483 691.795 326.052 686.073 331.448 682.971 L 365.737 663.171 L 320.769 638.187 L 320.684 638.145 C 315.302 635.1 311.662 629.321 311.662 622.707 C 311.662 612.935 319.58 605.003 329.366 605.003 C 332.525 605.003 335.485 605.825 337.963 607.227 L 401.457 642.535 L 476.606 599.154 L 401.457 555.772 L 337.949 590.982 L 338.034 590.939 C 335.456 592.398 332.482 593.234 329.31 593.234 C 319.537 593.234 311.606 585.302 311.606 575.53 C 311.606 568.887 315.26 563.094 320.755 560.021 L 365.681 535.122 L 331.434 515.35 L 331.349 515.308 C 326.109 512.235 322.582 506.527 322.582 500.012 C 322.582 490.239 330.499 482.308 340.286 482.308 C 343.544 482.308 346.603 483.186 349.138 484.673 L 383.385 504.445 L 382.549 453.061 C 382.549 452.967 382.549 452.872 382.549 452.778 C 382.549 443.104 390.31 435.244 399.97 435.074 L 399.984 435.074 C 409.685 435.145 417.574 442.821 417.971 452.48 L 419.146 525.081 L 494.296 568.476 L 494.296 481.685 L 432.063 444.308 L 431.992 444.266 C 426.922 441.15 423.537 435.555 423.537 429.168 C 423.537 419.395 431.468 411.464 441.241 411.464 C 444.583 411.464 447.714 412.384 450.305 413.957 L 494.296 440.385 L 494.296 400.841 C 494.296 391.069 502.227 383.138 512 383.138 C 521.773 383.138 529.704 391.069 529.704 400.841 L 529.704 440.413 L 573.822 413.985 L 573.737 414.027 C 576.414 412.399 579.558 411.464 582.915 411.464 C 592.687 411.464 600.619 419.395 600.619 429.168 C 600.619 435.584 597.205 441.206 592.022 444.351 L 529.704 481.685 L 529.704 568.462 L 604.882 525.052 L 606.043 452.48 L 606.043 452.438 C 606.454 442.835 614.329 435.159 624.016 435.06 L 624.03 435.06 C 633.676 435.215 641.451 443.076 641.451 452.764 C 641.451 452.863 641.451 452.962 641.451 453.047 L 640.63 504.388 L 674.876 484.616 L 674.791 484.659 C 677.411 483.115 680.471 482.237 683.728 482.237 C 693.501 482.237 701.432 490.154 701.432 499.941 C 701.432 506.456 697.92 512.164 692.58 515.28 L 658.305 535.066 L 703.259 559.979 L 703.344 560.021 C 708.74 563.052 712.394 568.83 712.394 575.459 C 712.394 585.231 704.477 593.149 694.705 593.149 C 694.69 593.149 694.676 593.149 694.662 593.149 C 694.648 593.149 694.634 593.149 694.62 593.149 C 691.489 593.149 688.558 592.327 686.107 590.925 L 622.557 555.687 L 547.422 599.069 L 622.614 642.479 L 685.994 607.213 Z",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path4",
+                  "name": "path4",
+                  "type": "path"
+                },
+                {
+                  "cx": "757.28571",
+                  "cy": "267.46533",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path4-0",
+                  "name": "path4-0",
+                  "r": "254.42206",
+                  "stroke": {
+                    "miterlimit": "10",
+                    "opacity": "0.0160643",
+                    "paint": "#020000",
+                    "width": "0.755902"
+                  },
+                  "type": "circle"
+                },
+                {
+                  "d": "m 625.91887,370.60666 v -32.35022 h 34.34499 V 225.03433 q 0,-13.34615 3.62156,-26.28268 3.62157,-12.94243 10.94762,-24.66784 l 25.76027,24.26415 q -3.02801,6.47121 -4.51202,13.14427 -1.48411,6.67308 -1.48411,13.54804 V 338.2624 h 106.47308 l -219.81471,-207.03474 24.04444,-22.64335 315.98348,297.61172 -24.04449,22.64333 -62.68123,-58.22914 z m 240.42152,-62.2722 -34.345,-32.35018 v -50.95054 q 0,-26.68638 -20.17955,-45.69043 -20.17951,-19.00403 -48.51043,-19.00403 -11.16141,0 -21.46789,3.20596 -10.30051,3.20591 -18.89122,9.70683 l -24.89938,-23.4508 q 8.5848,-6.47123 18.4638,-11.32167 9.87306,-4.86826 21.03441,-7.27865 v -11.32168 q 0,-10.11055 7.51611,-17.18734 7.51022,-7.076789 18.24417,-7.076789 10.73389,0 18.24407,7.076789 7.51612,7.07679 7.51612,17.18734 v 11.32168 q 34.34503,8.08607 55.81287,34.16689 21.46781,26.08083 21.46781,59.64334 z M 747.84744,288.11932 Z m 15.45378,131.01384 q -14.16544,0 -24.25818,-9.50501 -10.08686,-9.50498 -10.08686,-22.84521 h 68.69179 q 0,13.34615 -10.08677,22.84521 -10.0868,9.50501 -24.25818,9.50501 z M 777.4667,224.63419 Z",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path1-9-2",
+                  "name": "path1-9-2",
+                  "stroke": {
+                    "width": "0.33883"
+                  },
+                  "type": "path"
+                }
+              ],
+              "style": {
+                "padding": "2px"
+              },
+              "viewBox": "0 0 1024 1024"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Sterility_ALMoff"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 25% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002725%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# Determines if the icon should be visible based on the tagFolder property and whether disabled alarm evaluation is enabled on any tag.\n\tfor i in range(len(value[\u0027tagFolder\u0027])):\n\t\tif \"TEQ\" in value[\u0027tagFolder\u0027][i] and not value[\u0027alarmEvalEnabled\u0027][i]:\n\t\t\treturn True\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.elements[1].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#800000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[2].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#FAFAFB",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FAFAFB"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#00000061",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#00000061"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#00000061"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M10.16943,5.23633A7.51405,7.51405,0,0,1,11,5.07751V6.34814a1,1,0,1,0,2,0v-1.277a6.94554,6.94554,0,0,1,3.9491,1.98022l.00061.00092.00134.00091A6.98718,6.98718,0,0,1,18.921,11.002H18a1,1,0,0,0,0,2h.922a7.64958,7.64958,0,0,1-.16028.82666.99981.99981,0,0,0,.71875,1.21778.98343.98343,0,0,0,.25.03173,1.0002,1.0002,0,0,0,.96777-.75048,9.59392,9.59392,0,0,0,.23621-1.32569H22a1,1,0,0,0,0-2H20.94073A8.93293,8.93293,0,0,0,19.028,6.38824l.7503-.75006a.99989.99989,0,0,0-1.41406-1.41406l-.75287.75263A8.911,8.911,0,0,0,13,3.06763V1.99805a1,1,0,1,0-2,0V3.06372a9.47345,9.47345,0,0,0-1.32959.23608.9999.9999,0,0,0,.499,1.93653ZM14,9.002a1,1,0,1,0,1-1A1,1,0,0,0,14,9.002Zm4.3772,7.96314-.00757-.01148-.01178-.00787L2.707,1.29492A.99989.99989,0,0,0,1.293,2.709l3.67889,3.6789A8.93173,8.93173,0,0,0,3.05927,11.002H2a1,1,0,0,0,0,2H3.06006a8.94838,8.94838,0,0,0,1.91138,4.61451l-.74976.74975a.99989.99989,0,1,0,1.41406,1.41406l.74988-.74987A8.94628,8.94628,0,0,0,11,20.93854V22.002a1,1,0,0,0,2,0V20.93854a8.94628,8.94628,0,0,0,4.61438-1.90814L21.293,22.709A.99989.99989,0,0,0,22.707,21.29492ZM13,18.91888V17.002a1,1,0,0,0-2,0v1.917a6.98552,6.98552,0,0,1-3.945-1.96021l-.0047-.00708-.00683-.00452A6.99374,6.99374,0,0,1,5.07971,13.002H6a1,1,0,0,0,0-2H5.0788A6.94294,6.94294,0,0,1,6.39948,7.81549L8.25305,9.66907a1.49935,1.49935,0,0,0,2.07984,2.07983l5.8529,5.85291A6.95663,6.95663,0,0,1,13,18.91888ZM9,14.002a1,1,0,1,0,1,1A1,1,0,0,0,9,14.002Z",
+                  "id": "path1",
+                  "name": "path1",
+                  "type": "path"
+                },
+                {
+                  "cx": "17.510338",
+                  "cy": "6.3999615",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path4-0",
+                  "name": "path4-0",
+                  "r": "6.0824108",
+                  "stroke": {
+                    "miterlimit": "10",
+                    "opacity": "0.0160643",
+                    "paint": "#020000",
+                    "width": "0.0226771"
+                  },
+                  "type": "circle"
+                },
+                {
+                  "d": "M 14.369782,8.8657381 V 8.0923487 H 15.19086 V 5.3855731 q 0,-0.3190635 0.08658,-0.6283341 0.08658,-0.3094121 0.261722,-0.5897287 l 0.615845,0.5800776 q -0.07239,0.1547058 -0.107868,0.3142372 -0.03548,0.1595318 -0.03548,0.3238898 v 2.7067762 h 2.545428 L 13.302026,3.1429582 13.876851,2.6016284 21.430997,9.7165652 20.856171,10.257894 19.357665,8.8658229 Z M 20.117485,7.3770106 19.296407,6.6036219 v -1.218063 q 0,-0.6379855 -0.482428,-1.0923107 -0.482427,-0.4543252 -1.159728,-0.4543252 -0.266833,0 -0.513228,0.076644 -0.246252,0.076643 -0.451628,0.232059 L 16.094131,3.5869933 q 0.205235,-0.1547064 0.44141,-0.270665 0.236033,-0.1163844 0.502865,-0.174009 V 2.8716547 q 0,-0.2417106 0.179686,-0.410894 0.179545,-0.1691831 0.436159,-0.1691831 0.256613,0 0.436157,0.1691831 0.179686,0.1691834 0.179686,0.410894 v 0.2706646 q 0.821079,0.1933119 1.334306,0.8168203 0.513226,0.6235085 0.513226,1.4258801 z m -2.832784,-0.483279 z m 0.36945,3.1321184 q -0.33865,0 -0.579935,-0.2272341 -0.241144,-0.2272335 -0.241144,-0.5461552 h 1.642199 q 0,0.3190635 -0.241142,0.5461552 -0.241143,0.2272341 -0.579935,0.2272341 z m 0.338651,-4.6498431 z",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path1-9-2",
+                  "name": "path1-9-2",
+                  "stroke": {
+                    "width": "0.0101649"
+                  },
+                  "type": "path"
+                }
+              ],
+              "fill": {},
+              "style": {
+                "padding": "2px"
+              },
+              "viewBox": "0 0 24 24"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Incubator_ALMoff"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 25% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002725%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# Determines if the icon should be visible based on the tagFolder property and whether disabled alarm evaluation is enabled on any tag.\n\tfor i in range(len(value[\u0027tagFolder\u0027])):\n\t\tif \"INC\" in value[\u0027tagFolder\u0027][i] and not value[\u0027alarmEvalEnabled\u0027][i]:\n\t\t\treturn True\n\t\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.elements[2].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#800000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[3].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#FAFAFB",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FAFAFB"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#00000061",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#00000061"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#00000061"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "m 78.206015,57.125234 c -9.533627,0 -17.26163,7.958112 -17.26163,17.77304 V 359.24401 c 0,9.81493 7.728003,17.77095 17.26163,17.77095 h 17.262639 v 53.31496 c 0,9.81493 7.728006,17.772 17.261626,17.772 h 69.04955 c 9.53364,0 17.26162,-7.95707 17.26162,-17.772 v -53.31496 h 86.3122 51.78692 v 53.31496 c 0,9.81493 7.72799,17.772 17.26162,17.772 h 69.05056 c 9.53363,0 17.26162,-7.95707 17.26162,-17.772 v -53.31496 h 17.26265 c 9.53363,0 17.26163,-7.95602 17.26163,-17.77095 V 146.14975 a 101.3104,103.64372 0 0 1 -34.52326,74.94917 v 120.37413 h -8.9e-4 -17.26163 -69.04853 -51.78691 V 216.02046 a 101.3104,103.64372 0 0 1 -29.77962,-73.02274 101.3104,103.64372 0 0 1 44.81692,-85.872486 h -32.30108 z m 17.26365,35.543998 H 268.09202 V 341.47305 H 181.77983 112.7313 95.469665 Z M 129.99292,377.01496 h 34.52529 v 35.544 h -34.52529 z m 241.67292,0 h 34.52527 v 35.544 h -34.52527 z",
+                  "id": "path1",
+                  "name": "path1",
+                  "stroke": {
+                    "width": "0.999996"
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "M 334.21125 237.12875 C 325.32813 248.11674 320 262.0973 320 277.3325 C 320 312.68746 348.64504 341.3325 384 341.3325 C 419.35496 341.3325 448 312.68746 448 277.3325 C 448 262.95355 443.26056 249.6861 435.26 239.0025 A 125.20279 124.41534 0 0 1 387.0675 248.83125 A 125.20279 124.41534 0 0 1 334.21125 237.12875 z M 384 256 C 395.79099 256 405.3325 265.54151 405.3325 277.3325 C 405.3325 289.12349 395.79099 298.66625 384 298.66625 C 372.20901 298.66625 362.6675 289.12349 362.6675 277.3325 C 362.6675 265.54151 372.20901 256 384 256 z ",
+                  "id": "path2",
+                  "name": "path2",
+                  "type": "path"
+                },
+                {
+                  "cx": "374.05991",
+                  "cy": "145.77463",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path4-0",
+                  "name": "path4-0",
+                  "rx": "126.82531",
+                  "ry": "126.82533",
+                  "stroke": {
+                    "miterlimit": "10",
+                    "opacity": "0.0160643",
+                    "paint": "#020000",
+                    "width": "0.483781"
+                  },
+                  "type": "ellipse"
+                },
+                {
+                  "d": "m 308.57569,197.1891 v -16.1256 h 17.12093 v -56.43924 q 0,-6.65183 1.81914,-13.10201 1.81914,-6.45017 5.4571,-12.295685 l 12.84077,12.094355 q -1.49868,3.22395 -2.2464,6.55084 -0.74772,3.32592 -0.74772,6.7525 v 56.43924 h 53.07512 L 286.32038,77.860437 298.305,66.572396 455.81776,214.92698 443.83313,226.21503 412.58734,197.1891 Z m 119.84656,-31.04155 -17.12093,-16.1256 v -25.39769 q 0,-13.30334 -10.05867,-22.77709 -10.05835,-9.473764 -24.18321,-9.473764 -5.56424,0 -10.70055,1.611976 -5.13631,1.611976 -9.41646,4.837545 L 344.52955,87.13189 q 4.28049,-3.223954 9.20251,-5.643862 4.92236,-2.417961 10.48659,-3.628241 V 72.2156 q 0,-5.038876 3.74542,-8.566451 3.7451,-3.527574 9.09537,-3.527574 5.35027,0 9.09569,3.527574 3.74509,3.527575 3.74509,8.566451 v 5.644187 q 17.12094,4.031236 27.82148,17.03257 10.70055,13.001003 10.70055,29.731263 z m -59.06728,-10.07841 z m 7.70447,65.30834 q -7.06228,0 -12.09177,-4.73688 -5.02917,-4.73687 -5.02917,-11.38871 h 34.24188 q 0,6.65184 -5.02918,11.38871 -5.02917,4.73688 -12.09176,4.73688 z m 7.06259,-96.95456 z",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path1-9-2",
+                  "name": "path1-9-2",
+                  "stroke": {
+                    "width": "0.216851"
+                  },
+                  "type": "path"
+                }
+              ],
+              "fill": {},
+              "style": {
+                "padding": "2px"
+              },
+              "viewBox": "0 0 512 512"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Freezer_ALMoff"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 27% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002727%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# Determines if the icon should be visible based on the tagFolder property and whether disabled alarm evaluation is enabled on any tag.\n\tfor i in range(len(value[\u0027tagFolder\u0027])):\n\t\tif \"FRZ\" in value[\u0027tagFolder\u0027][i] and not value[\u0027alarmEvalEnabled\u0027][i]:\n\t\t\treturn True\n\t\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.elements[1].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#800000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[2].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#FAFAFB",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FAFAFB"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#00000061",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#00000061"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#00000061"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M 16 0.75403125 C 15.310001 0.75403125 14.75003 1.3140023 14.75003 2.0040016 L 14.75003 4.7959922 L 11.643956 2.930025 C 11.460956 2.8190251 11.23999 2.7540391 11.003991 2.7540391 C 10.313991 2.7540391 9.7540203 3.3140101 9.7540203 4.0040094 C 9.7540203 4.4550089 9.9930269 4.8499737 10.351027 5.0699734 L 10.356005 5.0730156 L 14.55238 7.5932375 A 9.4997473 9.4399996 0 0 1 17.168569 1.5718266 C 16.992058 1.0955407 16.537436 0.75403125 16 0.75403125 z M 8.0900359 4.4209734 C 7.4080366 4.4329734 6.8599781 4.9880366 6.8599781 5.6710359 L 6.8599781 5.6919625 L 6.9189781 9.3189875 L 4.5009922 7.9229922 C 4.3219924 7.8179923 4.1059607 7.7560406 3.8759609 7.7560406 C 3.1849616 7.7560406 2.6259906 8.3160116 2.6259906 9.0060109 C 2.6259906 9.4660105 2.8750301 9.8689877 3.2450297 10.085987 L 3.2510219 10.08903 L 5.6690078 11.485025 L 2.4970203 13.243041 C 2.1090207 13.46004 1.8509703 13.869044 1.8509703 14.338044 C 1.8509703 15.028043 2.4110335 15.588014 3.1010328 15.588014 C 3.324049 15.588014 3.5330033 15.529217 3.7144484 15.427055 L 8.1950375 12.94297 L 13.500981 16.005992 L 8.1950375 19.069014 L 3.7119594 16.575988 C 3.5369595 16.476988 3.3279967 16.418992 3.1049969 16.418992 C 2.4139976 16.418992 1.8550266 16.978963 1.8550266 17.668962 C 1.8550266 18.135962 2.1120426 18.543988 2.4920422 18.758987 L 2.4980344 18.76203 L 5.6729719 20.526038 L 3.2520359 21.923969 C 2.8710363 22.142969 2.6189844 22.547044 2.6189844 23.011044 C 2.6189844 23.701043 3.1779554 24.261014 3.8689547 24.261014 C 4.1029545 24.261014 4.3209986 24.197028 4.5079984 24.085028 L 4.5020062 24.087978 L 6.9199922 22.691983 L 6.8570281 26.315966 L 6.8570281 26.336984 C 6.8570281 27.019984 7.4049663 27.574969 8.0849656 27.587969 L 8.0859797 27.587969 L 8.1069984 27.587969 C 8.7899978 27.587969 9.3449688 27.041045 9.3569688 26.361045 L 9.3569688 26.360031 L 9.4460219 21.234959 L 14.751044 18.17203 L 14.751044 24.296045 L 10.353977 26.937955 C 9.9879769 27.160954 9.7470141 27.557004 9.7470141 28.010003 C 9.7470141 28.701002 10.306999 29.260988 10.997998 29.260988 C 11.235998 29.260988 11.457999 29.195023 11.646998 29.080023 L 11.641006 29.082973 L 14.751044 27.213964 L 14.751044 30.005955 C 14.751044 30.695954 15.311015 31.256017 16.001014 31.256017 C 16.691013 31.256017 17.250984 30.695954 17.250984 30.005955 L 17.250984 27.213964 L 20.362036 29.077995 C 20.544036 29.189995 20.764988 29.256009 21.000988 29.256009 L 21.003016 29.256009 L 21.005044 29.256009 C 21.695043 29.256009 22.255014 28.696038 22.255014 28.006039 C 22.255014 27.55304 22.014029 27.156033 21.65303 26.937033 L 21.647037 26.933991 L 17.250984 24.300009 L 17.250984 18.171016 L 22.553978 21.233023 L 22.643031 26.363995 C 22.655031 27.044995 23.208988 27.593039 23.891987 27.593039 L 23.893002 27.593039 L 23.91402 27.593039 C 24.59502 27.581039 25.142972 27.025976 25.142972 26.342977 L 25.142972 26.321036 L 25.142972 26.320022 L 25.080008 22.690969 L 27.501036 24.087978 C 27.678036 24.189978 27.891033 24.250966 28.117033 24.250966 C 28.807032 24.250966 29.367003 23.691995 29.367003 23.000995 C 29.367003 22.544996 29.121998 22.145011 28.756998 21.927011 L 28.751006 21.923969 L 26.33302 20.527973 L 29.501044 18.765994 C 29.885043 18.547994 30.139995 18.140968 30.139995 17.675969 C 30.139995 16.985969 29.580024 16.425998 28.890025 16.425998 C 28.668025 16.425998 28.46002 16.484022 28.28002 16.585022 L 28.286013 16.58198 L 28.284998 16.574973 L 23.810033 19.064958 L 18.500955 16 L 18.696669 15.886978 A 9.4997473 9.4399996 0 0 1 14.75003 10.048098 L 14.75003 13.839955 L 9.4439938 10.776011 L 9.361025 5.6500172 C 9.333025 4.9680179 8.7759571 4.4259734 8.0909578 4.4209734 L 8.0900359 4.4209734 z M 3.7144484 15.427055 L 3.7110375 15.428991 L 3.7170297 15.426041 C 3.7162305 15.426493 3.7152487 15.426604 3.7144484 15.427055 z ",
+                  "id": "path1",
+                  "name": "path1",
+                  "type": "path"
+                },
+                {
+                  "cx": "22.97541",
+                  "cy": "9.3676701",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path4-0",
+                  "name": "path4-0",
+                  "rx": "9.8941603",
+                  "ry": "9.8941612",
+                  "stroke": {
+                    "miterlimit": "10",
+                    "opacity": "0.0160643",
+                    "paint": "#020000",
+                    "width": "0.035679"
+                  },
+                  "type": "ellipse"
+                },
+                {
+                  "d": "m 17.866739,13.378722 v -1.257997 h 1.335722 V 7.7176684 q 0,-0.519087 0.140387,-1.02208 0.140386,-0.503335 0.425609,-0.959077 l 1.001878,0.943327 q -0.116418,0.249955 -0.174627,0.511211 -0.05821,0.260228 -0.05821,0.526961 v 4.4030566 h 4.140604 L 16.129785,4.0697514 17.064893,3.1890854 29.353097,14.762826 28.417989,15.643492 25.980406,13.379167 Z M 27.216421,10.95689 25.880698,9.6988934 v -1.981499 q 0,-1.03783 -0.784792,-1.777083 -0.784793,-0.738911 -1.886653,-0.738911 -0.43417,0 -0.834784,0.12669 -0.400614,0.12669 -0.734459,0.377331 l -0.968322,-0.912168 q 0.335557,-0.249955 0.718024,-0.440333 0.383836,-0.188323 0.818006,-0.284196 v -0.440333 q 0,-0.393081 0.291044,-0.668375 0.291045,-0.273924 0.709464,-0.273924 0.417392,0 0.709463,0.273924 0.291045,0.273924 0.291045,0.668375 v 0.440333 q 1.335722,0.315013 2.170506,1.328875 0.834784,1.014204 0.834784,2.319452 z m -4.608055,-0.786163 z m 0.600921,5.094955 q -0.55093,0 -0.943326,-0.369455 -0.392397,-0.369455 -0.392397,-0.888541 h 2.671446 q 0,0.519086 -0.392396,0.888541 -0.392397,0.369455 -0.943327,0.369455 z m 0.55093,-7.5637986 z",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path1-9-2",
+                  "name": "path1-9-2",
+                  "stroke": {
+                    "width": "0.0159928"
+                  },
+                  "type": "path"
+                }
+              ],
+              "fill": {},
+              "style": {
+                "padding": "2px"
+              },
+              "viewBox": "-2.88 -2.88 37.76 37.76"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Refrigerator_ALMoff"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 27% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002727%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# Determines if the icon should be visible based on the tagFolder property and whether disabled alarm evaluation is enabled on any tag.\n\tfor i in range(len(value[\u0027tagFolder\u0027])):\n\t\tif \"REF\" in value[\u0027tagFolder\u0027][i] and not value[\u0027alarmEvalEnabled\u0027][i]:\n\t\t\treturn True\n\t\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.elements[1].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#800000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[2].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#FAFAFB",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FAFAFB"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#00000061",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#00000061"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#00000061"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "m 8.7844171,2.9968841 c -0.6875,0 -1.2755625,0.24375 -1.765125,0.735 -0.4895938,0.489437 -0.734875,1.0775 -0.734875,1.765 V 25.496884 c 0,0.6875 0.2453125,1.275625 0.734875,1.765 0.4895719,0.489719 1.077625,0.735 1.765125,0.735 H 23.784417 c 0.6875,0 1.275562,-0.24375 1.765125,-0.735 0.489594,-0.489438 0.734875,-1.0775 0.734875,-1.765 V 15.445603 a 7.6029287,7.5551109 0 0 1 -2.5,0.46875 v 9.582531 H 8.7844171 v -11.25 H 18.933342 a 7.6029287,7.5551109 0 0 1 -2.033691,-2.5 H 8.7844171 V 5.4968841 h 7.8808589 a 7.6029287,7.5551109 0 0 1 1.696782,-2.5 z m 2.4999999,3.75 v 3.7499999 h 2.5 V 6.7468841 Z m 0,8.7499999 v 6.25 h 2.5 v -6.25 z",
+                  "id": "path1-9",
+                  "name": "path1-9",
+                  "stroke": {
+                    "width": "0.001"
+                  },
+                  "type": "path"
+                },
+                {
+                  "cx": "22.604078",
+                  "cy": "9.6171684",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path4-0",
+                  "name": "path4-0",
+                  "r": "8.1098814",
+                  "stroke": {
+                    "miterlimit": "10",
+                    "opacity": "0.0160643",
+                    "paint": "#020000",
+                    "width": "0.0302362"
+                  },
+                  "type": "circle"
+                },
+                {
+                  "d": "m 18.416668,12.90487 v -1.031186 h 1.094771 V 8.2646497 q 0,-0.4254181 0.115438,-0.8377787 0.115437,-0.4125494 0.348963,-0.7863049 l 0.821126,0.7734368 q -0.09652,0.2062744 -0.143824,0.4189835 -0.04731,0.212709 -0.04731,0.4318527 v 3.6090349 h 3.393903 l -7.006742,-6.5993774 0.766434,-0.721773 10.072194,9.4865824 -0.766434,0.721772 -1.998009,-1.856095 z M 26.080272,10.9199 24.985501,9.8887151 V 8.264631 q 0,-0.8506475 -0.643237,-1.4564144 -0.643237,-0.6057669 -1.546305,-0.6057669 -0.355777,0 -0.684303,0.1021918 -0.328336,0.1021908 -0.602171,0.309412 L 20.7158,5.8665434 Q 20.989446,5.6602682 21.304346,5.5056567 21.619057,5.3504775 21.974833,5.2736448 V 4.9127586 q 0,-0.3222808 0.239582,-0.5478587 0.239393,-0.2255774 0.581544,-0.2255774 0.342152,0 0.581544,0.2255774 0.239581,0.2255779 0.239581,0.5478587 v 0.3608862 q 1.094772,0.2577492 1.779074,1.0890937 0.684302,0.8313447 0.684302,1.9011733 z m -3.777045,-0.644372 z m 0.4926,4.176158 q -0.451534,0 -0.773247,-0.302979 -0.321525,-0.302978 -0.321525,-0.728207 h 2.189598 q 0,0.425418 -0.321523,0.728207 -0.321524,0.302979 -0.773246,0.302979 z m 0.451534,-6.199791 z",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path1-9-2",
+                  "name": "path1-9-2",
+                  "stroke": {
+                    "width": "0.0135532"
+                  },
+                  "type": "path"
+                }
+              ],
+              "fill": {},
+              "style": {
+                "padding": "2px"
+              },
+              "viewBox": "0 0 32 32"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Incubator"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 25% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002725%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# Determines if the icon should be visible based on the tagFolder property and whether alarm evaluation is enabled on all tags.\n\tfor i in range(len(value[\u0027tagFolder\u0027])):\n\t\tif \"INC\" in value[\u0027tagFolder\u0027][i]:    \n\t\t\tif not value[\u0027alarmEvalEnabled\u0027][i]:\n\t\t\t\treturn False\n\t\telse:\n\t\t\treturn False\n\treturn True",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#000000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "elements": [
+                        {
+                          "elements": [
+                            {
+                              "d": "M490.667,21.333H277.333h-256C9.551,21.333,0,30.885,0,42.667V384c0,11.782,9.551,21.333,21.333,21.333h21.333v64     c0,11.782,9.551,21.333,21.333,21.333h85.333c11.782,0,21.333-9.551,21.333-21.333v-64h106.667h64v64     c0,11.782,9.551,21.333,21.333,21.333H448c11.782,0,21.333-9.551,21.333-21.333v-64h21.333c11.782,0,21.333-9.551,21.333-21.333     V42.667C512,30.885,502.449,21.333,490.667,21.333z M128,448H85.333v-42.667H128V448z M149.333,362.667H64H42.667V64H256v298.667     H149.333z M426.667,448H384v-42.667h42.667V448z M469.333,362.667H448h-85.333h-64V64h170.667V362.667z",
+                              "name": "path",
+                              "type": "path"
+                            },
+                            {
+                              "d": "M384,341.333c35.355,0,64-28.645,64-64s-28.645-64-64-64c-35.355,0-64,28.645-64,64S348.645,341.333,384,341.333z      M384,256c11.791,0,21.333,9.542,21.333,21.333s-9.542,21.333-21.333,21.333s-21.333-9.542-21.333-21.333S372.209,256,384,256z",
+                              "name": "path",
+                              "type": "path"
+                            },
+                            {
+                              "d": "M362.667,192h42.667c11.782,0,21.333-9.551,21.333-21.333c0-11.782-9.551-21.333-21.333-21.333h-42.667     c-11.782,0-21.333,9.551-21.333,21.333C341.333,182.449,350.885,192,362.667,192z",
+                              "name": "path",
+                              "type": "path"
+                            },
+                            {
+                              "d": "M362.667,128h42.667c11.782,0,21.333-9.551,21.333-21.333c0-11.782-9.551-21.333-21.333-21.333h-42.667     c-11.782,0-21.333,9.551-21.333,21.333C341.333,118.449,350.885,128,362.667,128z",
+                              "name": "path",
+                              "type": "path"
+                            }
+                          ],
+                          "name": "group",
+                          "type": "group"
+                        }
+                      ],
+                      "name": "group",
+                      "type": "group"
+                    }
+                  ],
+                  "name": "group",
+                  "type": "group"
+                }
+              ],
+              "fill": {},
+              "style": {
+                "padding": "2px",
+                "paddingLeft": "5px",
+                "paddingRight": "5px"
+              },
+              "viewBox": "0 0 512 512"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Refrigerator"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 27% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002727%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t\n\t# Determines if the icon should be visible based on the tagFolder property and whether alarm evaluation is enabled on all tags.\n\tfor i in range(len(value[\u0027tagFolder\u0027])):\n\t\tif \"REF\" in value[\u0027tagFolder\u0027][i] or \"Cooler\" in value[\u0027tagFolder\u0027][i]:\n\t\t\tif not value[\u0027alarmEvalEnabled\u0027][i]:\n\t\t\t\treturn False\n\t\telse:\n\t\t\treturn False\n\treturn True",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#000000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M320-640v-120h80v120h-80Zm0 360v-200h80v200h-80ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h480q33 0 56.5 23.5T800-800v640q0 33-23.5 56.5T720-80H240Zm0-80h480v-360H240v360Zm0-440h480v-200H240v200Z",
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "fill": {},
+              "style": {
+                "padding": "2px"
+              },
+              "viewBox": "0 -960 960 960"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Sterility"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 25% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002725%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# Determines if the icon should be visible based on the tagFolder property and whether alarm evaluation is enabled on all tags.\n\tfor i in range(len(value[\u0027tagFolder\u0027])):\n\t\tif \"TEQ\" in value[\u0027tagFolder\u0027][i]:    \n\t\t\tif not value[\u0027alarmEvalEnabled\u0027][i]:\n\t\t\t\treturn False\n\t\telse:\n\t\t\treturn False\n\treturn True",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#000000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M10.16943,5.23633A7.51405,7.51405,0,0,1,11,5.07751V6.34814a1,1,0,1,0,2,0v-1.277a6.94554,6.94554,0,0,1,3.9491,1.98022l.00061.00092.00134.00091A6.98718,6.98718,0,0,1,18.921,11.002H18a1,1,0,0,0,0,2h.922a7.64958,7.64958,0,0,1-.16028.82666.99981.99981,0,0,0,.71875,1.21778.98343.98343,0,0,0,.25.03173,1.0002,1.0002,0,0,0,.96777-.75048,9.59392,9.59392,0,0,0,.23621-1.32569H22a1,1,0,0,0,0-2H20.94073A8.93293,8.93293,0,0,0,19.028,6.38824l.7503-.75006a.99989.99989,0,0,0-1.41406-1.41406l-.75287.75263A8.911,8.911,0,0,0,13,3.06763V1.99805a1,1,0,1,0-2,0V3.06372a9.47345,9.47345,0,0,0-1.32959.23608.9999.9999,0,0,0,.499,1.93653ZM14,9.002a1,1,0,1,0,1-1A1,1,0,0,0,14,9.002Zm4.3772,7.96314-.00757-.01148-.01178-.00787L2.707,1.29492A.99989.99989,0,0,0,1.293,2.709l3.67889,3.6789A8.93173,8.93173,0,0,0,3.05927,11.002H2a1,1,0,0,0,0,2H3.06006a8.94838,8.94838,0,0,0,1.91138,4.61451l-.74976.74975a.99989.99989,0,1,0,1.41406,1.41406l.74988-.74987A8.94628,8.94628,0,0,0,11,20.93854V22.002a1,1,0,0,0,2,0V20.93854a8.94628,8.94628,0,0,0,4.61438-1.90814L21.293,22.709A.99989.99989,0,0,0,22.707,21.29492ZM13,18.91888V17.002a1,1,0,0,0-2,0v1.917a6.98552,6.98552,0,0,1-3.945-1.96021l-.0047-.00708-.00683-.00452A6.99374,6.99374,0,0,1,5.07971,13.002H6a1,1,0,0,0,0-2H5.0788A6.94294,6.94294,0,0,1,6.39948,7.81549L8.25305,9.66907a1.49935,1.49935,0,0,0,2.07984,2.07983l5.8529,5.85291A6.95663,6.95663,0,0,1,13,18.91888ZM9,14.002a1,1,0,1,0,1,1A1,1,0,0,0,9,14.002Z",
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "fill": {},
+              "style": {
+                "padding": "2px"
+              },
+              "viewBox": "0 0 24 24"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Freezer"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 22% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002727%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# Determines if the icon should be visible based on the tagFolder property and whether alarm evaluation is enabled on all tags.\n\tfor i in range(len(value[\u0027tagFolder\u0027])):\n\t\tif \"FRZ\" in value[\u0027tagFolder\u0027][i]:    \n\t\t\tif not value[\u0027alarmEvalEnabled\u0027][i]:\n\t\t\t\treturn False\n\t\telse:\n\t\t\treturn False\n\treturn True",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.highestAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#000000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "d": "M28.285 16.575l-4.475 2.49-5.309-3.065 5.305-3.063 4.487 2.488c0.173 0.099 0.38 0.157 0.601 0.157 0.001 0 0.002 0 0.003 0h-0c0.001 0 0.002 0 0.003 0 0.69 0 1.249-0.559 1.249-1.249 0-0.468-0.258-0.876-0.639-1.090l-0.006-0.003-3.174-1.759 2.42-1.397c0.377-0.22 0.625-0.623 0.625-1.083 0-0.691-0.56-1.25-1.25-1.25-0.23 0-0.446 0.062-0.631 0.171l0.006-0.003-2.418 1.396 0.058-3.625c0-0.006 0-0.013 0-0.020 0-0.684-0.549-1.239-1.23-1.25h-0.001c-0.684 0.007-1.24 0.549-1.269 1.227l-0 0.003-0.082 5.124-5.308 3.065v-6.127l4.4-2.636c0.366-0.222 0.607-0.619 0.607-1.072 0-0.69-0.56-1.25-1.25-1.25-0.237 0-0.459 0.066-0.648 0.181l0.006-0.003-3.115 1.866v-2.794c0-0.69-0.56-1.25-1.25-1.25s-1.25 0.56-1.25 1.25v0 2.792l-3.106-1.866c-0.183-0.111-0.404-0.176-0.64-0.176-0.69 0-1.25 0.56-1.25 1.25 0 0.451 0.239 0.846 0.597 1.066l0.005 0.003 4.394 2.639v6.128l-5.306-3.064-0.083-5.126c-0.028-0.682-0.585-1.224-1.27-1.229h-0.001c-0.682 0.012-1.23 0.567-1.23 1.25 0 0.007 0 0.014 0 0.021v-0.001l0.059 3.628-2.418-1.396c-0.179-0.105-0.395-0.167-0.625-0.167-0.691 0-1.25 0.56-1.25 1.25 0 0.46 0.249 0.863 0.619 1.080l0.006 0.003 2.418 1.396-3.172 1.758c-0.388 0.217-0.646 0.626-0.646 1.095 0 0.69 0.56 1.25 1.25 1.25 0.224 0 0.434-0.059 0.616-0.162l-0.006 0.003 4.484-2.486 5.306 3.063-5.306 3.063-4.483-2.493c-0.175-0.099-0.384-0.157-0.607-0.157-0.691 0-1.25 0.56-1.25 1.25 0 0.467 0.257 0.875 0.637 1.090l0.006 0.003 3.175 1.764-2.421 1.398c-0.381 0.219-0.633 0.623-0.633 1.087 0 0.69 0.559 1.25 1.25 1.25 0.234 0 0.452-0.064 0.639-0.176l-0.006 0.003 2.418-1.396-0.063 3.624c-0 0.006-0 0.014-0 0.021 0 0.683 0.548 1.238 1.228 1.251l0.001 0h0.021c0 0 0 0 0 0 0.683 0 1.238-0.547 1.25-1.227v-0.001l0.089-5.125 5.305-3.063v6.124l-4.397 2.642c-0.366 0.223-0.607 0.619-0.607 1.072 0 0.691 0.56 1.251 1.251 1.251 0.238 0 0.46-0.066 0.649-0.181l-0.006 0.003 3.11-1.869v2.792c0 0.69 0.56 1.25 1.25 1.25s1.25-0.56 1.25-1.25v0-2.792l3.111 1.864c0.182 0.112 0.403 0.178 0.639 0.178 0.001 0 0.001 0 0.002 0h-0c0.001 0 0.001 0 0.002 0 0.69 0 1.25-0.56 1.25-1.25 0-0.453-0.241-0.85-0.602-1.069l-0.006-0.003-4.396-2.634v-6.129l5.303 3.062 0.089 5.131c0.012 0.681 0.566 1.229 1.249 1.229 0 0 0.001 0 0.001 0h0.021c0.681-0.012 1.229-0.567 1.229-1.25 0-0.008-0-0.015-0-0.023l0 0.001-0.063-3.63 2.421 1.397c0.177 0.102 0.39 0.163 0.616 0.163 0.69 0 1.25-0.559 1.25-1.25 0-0.456-0.245-0.856-0.61-1.074l-0.006-0.003-2.418-1.396 3.168-1.762c0.384-0.218 0.639-0.625 0.639-1.090 0-0.69-0.56-1.25-1.25-1.25-0.222 0-0.43 0.058-0.61 0.159l0.006-0.003z",
+                      "name": "path",
+                      "type": "path"
+                    }
+                  ],
+                  "id": "SVGRepo_iconCarrier",
+                  "name": "SVGRepo_iconCarrier",
+                  "type": "group"
+                }
+              ],
+              "fill": {},
+              "style": {
+                "padding": "2px"
+              },
+              "viewBox": "-2.88 -2.88 37.76 37.76"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "PV_Carousel"
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "enabledPV": "{view.custom.enabledPV}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t\u0027\u0027\u0027\n\t\tPurpose: Defines which icons are unique, or not shared (i.e. an INC is shared since all measurements associated with that device have the same icon).\n\t\t\t\t\tThen determines what size the carousel should take on depending on whether the device has a shared icon or a unique one.\n\t\t\t\t\tThis ensures that unique icons (housed in the embedded views) are given enough space when needed, and that the carousel is completely hidden\n\t\t\t\t\twhen there is a shared icon and PV is disabled.\n\t\u0027\u0027\u0027\n\t\n\t#1A: Identifies the unique icons based on the tagFolder values. Then checks whether PV is enabled. If enabled, passes to 2A. Otherwise, passes to 2B.\n\t\t#2A: For tagFolder structures where the first icon is a unique icon, the size is set to 100%. This is because no unique icons can be placed on the same template \n\t\t\t# as shared icons, so if the first icon is unique, all must be unique. If the first is not unique, it must be shared, and the return ensures 25px \n\t\t\t# is reserved for the shared icon.\n\t\t#2B: Same logic as 2A. However, when PV is disabled and the icons are shared, the carousel is completely hidden since the icons are not housed within the \n\t\t\t# embedded view.\n\t\n\t\n\t#1A\n\tuniqueIcons \u003d [\"RM TEMP\",\"DP\",\"RM RH\",\"RM HUM\"]\n\t\n\tif value[\"enabledPV\"]:\n\t\t#2A\n\t\tif value[\"tagFolder\"][0] in uniqueIcons:\n\t\t\treturn \"100%\"\n\t\telse:\n\t\t\treturn \"calc(100% - 25px)\"\n\telse:\n\t\t#2B\n\t\tif value[\"tagFolder\"][0] in uniqueIcons:\n\t\t\treturn \"100%\"\n\t\telse:\n\t\t\treturn 0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.autoplay.enabled": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.views"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# If there is more than one sensor associated with the template instance, autoplay is enabled.\n\tif len(value) \u003e 1:\n\t\treturn True\n\telse:\n\t\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.views": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "activeAlarmPriority": "{view.custom.highestAlarmPriority}",
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "alarmMessaging": "{view.params.alarmMessaging}",
+                      "faceplateTitle": "{view.params.faceplateTitle}",
+                      "invertDisplay": "{view.params.invertDisplay}",
+                      "tagFolder": "{view.params.tagFolder}",
+                      "tagName": "{view.params.tagName}",
+                      "tagProvider": "{view.params.tagProvider}",
+                      "visibleDisplays": "{session.custom.visibleDisplays}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t\u0027\u0027\u0027\n\t\tPurpose: Establishes the view instances dynamically based on what tags are passed into the template.\n\t\u0027\u0027\u0027\n\t\n\t#1A: Identifies the unique icons by name and then loops through all tagNames.\n\t\t#2A: If the tagFolder of the tagName is a unique icon and is listed in the session\u0027s visible displays, then a view is created for it in the carousel.\n\t\t\t\t# Note: equipment is identified with a single option in the visible displays called \"Equipment\". If a folder is not associated with a unique icon,\n\t\t\t\t# it must be associated with a shared one. All shared icons are \"equipment\" and are hidden as a unit. This if statement also checks for that condition.\n\t\t\t\t\n\t#1A\n\tviews \u003d []\n\t\n\tuniqueIcons \u003d [\"DP\",\"RM HUM\",\"RM TEMP\"]\n\tfor index in range(len(value[\u0027tagName\u0027])):\n\t\t#2A\n\t\tif value[\u0027tagFolder\u0027][index] in uniqueIcons and value[\u0027tagFolder\u0027][index] in value[\u0027visibleDisplays\u0027] or (value[\u0027tagFolder\u0027][index] not in uniqueIcons and \u0027Equipment\u0027 in value[\u0027visibleDisplays\u0027]):\n#\t\tif value[\u0027tagFolder\u0027][index] in uniqueIcons  or (value[\u0027tagFolder\u0027][index] not in uniqueIcons ):\n\n\t\t\tviews.append(\n\t\t\t\t{\n\t\t\t\t  \"viewPath\": \"Templates/Sensor_Template/Framework/Sensor_Large_Instance\",\n\t\t\t\t  \"viewParams\": {\n\t\t\t\t    \"alarmMessaging\": value[\u0027alarmMessaging\u0027],\n\t\t\t\t    \"tagFolder\": value[\u0027tagFolder\u0027][index],\n\t\t\t\t    \"tagName\": value[\u0027tagName\u0027][index],\n\t\t\t\t    \"tagProvider\": value[\u0027tagProvider\u0027][index],\n\t\t\t\t    \"activeAlarmPriority\": value[\u0027activeAlarmPriority\u0027],\n\t\t\t\t    \"faceplateTitle\": value[\u0027faceplateTitle\u0027],\n\t\t\t\t    \"invertDisplay\": value[\u0027invertDisplay\u0027],\n\t\t\t\t    \"alarmEvalEnabled\": value[\u0027alarmEvalEnabled\u0027]\n\t\t\t\t  },\n\t\t\t\t  \"direction\": \"row\",\n\t\t\t\t  \"justify\": \"flex-start\",\n\t\t\t\t  \"alignItems\": \"flex-start\"\n\t\t\t\t}\n\t\t\t)\n\treturn views",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "appearance": {
+                "arrows": {
+                  "enabled": false
+                },
+                "dots": {
+                  "enabled": false
+                },
+                "slidePadding": 0
+              },
+              "autoplay": {
+                "pauseOnHover": true,
+                "transitionDelay": 5000
+              },
+              "behavior": {
+                "transitionSpeed": 1000
+              }
+            },
+            "type": "ia.display.carousel"
+          },
+          {
+            "meta": {
+              "name": "Freezer_alt"
+            },
+            "position": {
+              "basis": "300px",
+              "display": false
+            },
+            "props": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "elements": [
+                        {
+                          "id": "stop1",
+                          "name": "stop1",
+                          "offset": "0",
+                          "stopColor": "#000000",
+                          "stopOpacity": "0",
+                          "style": {
+                            "stopColor": "#000000",
+                            "stopOpacity": "0"
+                          },
+                          "type": "stop"
+                        }
+                      ],
+                      "id": "swatch1",
+                      "name": "swatch1",
+                      "type": "linearGradient"
+                    },
+                    {
+                      "gradientUnits": "userSpaceOnUse",
+                      "href": "#swatch1",
+                      "id": "linearGradient1",
+                      "name": "linearGradient1",
+                      "type": "linearGradient",
+                      "x1": "1.8509998",
+                      "x2": "30.148998",
+                      "y1": "16.005",
+                      "y2": "16.005"
+                    }
+                  ],
+                  "id": "defs1",
+                  "name": "defs1",
+                  "type": "defs"
+                },
+                {
+                  "fill": {
+                    "url": "url(#linearGradient1)"
+                  },
+                  "height": "30.502001",
+                  "id": "rect1",
+                  "name": "rect1",
+                  "ry": "2.8521612",
+                  "stroke": {
+                    "dasharray": "none",
+                    "linecap": "round",
+                    "linejoin": "round",
+                    "opacity": "1",
+                    "paint": "#000000",
+                    "width": "1.18"
+                  },
+                  "style": {
+                    "paintOrder": "normal"
+                  },
+                  "type": "rect",
+                  "width": "28.297998",
+                  "x": "1.8509998",
+                  "y": "0.75399995"
+                },
+                {
+                  "fill": {
+                    "opacity": "1",
+                    "paint": "#000000"
+                  },
+                  "height": "1.0926162",
+                  "id": "rect2",
+                  "name": "rect2",
+                  "rx": "0",
+                  "ry": "0",
+                  "stroke": {
+                    "dasharray": "none",
+                    "linecap": "round",
+                    "linejoin": "round",
+                    "opacity": "1",
+                    "paint": "transparent",
+                    "width": "1.18"
+                  },
+                  "style": {
+                    "paintOrder": "normal"
+                  },
+                  "type": "rect",
+                  "width": "29.477999",
+                  "x": "1.2609998",
+                  "y": "3.7413642"
+                },
+                {
+                  "fill": {
+                    "opacity": "1",
+                    "paint": "transparent"
+                  },
+                  "height": "2.3969214",
+                  "id": "rect3",
+                  "name": "rect3",
+                  "stroke": {
+                    "dasharray": "none",
+                    "linecap": "round",
+                    "linejoin": "round",
+                    "opacity": "1",
+                    "paint": "#000000",
+                    "width": "1.18"
+                  },
+                  "style": {
+                    "paintOrder": "normal"
+                  },
+                  "type": "rect",
+                  "width": "3.5111454",
+                  "x": "5.6123548",
+                  "y": "31.304598"
+                },
+                {
+                  "fill": {
+                    "opacity": "1",
+                    "paint": "transparent"
+                  },
+                  "height": "2.3969214",
+                  "id": "rect4",
+                  "name": "rect4",
+                  "stroke": {
+                    "dasharray": "none",
+                    "linecap": "round",
+                    "linejoin": "round",
+                    "opacity": "1",
+                    "paint": "#000000",
+                    "width": "1.18"
+                  },
+                  "style": {
+                    "paintOrder": "normal"
+                  },
+                  "type": "rect",
+                  "width": "3.5111454",
+                  "x": "23.481316",
+                  "y": "31.304598"
+                },
+                {
+                  "d": "m 22.631034,18.159379 -2.41545,1.344016 -2.865613,-1.654381 2.863454,-1.6533 2.421927,1.342935 c 0.09338,0.05344 0.205111,0.08474 0.324399,0.08474 5.4e-4,0 0.0011,0 0.0016,0 v 0 c 5.4e-4,0 0.0011,0 0.0016,0 0.372438,0 0.674167,-0.301728 0.674167,-0.674166 0,-0.25261 -0.139259,-0.472835 -0.34491,-0.588344 l -0.0032,-0.0016 -1.713215,-0.949447 1.306232,-0.754052 c 0.203491,-0.118749 0.337353,-0.336274 0.337353,-0.584566 0,-0.372978 -0.302269,-0.674707 -0.674707,-0.674707 -0.124146,0 -0.240735,0.03347 -0.340592,0.0923 l 0.0032,-0.0016 -1.305152,0.753512 0.03131,-1.956648 c 0,-0.0032 0,-0.007 0,-0.01079 0,-0.3692 -0.296331,-0.66877 -0.663911,-0.674707 h -5.4e-4 c -0.369199,0.0038 -0.669309,0.296331 -0.684962,0.662292 v 0.0016 l -0.04426,2.765757 -2.865073,1.65438 V 13.37544 l 2.374967,-1.422821 c 0.197554,-0.119828 0.327637,-0.334114 0.327637,-0.578628 0,-0.372438 -0.302268,-0.674707 -0.674706,-0.674707 -0.127925,0 -0.247753,0.03562 -0.349768,0.0977 l 0.0032,-0.0016 -1.681368,1.007202 V 10.29446 c 7.2e-5,-0.3724375 -0.302197,-0.674706 -0.674635,-0.674706 -0.372438,0 -0.674706,0.3022685 -0.674706,0.674706 v 0 1.507025 l -1.676511,-1.007202 c -0.09878,-0.05991 -0.218065,-0.095 -0.34545,-0.095 -0.372438,0 -0.674706,0.302269 -0.674706,0.674707 0,0.243434 0.129003,0.456641 0.322239,0.57539 l 0.0027,0.0016 2.371729,1.42444 v 3.307681 l -2.863996,-1.653841 -0.0448,-2.766837 c -0.01511,-0.368119 -0.315763,-0.660672 -0.685502,-0.663371 h -5.4e-4 c -0.36812,0.0065 -0.663911,0.306047 -0.663911,0.674707 0,0.0038 0,0.0076 0,0.01133 v -5.4e-4 l 0.03185,1.958268 -1.3051522,-0.753512 c -0.096618,-0.05668 -0.2132072,-0.09014 -0.3373532,-0.09014 -0.3729778,0 -0.6747066,0.302268 -0.6747066,0.674706 0,0.248292 0.1344016,0.465818 0.3341147,0.582947 l 0.00324,0.0016 1.3051523,0.753512 -1.7121353,0.948907 C 8.5021394,16.478011 8.36288,16.698775 8.36288,16.951925 c 0,0.372438 0.3022685,0.674706 0.6747065,0.674706 0.1209074,0 0.2342581,-0.03185 0.3324954,-0.08744 l -0.00324,0.0016 2.4203091,-1.341857 2.863994,1.653301 -2.863994,1.653301 -2.4197679,-1.345635 c -0.094459,-0.05344 -0.2072699,-0.08474 -0.3276375,-0.08474 -0.3729778,0 -0.6747065,0.302269 -0.6747065,0.674707 0,0.25207 0.1387196,0.472294 0.3438304,0.588344 l 0.00324,0.0016 1.7137545,0.952146 -1.3067715,0.754592 c -0.2056506,0.118208 -0.3416714,0.336273 -0.3416714,0.586724 0,0.372438 0.3017287,0.674707 0.6747065,0.674707 0.1263051,0 0.2439739,-0.03454 0.34491,-0.095 l -0.00324,0.0016 1.3051524,-0.753513 -0.03401,1.95611 c 0,0.0032 0,0.0076 0,0.01133 0,0.368659 0.295791,0.668229 0.662832,0.675246 h 5.39e-4 0.01134 c 0,0 0,0 0,0 0.36866,0 0.66823,-0.295252 0.674707,-0.662292 v -5.4e-4 l 0.04804,-2.766297 2.863454,-1.6533 v 3.305522 l -2.373347,1.426059 c -0.197554,0.120368 -0.327638,0.334115 -0.327638,0.578629 0,0.372978 0.302269,0.675246 0.675247,0.675246 0.128464,0 0.248292,-0.03562 0.350307,-0.0977 l -0.0032,0.0016 1.67867,-1.008821 v 1.507024 c 0,0.372438 0.302268,0.674707 0.674706,0.674707 0.372438,0 0.674707,-0.302269 0.674707,-0.674707 v 0 -1.507024 l 1.67921,1.006122 c 0.09824,0.06045 0.217525,0.09608 0.34491,0.09608 5.4e-4,0 5.4e-4,0 0.0011,0 v 0 c 5.4e-4,0 5.4e-4,0 0.0011,0 0.372438,0 0.674707,-0.302268 0.674707,-0.674706 0,-0.244514 -0.130084,-0.458801 -0.324939,-0.577009 l -0.0032,-0.0016 -2.372808,-1.421741 V 19.0208 l 2.862375,1.652761 0.04804,2.769535 c 0.0065,0.36758 0.305508,0.663372 0.674167,0.663372 0,0 5.4e-4,0 5.4e-4,0 h 0.01134 c 0.36758,-0.0065 0.663371,-0.306047 0.663371,-0.674707 0,-0.0043 0,-0.0081 0,-0.01241 v 5.39e-4 l -0.03401,-1.959347 1.306772,0.754052 c 0.09554,0.05506 0.210508,0.08798 0.332495,0.08798 0.372438,0 0.674707,-0.301728 0.674707,-0.674706 0,-0.246133 -0.132243,-0.462039 -0.329257,-0.579708 l -0.0032,-0.0016 -1.305152,-0.753513 1.709976,-0.951066 c 0.20727,-0.117669 0.34491,-0.337353 0.34491,-0.588344 0,-0.372438 -0.302268,-0.674706 -0.674706,-0.674706 -0.119828,0 -0.232099,0.03131 -0.329257,0.08582 l 0.0032,-0.0016 z",
+                  "id": "path1",
+                  "name": "path1",
+                  "stroke": {
+                    "width": "0.539765"
+                  },
+                  "type": "path"
+                },
+                {
+                  "fill": {
+                    "opacity": "1",
+                    "paint": "transparent"
+                  },
+                  "height": "9.2820587",
+                  "id": "rect5",
+                  "name": "rect5",
+                  "stroke": {
+                    "dasharray": "none",
+                    "linecap": "round",
+                    "linejoin": "round",
+                    "opacity": "1",
+                    "paint": "#000000",
+                    "width": "1.18"
+                  },
+                  "style": {
+                    "paintOrder": "normal"
+                  },
+                  "type": "rect",
+                  "width": "0.048597164",
+                  "x": "4.3123808",
+                  "y": "12.91408"
+                },
+                {
+                  "d": "M 16.527615,9.4250559 V 22.432595 m 0,3.251884 v -3.251884 m 0,0 2.438913,2.438913 m -2.438913,-2.438913 -2.438914,2.438913 m 4.877827,-14.633481 -2.438913,2.438914 -2.438914,-2.438914",
+                  "fill": {
+                    "opacity": "1",
+                    "paint": "#ffffff"
+                  },
+                  "id": "path1-8",
+                  "name": "path1-8",
+                  "stroke": {
+                    "linecap": "round",
+                    "opacity": "1",
+                    "paint": "#1c274c",
+                    "width": "1.21946"
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "m 9.4871063,13.490253 2.8162207,1.625943 m 0,0 8.448649,4.87781 m -8.448649,-4.87781 -0.892707,-3.331621 m 0.892707,3.331621 -3.3316196,0.892707 m 11.7802686,3.985103 2.816213,1.625943 m -2.816213,-1.625943 3.331637,-0.892723 m -3.331637,0.892723 0.892723,3.331637",
+                  "fill": {
+                    "opacity": "1",
+                    "paint": "#ffffff"
+                  },
+                  "id": "path2",
+                  "name": "path2",
+                  "stroke": {
+                    "linecap": "round",
+                    "opacity": "1",
+                    "paint": "#1c274c",
+                    "width": "1.21946"
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "m 23.567945,13.490253 -2.816213,1.625943 m 0,0 -8.448608,4.87781 m 8.448608,-4.87781 0.892723,-3.331621 m -0.892723,3.331621 3.331637,0.892707 M 12.303124,19.994006 9.4869113,21.619949 M 12.303124,19.994006 8.9715121,19.101283 m 3.3316119,0.892723 -0.892699,3.331637",
+                  "fill": {
+                    "opacity": "1",
+                    "paint": "#ffffff"
+                  },
+                  "id": "path3",
+                  "name": "path3",
+                  "stroke": {
+                    "linecap": "round",
+                    "opacity": "1",
+                    "paint": "#1c274c",
+                    "width": "1.21946"
+                  },
+                  "type": "path"
+                }
+              ],
+              "fill": {
+                "paint": "#000000"
+              },
+              "viewBox": "-2.88 -2.88 37.76 37.76"
+            },
+            "type": "ia.shapes.svg"
+          }
+        ],
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t\u0027\u0027\u0027\n\t\tPurpose: Open a popup faceplate for the selected tag(s). If multiple tags are included in the template, then the faceplate will include all tags.\n\t\u0027\u0027\u0027\n\tsystem.perspective.openPopup(self.view.params.tagName, \"Templates/AIA_Template/AIA_Faceplate\",\n\t\tparams\u003d {\"tagName\":self.view.params.tagName , \"tagProvider\":self.view.params.tagProvider, \"tagFolder\": self.view.params.tagFolder},\n\t\ttitle\u003dself.view.params.faceplateTitle, showCloseIcon\u003dTrue, draggable\u003dTrue, resizable\u003dTrue)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "FlexContainer",
+          "tooltip": {
+            "enabled": true,
+            "location": "center-right"
+          }
+        },
+        "position": {
+          "basis": "100%",
+          "shrink": 0
+        },
+        "propConfig": {
+          "meta.tooltip.text": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "activePane": "{./PV_Carousel.props.activePane}",
+                  "tagName": "{view.params.tagName}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\tactiveTag \u003d self.getChild(\"PV_Carousel\").props.views[value[\u0027activePane\u0027]].viewParams.tagName\n\tactiveFolder \u003d self.getChild(\"PV_Carousel\").props.views[value[\u0027activePane\u0027]].viewParams.tagFolder\n\t\n\treturn activeTag + \" | \" + activeFolder",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "./PV_Carousel.props.views"
+              },
+              "transforms": [
+                {
+                  "code": "\tif len(value) \u003e 0:\n\t\treturn True\n\telse:\n\t\treturn False",
+                  "type": "script"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.direction": {
+            "binding": {
+              "config": {
+                "path": "view.params.invertDisplay"
+              },
+              "transforms": [
+                {
+                  "fallback": "row",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": false,
+                      "output": "row"
+                    },
+                    {
+                      "input": true,
+                      "output": "row-reverse"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "path": "view.custom.highestAlarmPriority"
+              },
+              "transforms": [
+                {
+                  "fallback": "Hover TemplateStyles/Inputfield/InputStyle",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 0,
+                      "output": "Hover TemplateStyles/Inputfield/InputStyle"
+                    },
+                    {
+                      "input": 4,
+                      "output": "AlarmsScreen/Critical_ActUnack Hover TemplateStyles/Inputfield/InputStyle"
+                    },
+                    {
+                      "input": 3,
+                      "output": "AlarmsScreen/High_ActUnack Hover TemplateStyles/Inputfield/InputStyle"
+                    },
+                    {
+                      "input": 2,
+                      "output": "AlarmsScreen/Medium_ActUnack Hover TemplateStyles/Inputfield/InputStyle"
+                    },
+                    {
+                      "input": 1,
+                      "output": "AlarmsScreen/Low_ActUnack Hover TemplateStyles/Inputfield/InputStyle"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "justify": "center",
+          "style": {}
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "location": "center-right"
+      }
+    },
+    "propConfig": {
+      "props.justify": {
+        "binding": {
+          "config": {
+            "path": "view.params.invertDisplay"
+          },
+          "transforms": [
+            {
+              "fallback": "flex-start",
+              "inputType": "scalar",
+              "mappings": [
+                {
+                  "input": true,
+                  "output": "flex-end"
+                }
+              ],
+              "outputType": "scalar",
+              "type": "map"
+            }
+          ],
+          "type": "property"
+        }
+      },
+      "props.style.backgroundColor": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "0": "{view.params.tagProvider[0]}",
+              "01": "{view.params.tagFolder[0]}",
+              "02": "{view.params.tagName[0]}"
+            },
+            "tagPath": "[{0}]{01}/{02}/Status"
+          },
+          "transforms": [
+            {
+              "fallback": "#AAAAAA",
+              "inputType": "scalar",
+              "mappings": [
+                {
+                  "input": 0,
+                  "output": "#AAAAAA"
+                },
+                {
+                  "input": 1,
+                  "output": "#D9D900"
+                },
+                {
+                  "input": 2,
+                  "output": "#D90000"
+                }
+              ],
+              "outputType": "color",
+              "type": "map"
+            }
+          ],
+          "type": "tag"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "borderBottomLeftRadius": 10,
+        "borderBottomRightRadius": 10,
+        "borderTopLeftRadius": 10,
+        "borderTopRightRadius": 10
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

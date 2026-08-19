@@ -1,0 +1,16 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "#D5D5D500",
+      "borderStyle": "none",
+      "borderTopLeftRadius": "10px",
+      "borderTopRightRadius": "10px",
+      "borderBottomLeftRadius": "10px",
+      "borderBottomRightRadius": "10px",
+      "color": "#8E8E8E",
+      "fontFamily": "sans-serif",
+      "fontWeight": "bold",
+      "margin": "4px"
+    }
+  }
+}

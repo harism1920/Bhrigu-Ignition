@@ -1,0 +1,18 @@
+{
+  "base": {
+    "animation": {
+      "direction": "normal",
+      "timingFunction": "cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+      "keyframes": {
+        "0%": {
+          "color": "#FFFFFF",
+          "opacity": "0"
+        },
+        "100%": {
+          "color": "#FFFFFF",
+          "opacity": "1"
+        }
+      }
+    }
+  }
+}

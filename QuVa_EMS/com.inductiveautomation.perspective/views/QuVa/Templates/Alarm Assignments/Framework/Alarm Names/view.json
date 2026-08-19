@@ -1,0 +1,228 @@
+{
+  "custom": {
+    "expanded": false
+  },
+  "params": {
+    "adHoc": 1,
+    "alarmType": "group",
+    "id": 1,
+    "tagName": "SL_WAP_176_AMB_TEMP01"
+  },
+  "propConfig": {
+    "custom.expanded": {
+      "persistent": true
+    },
+    "params.adHoc": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.alarmType": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 30,
+      "width": 349
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Tag Name"
+            },
+            "position": {
+              "basis": "32px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tagName"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tself.view.custom.expanded \u003d True\n\tself.view.props.defaultSize.height \u003d 120"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Expand"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.expanded"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "!{value}",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "material/expand_more",
+              "style": {
+                "borderStyle": "none",
+                "classes": "Hover"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tself.view.custom.expanded \u003d False\n\tself.view.props.defaultSize.height \u003d 30"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Less"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.expanded"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "path": "material/expand_less",
+              "style": {
+                "borderStyle": "none",
+                "classes": "Hover"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "TagName"
+        },
+        "position": {
+          "basis": "30px",
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "borderStyle": "solid",
+            "borderWidth": "0px 0px 1px 0px"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.expanded"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif self.view.params.adHoc \u003d\u003d 0:\n\t\ttagNames \u003d system.dataset.toPyDataSet(system.db.runNamedQuery(\"AlarmsScreen/getAlarmNames\", {\"tagName\": \"%\"+self.view.params.tagName+\"%\"}))\n\t\ttagNamesInGroup \u003d system.dataset.toPyDataSet(system.db.runPrepQuery(\"SELECT alarmName FROM alarmGroupAssignments WHERE tagName \u003d ? AND groupId \u003d ?\", [self.view.params.tagName, self.view.params.id]))\n\t\talarmNamesArr \u003d []\n\t\tfor tagName in tagNames:\n\t\t\tif tagName not in tagNamesInGroup:\n\t\t\t\talarmNamesArr.append({\"alarmName\":tagName[0], \"id\": self.view.params.id, \"tagName\": self.view.params.tagName, \"adHoc\": self.view.params.adHoc})\n\telif self.view.params.adHoc \u003d\u003d 1:\n\t\ttagNames \u003d system.dataset.toPyDataSet(system.db.runNamedQuery(\"AlarmsScreen/getAlarmNames\", {\"tagName\": \"%\"+self.view.params.tagName+\"%\"}))\n\t\ttagNamesInUser \u003d system.dataset.toPyDataSet(system.db.runPrepQuery(\"SELECT alarmName FROM alarmsAdHoc WHERE tagName \u003d ? AND userID \u003d ?\", [self.view.params.tagName, self.view.params.id]))\n\t\talarmNamesArr \u003d []\n\t\tfor tagName in tagNames:\n\t\t\tif tagName not in tagNamesInUser:\n\t\t\t\talarmNamesArr.append({\"alarmName\":tagName[0], \"id\": self.view.params.id, \"tagName\": self.view.params.tagName, \"adHoc\": self.view.params.adHoc})\n\treturn alarmNamesArr\n\n\n",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "alignItems": "center",
+              "path": "QuVa/Templates/Alarm Assignments/Framework/Alarm Name",
+              "useDefaultViewWidth": false,
+              "wrap": "wrap"
+            },
+            "type": "ia.display.flex-repeater"
+          }
+        ],
+        "meta": {
+          "name": "TagAlarms"
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.custom.expanded"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "borderColor": "grey",
+        "borderRadius": "2px",
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "classes": "Text/TinyText",
+        "margin": "2px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

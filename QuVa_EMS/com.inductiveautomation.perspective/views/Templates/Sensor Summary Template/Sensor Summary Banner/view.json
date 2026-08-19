@@ -1,0 +1,278 @@
+{
+  "custom": {},
+  "params": {
+    "alarmMessaging": false,
+    "bannerTags": [],
+    "manufacturingSystem": "EMS",
+    "refresh": 5000,
+    "tagProvider": ""
+  },
+  "propConfig": {
+    "params.alarmMessaging": {
+      "binding": {
+        "config": {
+          "struct": {
+            "provider": "{view.params.tagProvider}",
+            "tagName": "{view.params.tagName}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "\ttry:\n\t\tif isinstance(value[\u0027tagName\u0027],basestring):\n\t\t\ttagNames \u003d [value[\u0027tagName\u0027]]\n\t\telse:\n\t\t\ttagNames \u003d value[\u0027tagName\u0027]\n\t\t\n\t\tfor tagName in tagNames:\n\t\t\tresults \u003d system.tag.browse(\u0027[\u0027+value[\u0027provider\u0027]+\u0027]\u0027+tagName+\u0027/PV/Alarms/\u0027, filter \u003d {\u0027name\u0027:\u0027Property\u0027,\u0027recursive\u0027: True})\n\t\t\tfor alarm in results:\n\t\t\t\tif alarm[\u0027hasChildren\u0027] \u003d\u003d True:\n\t\t\t\t\tpriority \u003d system.tag.readBlocking(str(alarm[\u0027fullPath\u0027])+\".Priority\")[0]\n\t\t\t\t\tif str(priority.value) !\u003d \"Diagnostic\" and priority.value !\u003d None:\n\t\t\t\t\t\treturn True\n\texcept:\n\t\treturn False",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "paramDirection": "output",
+      "persistent": true
+    },
+    "params.bannerTags": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.manufacturingSystem": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.refresh": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 288,
+      "width": 286
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onMouseEnter": {
+                  "config": {
+                    "script": "\tself.props.style.overflow \u003d \"auto\""
+                  },
+                  "scope": "G",
+                  "type": "script"
+                },
+                "onMouseLeave": {
+                  "config": {
+                    "script": "\tself.props.style.overflow \u003d \"hidden\""
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "FlexRepeater"
+            },
+            "position": {
+              "height": "100%",
+              "width": "100%"
+            },
+            "propConfig": {
+              "props.instances": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "equipment": "{view.params.bannerTags}",
+                      "refresh": "now({view.params.refresh})"
+                    },
+                    "waitOnAll": false
+                  },
+                  "transforms": [
+                    {
+                      "code": "\n\ttags \u003d value[\"equipment\"]\n\tinstances \u003d []\n\ttry:\n\t\tfor tag in tags:\n\t\t\ttagName \u003d tag[\u0027tagName\u0027]\n\t\t\ttagFolder \u003d tag[\u0027tagFolder\u0027]\n\t\t\ttagProvider \u003d tag[\u0027tagProvider\u0027]\n\t\t\tbasis \u003d \u0027auto\u0027\n\t\t\tinstance \u003d {\"instanceStyle\":{\"classes\":\"\"},\"instancePosition\":{\"grow\":0,\"basis\":basis,\"shrink\":0},\"tagName\":tagName, \"tagProvider\":tagProvider, \"tagFolder\": tagFolder}\n\t\t\tinstances.append(instance)\n\texcept:\n\t\tpass\n\t\n\tif instances \u003d\u003d []:\n\t\tself.getSibling(\"Icon\").meta.visible \u003d False\n\t\tself.getSibling(\"Icon Drawing\").meta.visible \u003d True\n\telse:\n\t\tself.getSibling(\"Icon\").meta.visible \u003d False\n\t\tself.getSibling(\"Icon Drawing\").meta.visible \u003d False\n\t\t\n\treturn instances",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              }
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "direction": "column",
+              "elementPosition": {
+                "basis": "auto",
+                "grow": 0,
+                "shrink": 0
+              },
+              "elementStyle": {
+                "marginBottom": 5
+              },
+              "interactable": true,
+              "path": "Templates/Sensor Summary Template/Framework/Zone Info",
+              "style": {
+                "alignSelf": "stretch",
+                "overflow": "hidden"
+              },
+              "useDefaultViewWidth": false
+            },
+            "scripts": {
+              "customMethods": [
+                {
+                  "name": "getEvents",
+                  "params": [],
+                  "script": "\tsearchResults \u003d []\n\tsearchData \u003d []\n\tinstances \u003d []\n\tequipmentTags \u003d self.view.params.equipmentTags\n\t\t# Level 2A:\n\t\t\t# Imports required libraries. Loops through tags to identify tag providers. \n\t\t\t# Creates normalizedText function to ignore spaces and special characters. \n\t\t\t# Loops through tags and locates all UDT instances for each provider on the gateway.\n\timport re\n\timport string\n\tasciiAndNumbers \u003d string.ascii_letters + string.digits\n\t\n\ttagDataset \u003d []\n\tfullpaths \u003d []\n\tscreenResults \u003d []\n\t\n\t\n\tdef normalizedText(text):\n\t    return \u0027\u0027.join(c for c in text if c in asciiAndNumbers).lower()\n\t\n\n\tprovider \u003d \u0027[\u0027+self.view.params.tagProvider+\u0027]\u0027\n\t#tagDataset\u003dsystem.tag.browse(provider,filter \u003d {\u0027tagType\u0027:\"UdtInstance\",\"recursive\":True})\n\ttry:\n\t\tfor tag in equipmentTags:\n\t\t\tfullpaths.append(str(provider + str(tag[\u0027tag\u0027]) +\"/Mode\"))\n\t\t\tscreenResults.append(tag[\u0027view\u0027])\n\t\t\t#screenResults.append(next((item for item in self.session.custom.tagViewList if re.search(normalizedText(str(tagName)),normalizedText(item[\"tag\"]))),None))\n\t\t\n\t\tif fullpaths \u003d\u003d []:\n\t\t\treturn []\n\t\telse:\n\t\t\tmodes \u003d system.tag.readBlocking(fullpaths)\n\t\t\n\t\tfor tagIndex in range(len(equipmentTags)):\n\t\n\t\t\t# Level 5A:\n\t\t\t\t# Splits fullpath to create the friendly tag name and provider name (both required to call faceplate)\n\t\t\t\t# Defines equipment type from tag\n\t\t\t\t# Checks if equipment type exist\n\t\n\t\t\t#equipmentType \u003d system.tag.readBlocking([provider+tagName+ \"/Parameters.EquipmentType\"])[0].value\n\t\n\t\t\tif screenResults[tagIndex] and modes[tagIndex].value \u003d\u003d True:\t\t\t\t\n\t\t\t\tscreenPath \u003d screenResults[tagIndex]\n\t\t\t\tinstance \u003d {\u0027screenPath\u0027:screenPath, \u0027tagName\u0027: equipmentTags[tagIndex][\u0027tag\u0027], \u0027providerName\u0027: self.view.params.tagProvider}\n\t\t\t\tinstances.append(instance)\n\texcept:\n\t\tpass\n\treturn instances"
+                }
+              ],
+              "extensionFunctions": null,
+              "messageHandlers": []
+            },
+            "type": "ia.display.flex-repeater"
+          },
+          {
+            "meta": {
+              "name": "Icon Drawing",
+              "tooltip": {
+                "enabled": true,
+                "location": "top",
+                "style": {
+                  "backgroundColor": "rgb(159, 153, 153)",
+                  "color": "#FFFFFF"
+                },
+                "text": "No Equipment in Manual"
+              }
+            },
+            "position": {
+              "height": "30%",
+              "width": "30%",
+              "x": "35%",
+              "y": "35%"
+            },
+            "propConfig": {
+              "meta.visible": {
+                "persistent": false
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "d": "M 7.366 4.034 C 7.366 3.241 7.632 3.018 8.349 3.018 C 9.067 3.018 9.646 3.659 9.646 4.452 L 9.646 5.871 L 10.407 6.654 L 10.511 2.062 C 10.511 1.267 11.09 0.627 11.808 0.627 C 12.526 0.627 13.105 1.267 13.105 2.062 L 13.053 8.013 L 13.918 8.013 L 13.97 3.018 C 13.97 2.224 14.549 1.584 15.267 1.584 C 15.984 1.584 16.564 2.224 16.564 3.018 L 16.564 11.148 L 17.428 11.148 L 17.428 5.887 C 17.428 5.094 18.008 4.452 18.725 4.452 C 19.443 4.452 20.022 5.094 20.022 5.887 L 20.074 16.569 M 19.447 21.741 C 18.35 23.27 18.466 23.582 16.564 23.582 L 10.252 23.582 C 9.318 23.582 8.436 23.171 7.787 22.444 L 1 14.812 C 1 14.812 2.089 13.635 2.124 13.616 C 2.314 13.434 2.548 13.339 2.807 13.339 C 2.997 13.339 3.17 13.396 3.326 13.492 C 3.36 13.501 7.053 15.844 7.053 15.844 L 7.109 8.756",
+                      "name": "path",
+                      "stroke": "rgb(159, 153, 153)",
+                      "strokeWidth": 0.75,
+                      "type": "path"
+                    },
+                    {
+                      "d": "M 19.229 21.243 L 21.162 23.228 L 22.469 21.713 L 3.243 2.121 L 1.78 3.427 L 7.161 9.07",
+                      "name": "path",
+                      "stroke": "rgb(159, 153, 153)",
+                      "strokeWidth": 0.75,
+                      "type": "path"
+                    },
+                    {
+                      "d": "M 7.318 3.681 L 20.169 16.898",
+                      "name": "path",
+                      "stroke": "rgb(159, 153, 153)",
+                      "strokeWidth": 0.75,
+                      "type": "path"
+                    }
+                  ],
+                  "id": "notifications_off",
+                  "name": "notifications_off",
+                  "style": {
+                    "classes": ""
+                  },
+                  "type": "group"
+                }
+              ],
+              "fill": {
+                "paint": "None"
+              },
+              "viewBox": "0 0 24 24"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "height": "30px",
+              "width": "30px",
+              "x": "calc(50% - 15px)",
+              "y": "calc(50% - 15px)"
+            },
+            "propConfig": {
+              "meta.visible": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "instances": "{../FlexRepeater.props.instances}",
+                      "noInstances": "{../Icon Drawing.meta.visible}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value[\u0027instances\u0027] \u003d\u003d [] and not value[\u0027noInstances\u0027]:\n\t\treturn True\n\telse:\n\t\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "animation": "1.5s linear infinite spinner",
+                "border": "solid 5px #232323",
+                "borderBottomColor": "#00d9ff",
+                "borderRadius": "50%"
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "CoordinateContainer"
+        },
+        "position": {
+          "basis": "95%",
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "alignSelf": "stretch",
+            "margin": "5px",
+            "overflow": "auto"
+          }
+        },
+        "type": "ia.container.coord"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#FFFFFF",
+        "borderBottomLeftRadius": 20,
+        "borderBottomRightRadius": 20,
+        "borderTopLeftRadius": 20,
+        "borderTopRightRadius": 20,
+        "marginBottom": "5px",
+        "marginRight": "5px",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,659 @@
+{
+  "custom": {
+    "tagPath": "[JSOQUVBMBSRV01]FILL/PLUMAT_2579/total_dosed_bags"
+  },
+  "params": {
+    "color": "#A8448C",
+    "minutes": 30,
+    "refresh": 10000,
+    "tagName": "PLUMAT_2579"
+  },
+  "propConfig": {
+    "custom.tagPath": {
+      "binding": {
+        "config": {
+          "path": "view.params.tagName"
+        },
+        "transforms": [
+          {
+            "expression": "\u0027[JSOQUVBMBSRV01]FILL/\u0027+{value}+\u0027/total_dosed_bags\u0027",
+            "type": "expression"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.color": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.minutes": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.refresh": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 333,
+      "width": 457
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Title"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/SmallText",
+                "color": "#9F9999",
+                "fontSize": 20,
+                "fontWeight": "bold"
+              },
+              "text": "Total Dosed Bags"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "25px",
+          "shrink": 0
+        },
+        "props": {
+          "style": {
+            "marginLeft": "2.5%",
+            "marginTop": "2.5%",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Curr Value"
+            },
+            "position": {
+              "basis": "32px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "publishInitial": true,
+                    "references": {
+                      "1": "{view.params.tagName}"
+                    },
+                    "tagPath": "[JSOQUVBMBSRV01]FILL/{1}/total_dosed_bags"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "{value}+\u0027 bags\u0027",
+                      "type": "expression"
+                    },
+                    {
+                      "code": "\tif \u0027bags\u0027 in value:\n\t\treturn value\n\telse:\n\t\treturn \u0027Error\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Text/SmallText",
+                "color": "#F2F4F0",
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Data"
+        },
+        "position": {
+          "shrink": 0
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "direction": "column",
+          "style": {
+            "marginBottom": "5px",
+            "marginLeft": "2.5%",
+            "marginRight": "8px",
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Chart"
+            },
+            "position": {
+              "height": "100%",
+              "width": "100%"
+            },
+            "propConfig": {
+              "props.defaultStyles.colors[0]": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.color"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.series[0].data": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "minutes": "{view.params.minutes}",
+                      "refresh": "now({view.params.refresh})",
+                      "tag": "{view.custom.tagPath}",
+                      "timeSelection": "{.../Time Control.custom.currentSelection}"
+                    },
+                    "waitOnAll": false
+                  },
+                  "transforms": [
+                    {
+                      "code": "\t# If timeSelection is 0, set minutes equal to minutes param.\n\tif value[\u0027timeSelection\u0027] \u003d\u003d 0:\n\t\tminutes \u003d value[\u0027minutes\u0027]\n\telse:\n\t\t# Otherwise, get the amount of minutes based on the\n\t\t# timeSelection. 1M\u003d1min,1H\u003d60min,1D\u003d1440min,1W\u003d10080min.\n\t\tminuteMap \u003d {0:30,1:1,2:60,3:120,4:180}\n\t\tminutes \u003d minuteMap[value[\u0027timeSelection\u0027]]\n\t\n\t# Query the historical data using now() as the endTime and\n\t# 0 - minutes (figured out minutes above) as the startTime,\n\t# and then put the data in a format expected by the chart\n\t# and return it.\n\n\tdata \u003d []\n\tif value[\u0027tag\u0027] !\u003d \u0027\u0027:\n\t\tpath \u003d value[\u0027tag\u0027]\n\t\t#system.perspective.print(\u0027querying data for: \u0027 + str(path))\n\t\tendTime \u003d system.date.now()\n\t\tstartTime \u003d system.date.addMinutes(endTime,(0-minutes))\n\t\t\n\t\thistory \u003d system.tag.queryTagHistory(paths\u003d[value[\u0027tag\u0027]],startDate\u003dstartTime,endDate\u003dendTime, returnFormat\u003d\u0027Wide\u0027, returnSize\u003d100,noInterpolation\u003dFalse)\n\t\t\n\t\tif history.getRowCount() \u003e 0:\n\t\t\t#return history.getValueAt(0,1)\n\t\t\tif history.getValueAt(0,1) \u003d\u003d None:\n\t\t\t\treturn data\n\t\t\telse:\n\t\t\t\tfor x in range(0,history.getRowCount()):\n\t\t\t\t\tdata.append({\u0027time\u0027:system.date.toMillis(history.getValueAt(x,0)),\u0027value\u0027:history.getValueAt(x,1)})\n\t\telse:\n\t\t\treturn data\n\treturn data",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "defaultStyles": {
+                "colors": [
+                  null
+                ]
+              },
+              "plots": [
+                {
+                  "axes": [
+                    {
+                      "alignment": "left",
+                      "grid": {
+                        "color": "",
+                        "dashArray": 0,
+                        "opacity": 0.9,
+                        "style": {
+                          "classes": ""
+                        },
+                        "visible": false
+                      },
+                      "label": {
+                        "font": {
+                          "color": "",
+                          "size": 10
+                        },
+                        "offset": 0,
+                        "style": {
+                          "classes": ""
+                        },
+                        "text": "",
+                        "visible": false
+                      },
+                      "max": 2000,
+                      "min": 0,
+                      "name": "data",
+                      "style": {
+                        "classes": ""
+                      },
+                      "tick": {
+                        "color": "",
+                        "count": "Auto",
+                        "label": {
+                          "font": {
+                            "color": "",
+                            "size": 10
+                          },
+                          "format": "Auto",
+                          "style": {
+                            "classes": ""
+                          }
+                        },
+                        "style": {
+                          "classes": ""
+                        }
+                      },
+                      "width": 0
+                    }
+                  ],
+                  "markers": [],
+                  "relativeWeight": 1,
+                  "trends": [
+                    {
+                      "axis": "",
+                      "baselines": [],
+                      "breakLine": true,
+                      "columns": [],
+                      "interpolation": "curveLinear",
+                      "radius": 2,
+                      "series": "",
+                      "stack": true,
+                      "type": "line",
+                      "visible": false
+                    }
+                  ]
+                }
+              ],
+              "series": [
+                {
+                  "name": "data"
+                }
+              ],
+              "timeRange": {
+                "visible": false
+              }
+            },
+            "type": "ia.chart.timeseries"
+          }
+        ],
+        "meta": {
+          "name": "ChartContainer"
+        },
+        "position": {
+          "basis": "95%"
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tself.parent.parent.getChild(\"ChartContainer\").getChild(\"Chart\").props.series[0].data \u003d []\n\tself.parent.custom.currentSelection \u003d 1"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "One Min"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "path": "parent.custom.currentSelection"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#BEC7C5",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 1,
+                          "output": "#00D9FF"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": 16,
+                "fontWeight": "bold"
+              },
+              "text": "1M"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tself.parent.parent.getChild(\"ChartContainer\").getChild(\"Chart\").props.series[0].data \u003d []\n\tself.parent.custom.currentSelection \u003d 2"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "One Hour"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "path": "parent.custom.currentSelection"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#BEC7C5",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 2,
+                          "output": "#00D9FF"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": 16,
+                "fontWeight": "bold"
+              },
+              "text": "1H"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tself.parent.parent.getChild(\"ChartContainer\").getChild(\"Chart\").props.series[0].data \u003d []\n\tself.parent.custom.currentSelection \u003d 3"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Two Hour"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "path": "parent.custom.currentSelection"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#BEC7C5",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 3,
+                          "output": "#00D9FF"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": 16,
+                "fontWeight": "bold"
+              },
+              "text": "2H"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tself.parent.parent.getChild(\"ChartContainer\").getChild(\"Chart\").props.series[0].data \u003d []\n\tself.parent.custom.currentSelection \u003d 4"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Three Hour"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "path": "parent.custom.currentSelection"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#BEC7C5",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 4,
+                          "output": "#00D9FF"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": 16,
+                "fontWeight": "bold"
+              },
+              "text": "3H"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Divider"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "props": {
+              "style": {
+                "color": "#BEC7C5",
+                "fontSize": 16,
+                "fontWeight": "bold"
+              },
+              "text": "|"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\tself.parent.parent.getChild(\"ChartContainer\").getChild(\"Chart\").props.series[0].data \u003d []\n\tself.parent.custom.currentSelection \u003d 0"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Default"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "propConfig": {
+              "props.style.color": {
+                "binding": {
+                  "config": {
+                    "path": "parent.custom.currentSelection"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#BEC7C5",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#00D9FF"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "{view.params.minutes} + \u0027M\u0027"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": 16,
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "custom": {
+          "currentSelection": 4
+        },
+        "meta": {
+          "name": "Time Control"
+        },
+        "position": {
+          "basis": "20px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "noData": "{../No Data Label.position.display}",
+                  "showControls": "{view.params.showControls}",
+                  "tag": "{view.params.path}"
+                },
+                "waitOnAll": true
+              },
+              "enabled": false,
+              "transforms": [
+                {
+                  "code": "\t# If there is no data, then do not display the time control. If the tag path\n\t# is empty, or if the showControls param (setting) is false, then do not\n\t# display the time control. Otherwise, display the time control.\n\t\n\tif value[\u0027noData\u0027] \u003d\u003d True:\n\t\treturn False\n\telse:\n\t\tif len(value[\u0027tag\u0027]) \u003e 0:\n\t\t\tif value[\u0027showControls\u0027] \u003d\u003d True:\n\t\t\t\treturn True\n\t\t\telse:\n\t\t\t\treturn False\n\t\telse:\n\t\t\treturn False",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "path": "view.params.textSize"
+              },
+              "enabled": false,
+              "transforms": [
+                {
+                  "fallback": "Text/MediumText",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": "Text/MediumText",
+                      "output": "Text/MediumText"
+                    },
+                    {
+                      "input": "Text/SmallText",
+                      "output": "Text/TinyText"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "center",
+          "justify": "space-between",
+          "style": {
+            "classes": "Text/SmallText",
+            "marginBottom": "5px",
+            "marginLeft": "2.5%",
+            "marginRight": "2.5%",
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#000000",
+        "borderBottomLeftRadius": 20,
+        "borderBottomRightRadius": 20,
+        "borderTopLeftRadius": 20,
+        "borderTopRightRadius": 20,
+        "marginLeft": "5px",
+        "marginRight": "5px",
+        "marginTop": "5px",
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

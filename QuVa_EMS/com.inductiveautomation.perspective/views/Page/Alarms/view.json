@@ -1,0 +1,144 @@
+{
+  "custom": {},
+  "params": {},
+  "propConfig": {
+    "params.feature": {
+      "paramDirection": "input"
+    },
+    "params.key": {
+      "paramDirection": "input"
+    },
+    "params.tier1": {
+      "paramDirection": "input"
+    },
+    "params.tier2": {
+      "paramDirection": "input"
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "56px",
+          "shrink": 0
+        },
+        "props": {
+          "params": {
+            "icon": "alarm",
+            "text": "Alarms"
+          },
+          "path": "Page/Embedded/Title"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "AlarmStatusTable"
+        },
+        "position": {
+          "basis": "400px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.enableAcknowledge": {
+            "binding": {
+              "config": {
+                "expression": "isAuthorized(false, \"Authenticated/Roles/EMS Administrator\",\"Authenticated/Roles/EMS Engineering\", \"Authenticated/Roles/EMS Maintenance\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enableShelve": {
+            "binding": {
+              "config": {
+                "expression": "isAuthorized(false, \"Authenticated/Roles/EMS Administrator\",\"Authenticated/Roles/EMS Engineering\", \"Authenticated/Roles/EMS Maintenance\")"
+              },
+              "type": "expr"
+            }
+          },
+          "props.enableUnshelve": {
+            "binding": {
+              "config": {
+                "expression": "isAuthorized(false, \"Authenticated/Roles/EMS Administrator\",\"Authenticated/Roles/EMS Engineering\", \"Authenticated/Roles/EMS Maintenance\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "columns": {
+            "active": {
+              "Area": {
+                "enabled": true,
+                "order": 1,
+                "sort": "none",
+                "strictWidth": false,
+                "width": ""
+              }
+            }
+          },
+          "rowStyles": {
+            "activeAcked": {
+              "priorities": {
+                "high": {
+                  "classes": "Alarm_Messages/Static_High_ActAck"
+                },
+                "low": {
+                  "classes": "Alarm_Messages/Static_Low_ActAck"
+                }
+              }
+            },
+            "activeUnacked": {
+              "priorities": {
+                "high": {
+                  "classes": "Alarm_Messages/Blinking_High__ActUnack"
+                },
+                "low": {
+                  "classes": "Alarm_Messages/Blinking_Low__ActUnack"
+                }
+              }
+            },
+            "clearUnacked": {
+              "priorities": {
+                "high": {
+                  "classes": "Alarm_Messages/Static_High_ClrUnack"
+                },
+                "low": {
+                  "classes": "Alarm_Messages/Static_Low_ClrUnack"
+                }
+              }
+            }
+          },
+          "style": {
+            "classes": "Page/Alarm/Alarm"
+          }
+        },
+        "type": "ia.display.alarmstatustable"
+      },
+      {
+        "meta": {
+          "name": "AlarmJournalTable"
+        },
+        "position": {
+          "basis": "400px"
+        },
+        "type": "ia.display.alarmjournaltable"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-start",
+      "direction": "column",
+      "style": {
+        "classes": "Page/Alarm/Page Page/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

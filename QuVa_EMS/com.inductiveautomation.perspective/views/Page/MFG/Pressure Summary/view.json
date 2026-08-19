@@ -1,0 +1,636 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 968,
+      "width": 1700
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Pressure Table"
+            },
+            "position": {
+              "basis": "475px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data[0].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM132_RM146_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[10].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM145_RM146_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[11].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM146_RM147_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[12].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM146_RM152_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[13].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM148_RM129_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[14].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM152_RM129_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[1].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM141_RM139_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[2].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM141_RM148_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[3].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM142_RM127_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[4].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM142_RM141_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[5].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM143_RM128_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[6].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM143_RM141_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[7].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM144_RM127_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[8].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM144_RM146_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[9].Pressure": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[EMSGRV02]RM PI Diffs/RM145_RM128_PDT_01/Value"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Sensor",
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "roomName",
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Room Name(s)"
+                  },
+                  "justify": "auto",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Pressure",
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Pressure (IWC)"
+                  },
+                  "justify": "auto",
+                  "number": "value",
+                  "numberFormat": "0,0.000",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                }
+              ],
+              "data": [
+                {
+                  "Sensor": {
+                    "value": "RM132_RM146_PDT_01"
+                  },
+                  "roomName": "ISO-8 Kitting / ISO-8 Supply Corridor"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM141_RM139_PDT_01"
+                  },
+                  "roomName": "CNC Return Corridor / MAL Out"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM141_RM148_PDT_01"
+                  },
+                  "roomName": "CNC Return Corridor / CNC PAL Out"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM142_RM127_PDT_01"
+                  },
+                  "roomName": "PAL Out / MFG Suite 2"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM142_RM141_PDT_01"
+                  },
+                  "roomName": "PAL Out / CNC Return Corridor"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM143_RM128_PDT_01"
+                  },
+                  "roomName": "PAL Out / MFG Suite 1"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM143_RM141_PDT_01"
+                  },
+                  "roomName": "PAL Out / CNC Return Corridor"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM144_RM127_PDT_01"
+                  },
+                  "roomName": "PAL In / MFG Suite 2"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM144_RM146_PDT_01"
+                  },
+                  "roomName": "PAL IN / ISO-8 Supply Corridor"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM145_RM128_PDT_01"
+                  },
+                  "roomName": "PAL In / MFG Suite 1"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM145_RM146_PDT_01"
+                  },
+                  "roomName": "PAL In / ISO-8 Supply Corridor"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM146_RM147_PDT_01"
+                  },
+                  "roomName": "ISO-8 Supply Corridor / MAL In"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM146_RM152_PDT_01"
+                  },
+                  "roomName": "ISO-8 Supply Corridor / PAL In"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM148_RM129_PDT_01"
+                  },
+                  "roomName": "CNC PAL Out / Unisex Locker Room"
+                },
+                {
+                  "Sensor": {
+                    "value": "RM152_RM129_PDT_01"
+                  },
+                  "roomName": "PAL In / Unisex Locker Room"
+                }
+              ]
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "SensorTables"
+        },
+        "position": {
+          "height": 0.5176,
+          "width": 0.9582,
+          "x": 0.0206,
+          "y": 0.0596
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Label",
+          "tooltip": {
+            "location": "center-left"
+          }
+        },
+        "position": {
+          "height": 0.0331,
+          "width": 0.3553,
+          "x": 0.349,
+          "y": 0.0142
+        },
+        "props": {
+          "style": {
+            "classes": "Title/Text"
+          },
+          "text": "Manufacturing Pressure Differential Monitoring Summary",
+          "textStyle": {
+            "classes": "Title/SummaryTitle",
+            "color": "#FFFFFF",
+            "whiteSpace": "nowrap"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "AlarmStatusTable"
+            },
+            "position": {
+              "basis": "800px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.enableAcknowledge": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/EMS Administrator\",\"Authenticated/Roles/EMS Engineering\", \"Authenticated/Roles/EMS Maintenance\", \"Authenticated/Roles/EMS Supervisor\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableShelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/EMS Administrator\",\"Authenticated/Roles/EMS Engineering\", \"Authenticated/Roles/EMS Maintenance\", \"Authenticated/Roles/EMS Supervisor\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableUnshelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/EMS Administrator\",\"Authenticated/Roles/EMS Engineering\", \"Authenticated/Roles/EMS Maintenance\", \"Authenticated/Roles/EMS Supervisor\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "rowStyles": {
+                "activeAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ActAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ActAck"
+                    }
+                  }
+                },
+                "activeUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Blinking_High__ActUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Blinking_Low__ActUnack"
+                    }
+                  }
+                },
+                "clearAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrAck"
+                    }
+                  }
+                },
+                "clearUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrUnack"
+                    }
+                  }
+                }
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": [
+                {
+                  "enabled": true,
+                  "name": "filterAlarm",
+                  "script": "\tPaths \u003d [\"RM PI Diffs\"]\n\t\n\tdisplay \u003d str(alarmEvent.get(\u0027source\u0027))\n\t\t\n\talarmResult \u003d False\n\t\n\n\tfor i in Paths:\n\t\tif display.find(i) !\u003d -1:\n\t\t\talarmResult \u003d True\n\t\t\t\t\n\treturn alarmResult\n\t\n\t"
+                },
+                {
+                  "enabled": false,
+                  "name": "filterShelvedAlarm",
+                  "script": null
+                }
+              ],
+              "messageHandlers": []
+            },
+            "type": "ia.display.alarmstatustable"
+          }
+        ],
+        "meta": {
+          "name": "AlarmFlex"
+        },
+        "position": {
+          "height": 0.3843,
+          "width": 0.9594,
+          "x": 0.0209,
+          "y": 0.5999
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "classes": "Header/Header_1"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 703,
+      "width": 1589
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "PowerChart"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "config": {
+            "endDate": {
+              "$": [
+                "ts",
+                0,
+                1784801127316
+              ],
+              "$ts": 1784735940000
+            },
+            "measureOfTime": "years",
+            "mode": "historical",
+            "rangeSelectorPen": "histprov:sqldb_quv_bnb_eus_01_prod_01:/drv:jsoquvbmbsrv01:jsoquvbmbsrv01:/tag:dp/b2_1316_1306_dp_01/alarm limits/lolo_alm_limit",
+            "startDate": {
+              "$": [
+                "ts",
+                0,
+                1784801127315
+              ],
+              "$ts": 1784734740000
+            },
+            "unitOfTime": 1,
+            "visibility": {
+              "showTagBrowser": true
+            }
+          },
+          "interaction": {
+            "chartZoomLevel": 1,
+            "mode": "xTrace",
+            "rangeZoomLevel": 1,
+            "xTrace": {
+              "values": [
+                {
+                  "$": [
+                    "ts",
+                    0,
+                    1779147828681
+                  ],
+                  "$ts": 1759356153527
+                },
+                {
+                  "$": [
+                    "ts",
+                    0,
+                    1779147828681
+                  ],
+                  "$ts": 1769462971648
+                }
+              ]
+            }
+          }
+        },
+        "type": "ia.chart.powerchart"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": 0.1255,
+      "y": -0.0074
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

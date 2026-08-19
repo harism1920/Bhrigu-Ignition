@@ -1,0 +1,26 @@
+{
+  "base": {
+    "animation": {
+      "duration": "1.5s",
+      "keyframes": {
+        "0%": {
+          "borderStyle": "none",
+          "borderTopLeftRadius": "10px",
+          "borderTopRightRadius": "10px",
+          "borderBottomLeftRadius": "10px",
+          "borderBottomRightRadius": "10px",
+          "boxShadow": "2px 2px 0px rgba(0,0,0,0.3)",
+          "color": "#B74907"
+        },
+        "100%": {
+          "backgroundColor": "#FF863D",
+          "borderStyle": "none",
+          "borderTopLeftRadius": "10px",
+          "borderTopRightRadius": "10px",
+          "borderBottomLeftRadius": "10px",
+          "borderBottomRightRadius": "10px"
+        }
+      }
+    }
+  }
+}

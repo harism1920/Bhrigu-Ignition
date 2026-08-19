@@ -1,0 +1,203 @@
+{
+  "custom": {
+    "OverlayPalette": "Primary"
+  },
+  "params": {
+    "Building": 1
+  },
+  "propConfig": {
+    "custom.OverlayPalette": {
+      "persistent": true
+    },
+    "params.Building": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 908,
+      "width": 1075
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "34px"
+        },
+        "propConfig": {
+          "props.params.ViewName": {
+            "binding": {
+              "config": {
+                "expression": "\"BUILDING \" + {view.params.Building} + \" Overview\""
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "path": "QuVa/Templates/EMS Header"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "AlarmStatusTable"
+            },
+            "position": {
+              "basis": "40%",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.enableAcknowledge": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_OPR\") \u003d True"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableShelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_OPR\") \u003d True"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableUnshelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_OPR\") \u003d True"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "columns": {
+                "active": {
+                  "activeTime": {
+                    "sort": "ascending"
+                  },
+                  "source": {
+                    "enabled": false
+                  }
+                }
+              },
+              "enableDetails": false,
+              "filters": {
+                "active": {
+                  "conditions": {
+                    "provider": "JSOQUVBMBSRV01"
+                  }
+                }
+              },
+              "pager": {
+                "initialOption": 50
+              },
+              "refreshRate": 10000,
+              "rowStyles": {
+                "activeAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ActAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ActAck"
+                    }
+                  }
+                },
+                "activeUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Blinking_High__ActUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Blinking_Low__ActUnack"
+                    }
+                  }
+                },
+                "clearUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrUnack"
+                    }
+                  }
+                }
+              },
+              "style": {
+                "classes": "Page/Alarm/Alarm"
+              },
+              "toolbar": {
+                "enableShelvedTab": false
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": [
+                {
+                  "enabled": true,
+                  "name": "filterAlarm",
+                  "script": "\tdisplayPath \u003d str(alarmEvent.get(\u0027displayPath\u0027))\n\tsource \u003d str(alarmEvent.get(\u0027source\u0027))\n\n\tif \"INC/\" in displayPath or \"FRZ/\" in displayPath:\n\t\treturn False\n\telif \"B\" + str(self.view.params.Building) in source or \"BL_BLDG\" + str(self.view.params.Building) in source:\n\t\treturn True\n\telse:\n\t\treturn False\n\n#\tif \"B\" + str(self.view.params.Building) in str(alarmEvent.get(\u0027source\u0027)) or \"BL_BLDG\" + str(self.view.params.Building) in str(alarmEvent.get(\u0027source\u0027)):\n#\t\treturn True\n#\telse:\n#\t\treturn False\n  \n    #logger \u003d system.util.getLogger(\"AlarmSource\")\n    #logger.info(str(alarmEvent.get(\"Device\")))\n    #Device \u003d alarmEvent.get(\"Device\") \n    #if not Device: \n\t#\treturn False \n    #if str(Device).strip().lower() in (\"quva_b1_ems_1\", \"quva_b1_ems_2\"): \n\t#\treturn True \n    #else: return False"
+                },
+                {
+                  "enabled": false,
+                  "name": "filterShelvedAlarm",
+                  "script": null
+                }
+              ],
+              "messageHandlers": []
+            },
+            "type": "ia.display.alarmstatustable"
+          },
+          {
+            "meta": {
+              "name": "Floorplan"
+            },
+            "position": {
+              "align": "auto",
+              "basis": "60%",
+              "grow": 3
+            },
+            "propConfig": {
+              "props.path": {
+                "binding": {
+                  "config": {
+                    "expression": "\"QuVa/BMB/EMS/Building \" + {view.params.Building} + \" Overview Floorplan\""
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

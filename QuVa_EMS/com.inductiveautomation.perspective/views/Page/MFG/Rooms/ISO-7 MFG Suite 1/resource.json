@@ -1,0 +1,17 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "view.json",
+    "thumbnail.png"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "James Wu",
+      "timestamp": "2023-01-10T17:19:48Z"
+    },
+    "lastModificationSignature": "6fa325102773b2533adfe0b1783c03dc9b2712dd240c572acf4fd780d04e2d41"
+  }
+}

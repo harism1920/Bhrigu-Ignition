@@ -1,0 +1,2219 @@
+{
+  "custom": {
+    "ShowReport": false,
+    "instCounts": {}
+  },
+  "params": {
+    "endDate": {
+      "$": [
+        "ts",
+        192,
+        1719614833363
+      ],
+      "$ts": 1719532800000
+    },
+    "startDate": {
+      "$": [
+        "ts",
+        192,
+        1719614843330
+      ],
+      "$ts": 1719446400000
+    }
+  },
+  "propConfig": {
+    "custom.ShowReport": {
+      "persistent": true
+    },
+    "custom.instCounts": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 645,
+      "width": 740
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Text Search"
+            },
+            "position": {
+              "basis": "60px"
+            },
+            "props": {
+              "style": {
+                "margin": 10
+              },
+              "text": "Search",
+              "textStyle": {
+                "classes": "Text/TinyText",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "TextField_Search"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "placeholder": "Enter search word",
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText",
+                "margin": 10
+              }
+            },
+            "type": "ia.input.text-field"
+          },
+          {
+            "meta": {
+              "name": "Site"
+            },
+            "position": {
+              "basis": "60px",
+              "grow": ""
+            },
+            "props": {
+              "style": {
+                "margin": "",
+                "marginRight": ""
+              },
+              "text": "Site",
+              "textStyle": {
+                "classes": "Text/TinyText",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_Site"
+            },
+            "position": {
+              "basis": "120px",
+              "grow": 1
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "Bloomsbury",
+                  "value": "JSOQUVBMBSRV01"
+                },
+                {
+                  "label": "Phoenix",
+                  "value": "ubuntu"
+                },
+                {
+                  "label": "Sugarland",
+                  "value": "jso-quv-sl-ems-edge"
+                }
+              ],
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText",
+                "margin": 10
+              },
+              "value": "ubuntu"
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "Instrument"
+            },
+            "position": {
+              "basis": "70px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "margin": 10,
+                "marginRight": 0
+              },
+              "text": "Instrument",
+              "textStyle": {
+                "classes": "Text/TinyText",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_Instrument"
+            },
+            "position": {
+              "basis": "80px",
+              "grow": 1
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "All",
+                  "value": ""
+                },
+                {
+                  "label": "Temp",
+                  "value": [
+                    "_T_",
+                    "TEMP"
+                  ]
+                },
+                {
+                  "label": "Humidity",
+                  "value": [
+                    "_H_",
+                    "HUM",
+                    "_RH"
+                  ],
+                  "value2": "HUM",
+                  "value3": "_RH"
+                },
+                {
+                  "label": "Pressure",
+                  "value": [
+                    "_DP_",
+                    "_DP"
+                  ]
+                }
+              ],
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText",
+                "margin": 10
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "Filters"
+        },
+        "position": {
+          "basis": "15%",
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "availableTags"
+            },
+            "position": {
+              "basis": "375px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "instrument": "{.../Filters/Dropdown_Instrument.props.value}",
+                      "refresh": "now(5000)",
+                      "site": "{.../Filters/Dropdown_Site.props.value}",
+                      "text": "{.../Filters/TextField_Search.props.text}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif not value[\"text\"]:\n\t\treturn historyTrendReport_Functions.getAvailableTags([None,value[\"instrument\"], value[\"site\"]])\n\telse:\n\t\treturn historyTrendReport_Functions.getAvailableTags([value[\"text\"],value[\"instrument\"], value[\"site\"]])",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "tagName",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Available Tags"
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "tagPath",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "deviceType",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 135
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "inst",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                }
+              ],
+              "emptyMessage": {
+                "noData": {
+                  "text": "No Tags Found"
+                }
+              },
+              "pager": {
+                "bottom": false
+              },
+              "selection": {
+                "mode": "multiple interval"
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 1
+              }
+            },
+            "type": "ia.display.table"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tdata_to_add \u003d self.parent.parent.getChild(\"availableTags\").props.selection.data\n\tselectedTags \u003d [row[\"tagName\"] for row in data_to_add]\n\tdata_existing \u003d self.parent.parent.getChild(\"selectedTags\").props.data\n\texistingTags \u003d [row[\"tagName\"] for row in system.dataset.toPyDataSet(data_existing)]\n\ttags_to_add \u003d [tag for tag in selectedTags if tag not in existingTags]\n\tnewRows \u003d [[row[\"tagName\"], row[\"tagPath\"], row[\"deviceType\"], row[\"inst\"] ]for row in data_to_add if str(row[\"tagName\"]) in tags_to_add]\n\t\n\tself.parent.parent.getChild(\"selectedTags\").props.data \u003d system.dataset.addRows(data_existing, newRows)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "add"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "props": {
+                  "path": "material/chevron_right"
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tdataset\u003d self.parent.parent.getChild(\"selectedTags\").props.data\n\tselection \u003d self.parent.parent.getChild(\"selectedTags\").props.selection.data\n\tselectedTags \u003d [item[\u0027tagName\u0027] for item in selection]\n\trows \u003d [i for i, row in enumerate(system.dataset.toPyDataSet(dataset)) if str(row[\u0027tagName\u0027]) in selectedTags]\n\n\tself.parent.parent.getChild(\"selectedTags\").props.data \u003d system.dataset.deleteRows(dataset, rows)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "remove"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "props": {
+                  "path": "material/chevron_left"
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "buttons"
+            },
+            "position": {
+              "basis": "40px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "selectedTags"
+            },
+            "position": {
+              "basis": "375px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data": {
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tfrom collections import Counter\n\tdata \u003d system.dataset.toPyDataSet(self.props.data)\n\tinstCounts \u003d Counter(row[\"inst\"] for row in data)\n\tinstCountOverTen \u003d (inst for inst, count in instCounts.items() if count \u003e 10)\n\tif instCountOverTen:\n\t\tfor inst in instCountOverTen:\n\t\t\tif instCounts[inst] \u003e 10:\n\t\t\t\trowToRemove \u003d instCounts[inst] - 10\n\t\t\t\tidx \u003d [i for i, row in enumerate(data) if row[\"inst\"] \u003d\u003d inst][-rowToRemove:]\n\t\t\t\tdata \u003d system.dataset.deleteRows(data, idx)\n\t\t\t\tdata \u003d system.dataset.toPyDataSet(data)\n\n\tself.props.data \u003d data\n\tinstCounts \u003d Counter(row[\"inst\"] for row in data)\n\tself.view.custom.instCounts \u003d instCounts"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "tagName",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Selected Tags"
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "tagPath",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "deviceType",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 135
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "inst",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                }
+              ],
+              "data": {
+                "$": [
+                  "ds",
+                  192,
+                  1748554285894
+                ],
+                "$columns": [
+                  {
+                    "data": [],
+                    "name": "tagName",
+                    "type": "String"
+                  },
+                  {
+                    "data": [],
+                    "name": "tagPath",
+                    "type": "String"
+                  },
+                  {
+                    "data": [],
+                    "name": "deviceType",
+                    "type": "String"
+                  },
+                  {
+                    "data": [],
+                    "name": "inst",
+                    "type": "String"
+                  }
+                ]
+              },
+              "pager": {
+                "bottom": false
+              },
+              "selection": {
+                "mode": "multiple interval"
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 1
+              }
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "TagSelection"
+        },
+        "position": {
+          "basis": "80%",
+          "grow": 1
+        },
+        "props": {
+          "alignContent": "space-between",
+          "justify": "center",
+          "style": {
+            "marginLeft": 20,
+            "marginRight": 20
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Label_Message"
+        },
+        "position": {
+          "basis": "5%"
+        },
+        "props": {
+          "style": {
+            "classes": "Text/TinyText"
+          },
+          "text": "Up to 10 tags per instrument type. Excess selections will be truncated.",
+          "textStyle": {
+            "fontFamily": "Roboto",
+            "fontSize": 12,
+            "fontStyle": "italic",
+            "fontWeight": "normal",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_RangeType"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Range Type"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "RadioGroup"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "props": {
+              "index": 1,
+              "radios": [
+                {
+                  "selected": false,
+                  "text": "Most Recent",
+                  "value": 0
+                },
+                {
+                  "selected": true,
+                  "text": "Fixed Date",
+                  "value": 1
+                }
+              ],
+              "style": {
+                "classes": "Text/TeenyText",
+                "marginBottom": 10,
+                "marginTop": 10,
+                "paddingBottom": 5,
+                "paddingTop": 5
+              },
+              "value": 1
+            },
+            "type": "ia.input.radio-group"
+          }
+        ],
+        "meta": {
+          "name": "RangeType"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_Interval"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Last"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "NumericEntryField_TimeAmount"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.inputBounds.maximum": {
+                "binding": {
+                  "config": {
+                    "path": "../Dropdown_Range_Unit.props.value"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value \u003d\u003d \"days\":\n\t\treturn 31\n\telif value \u003d\u003d \"weeks\":\n\t\treturn 52\n\telse:\n\t\treturn 59",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "inputBounds": {
+                "minimum": 1
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText"
+              },
+              "value": 30
+            },
+            "type": "ia.input.numeric-entry-field"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_Range_Unit"
+            },
+            "position": {
+              "basis": "110px"
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "minutes",
+                  "value": "minutes"
+                },
+                {
+                  "label": "hours",
+                  "value": "hours"
+                },
+                {
+                  "label": "days",
+                  "value": "days"
+                },
+                {
+                  "label": "weeks",
+                  "value": "weeks"
+                }
+              ],
+              "placeholder": {
+                "text": ""
+              },
+              "search": {
+                "enabled": false
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText",
+                "margin": 10,
+                "marginBottom": 15,
+                "marginTop": 15
+              },
+              "value": "minutes"
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "MostRecent"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{../RangeType/RadioGroup.props.value}\u003d0"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "center",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_Temp"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TeenyText"
+              },
+              "text": "Temp",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_Count_Temp"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.instCounts"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn str(value.get(\"Temp\",0)) + \"/10\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderColor": "#AAAAAA",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "borderWidth": 1,
+                "marginBottom": 5,
+                "marginTop": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5
+              },
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "spacer"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_Hum"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TeenyText"
+              },
+              "text": "Hum",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_Count_Hum"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.instCounts"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn str(value.get(\"Hum\",0)) + \"/10\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderColor": "#AAAAAA",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "borderWidth": 1,
+                "marginBottom": 5,
+                "marginTop": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5
+              },
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "spacer_0"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_PDT"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TeenyText"
+              },
+              "text": "DP",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_Count_PDT"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.instCounts"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn str(value.get(\"DP\",0)) + \"/10\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderColor": "#AAAAAA",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "borderWidth": 1,
+                "marginBottom": 5,
+                "marginTop": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5
+              },
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "spacer_1"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Counts"
+        },
+        "position": {
+          "basis": "8%",
+          "grow": 1
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "marginLeft": 25,
+            "marginRight": 25,
+            "paddingLeft": 25,
+            "paddingRight": 25
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "StartDate"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Start Date"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.params.startDate \u003d self.props.value"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "DateTimeInput_StartDate"
+            },
+            "position": {
+              "basis": "235px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "expression": "dateArithmetic(now(600000), -8, \"hours\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "dismissOnSelect": false,
+              "format": "YYYY-MM-DD HH:mm:ss",
+              "formattedValue": "2026-06-16 14:51:30",
+              "inputProps": {
+                "style": {
+                  "borderRadius": 5,
+                  "fontSize": 20,
+                  "textAlign": "start"
+                }
+              },
+              "placeholder": "",
+              "style": {
+                "classes": "Text/TinyText"
+              }
+            },
+            "type": "ia.input.date-time-input"
+          },
+          {
+            "meta": {
+              "name": "spacer"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/SmallText",
+                "marginLeft": 25,
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "EndDate"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 25,
+                "textAlign": "left"
+              },
+              "text": "End Date"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.params.endDate \u003d self.props.value"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "DateTimeInput_EndDate"
+            },
+            "position": {
+              "basis": "232px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.value": {
+                "binding": {
+                  "config": {
+                    "expression": "now(600000)"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "dismissOnSelect": false,
+              "format": "YYYY-MM-DD HH:mm:ss",
+              "formattedValue": "2026-06-16 22:51:30",
+              "inputProps": {
+                "style": {
+                  "borderRadius": 5,
+                  "fontSize": 20,
+                  "textAlign": "start"
+                }
+              },
+              "placeholder": "",
+              "style": {
+                "classes": "Text/TinyText",
+                "marginRight": 25
+              }
+            },
+            "type": "ia.input.date-time-input"
+          }
+        ],
+        "meta": {
+          "name": "TimeFrame"
+        },
+        "position": {
+          "basis": "10%",
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{../RangeType/RadioGroup.props.value}"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_Interval"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Interval"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "NumericEntryField_Interval"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "inputBounds": {
+                "maximum": 59,
+                "minimum": 1
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText"
+              },
+              "value": 30
+            },
+            "type": "ia.input.numeric-entry-field"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_Interval_Unit"
+            },
+            "position": {
+              "basis": "80px"
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "sec",
+                  "value": "sec"
+                },
+                {
+                  "label": "min",
+                  "value": "min"
+                }
+              ],
+              "placeholder": {
+                "text": ""
+              },
+              "search": {
+                "enabled": false
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText",
+                "margin": 10,
+                "marginBottom": 15,
+                "marginTop": 15
+              },
+              "value": "sec"
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "Interval"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "props": {
+          "alignContent": "center",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Quality_flag label"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Quality Flag"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "bq_switch"
+            },
+            "position": {
+              "basis": "520px"
+            },
+            "props": {
+              "label": {
+                "text": "Select to show bad quality point"
+              }
+            },
+            "type": "ia.input.toggle-switch"
+          }
+        ],
+        "meta": {
+          "name": "Quality_flag"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "props": {
+          "alignContent": "center",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "StartDate"
+            },
+            "position": {
+              "basis": "95px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "E-Mail"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Checkbox"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/SmallText"
+              },
+              "text": "",
+              "textPosition": "left"
+            },
+            "type": "ia.input.checkbox"
+          },
+          {
+            "meta": {
+              "name": "Dropdown"
+            },
+            "position": {
+              "basis": "256px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{../Checkbox.props.selected}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "multiSelect": true,
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "marginLeft": 10
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "Label_Duration"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "now(500)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\trangeType \u003d self.parent.parent.getChild(\"RangeType\").getChild(\"RadioGroup\").props.value\n\tif rangeType \u003d\u003d 0:\n\t\ttimeAmount \u003d self.parent.parent.getChild(\"MostRecent\").getChild(\"NumericEntryField_TimeAmount\").props.value\n\t\ttimeUnit \u003d self.parent.parent.getChild(\"MostRecent\").getChild(\"Dropdown_Range_Unit\").props.value\n\t\tstartDate, endDate \u003d utilFunctions.calcReportDates(timeAmount, timeUnit)\n\telse:\n\t\tstartDate \u003d self.parent.parent.getChild(\"TimeFrame\").getChild(\"DateTimeInput_StartDate\").props.value\n\t\tendDate \u003d self.parent.parent.getChild(\"TimeFrame\").getChild(\"DateTimeInput_EndDate\").props.value\n\t\t\n\tseconds \u003d system.date.secondsBetween(startDate, endDate)\n\treturn \"Report Span: \" + utilFunctions.convert_seconds(seconds) + \" (hh:mm:ss)\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginRight": 10,
+                "textAlign": "left"
+              },
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "textAlign": "right"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Email",
+          "visible": false
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tselectedTags \u003d self.parent.parent.getChild(\"TagSelection\").getChild(\"selectedTags\").props.data\n\treportName \u003d \"Test/Historical Trends Report ReportingDB\"\n\tself.view.custom.ShowReport \u003d True\n\trangeType \u003d self.parent.parent.getChild(\"RangeType\").getChild(\"RadioGroup\").props.value\n\t#timeZone \u003d self.session.props.timeZoneId\n\tbq_flag \u003d self.parent.parent.getChild(\"Quality_flag\").getChild(\"bq_switch\").props.selected\n\tif rangeType \u003d\u003d 0:\n\t\ttimeAmount \u003d self.parent.parent.getChild(\"MostRecent\").getChild(\"NumericEntryField_TimeAmount\").props.value\n\t\ttimeUnit \u003d self.parent.parent.getChild(\"MostRecent\").getChild(\"Dropdown_Range_Unit\").props.value\n\t\tstartDate, endDate \u003d utilFunctions.calcReportDates(timeAmount, timeUnit)\n\telse:\n\t\tstartDate \u003d self.parent.parent.getChild(\"TimeFrame\").getChild(\"DateTimeInput_StartDate\").props.value\n\t\tendDate \u003d self.parent.parent.getChild(\"TimeFrame\").getChild(\"DateTimeInput_EndDate\").props.value\n\t\t\n\tinterval \u003d self.parent.parent.getChild(\"Interval\").getChild(\"NumericEntryField_Interval\").props.value\n\tinterval_unit \u003d self.parent.parent.getChild(\"Interval\").getChild(\"Dropdown_Interval_Unit\").props.value\n\n\tpayload \u003d {\n\t\t\t\t\t\"selectedTags\" : selectedTags,\n\t\t\t\t\t\"reportName\" : reportName,\n\t\t\t\t\t\"StartDate\" : startDate,\n\t\t\t\t\t\"EndDate\" : endDate,\n\t\t\t\t\t\"interval\" : interval,\n\t\t\t\t\t\"interval_unit\" : interval_unit,\n\t\t\t\t\t\"QualityFlag\": bq_flag\n\t\t\t\t\t#\"timeZoneId\" : timeZone\n\t\t\t\t}\n\n\tsystem.perspective.sendMessage(\"historicalTrend\", payload)\n\t#email_selected \u003d self.parent.parent.getChild(\"EMail\").getChild(\"Checkbox\").props.selected\n\t#if email_selected:\n\t#\tpayload[\"userName\"] \u003d self.session.props.auth.user.userName\n\t#\tpayload[\"TimeZoneId\"] \u003d self.session.props.timeZoneId\n\t#\temails \u003d self.parent.parent.getChild(\"EMail\").getChild(\"Dropdown\").props.value\n\t#\temail_smtpServerName \u003d \"TBD\"\n\t#\temail_from \u003d \"TBD\"\n\t#\temail_subject \u003d \"TBD\"\n\t#\tactionSettings \u003d {\"to\":emails, \"smtpServerName\":email_smtpServerName, \"from\":email_from, \"subject\":email_subject}\n\n\t\t# Executes and distributes the report to an email address.\n\t#\tsystem.report.executeAndDistribute(path \u003d reportName, project \u003d \"ImmPACT\", action \u003d \"email\", parameters \u003d payload, actionSettings \u003d actionSettings)"
+                  },
+                  "permissions": {
+                    "securityLevels": [],
+                    "type": "AnyOf"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Generate"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "authenticated": "{session.props.auth.authenticated}",
+                      "selectedTags": "{.../TagSelection/selectedTags.props.data}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn  value[\"authenticated\"] and value[\"selectedTags\"].getRowCount() \u003e 0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "fontWeight": "500",
+                "margin": 5
+              },
+              "text": "Generate"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "Execution"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "props": {
+          "alignContent": "space-between",
+          "justify": "center",
+          "style": {
+            "marginBottom": 5,
+            "marginTop": 5,
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

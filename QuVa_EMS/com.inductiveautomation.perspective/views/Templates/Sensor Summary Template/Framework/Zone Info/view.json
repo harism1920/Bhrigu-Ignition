@@ -1,0 +1,510 @@
+{
+  "custom": {
+    "Units": "°C",
+    "batteryTag": 100,
+    "formatString": "#,##0.0",
+    "isWireless": true,
+    "signalTag": 90
+  },
+  "params": {
+    "tagFolder": "RM TEMP",
+    "tagName": "SL_WAP_130_AMB_TEMP02",
+    "tagProvider": "jso-quv-sl-ems-edge-01"
+  },
+  "propConfig": {
+    "custom.Units": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider}",
+            "2": "{view.params.tagFolder} + \u0027/\u0027",
+            "3": "{view.params.tagName}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value.EngUnit"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.batteryTag": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider}",
+            "2": "{view.params.tagFolder}",
+            "3": "{view.params.tagName}"
+          },
+          "tagPath": "[{1}]{2}/{3}/BatteryLevel"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.formatString": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider}",
+            "2": "{view.params.tagFolder} + \u0027/\u0027",
+            "3": "{view.params.tagName}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value.FormatString"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.isWireless": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider}",
+            "2": "{view.params.tagFolder}",
+            "3": "{view.params.tagName}"
+          },
+          "tagPath": "[{1}]{2}/{3}/BatteryLevel"
+        },
+        "transforms": [
+          {
+            "expression": "!isBadorError({value})",
+            "type": "expression"
+          }
+        ],
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.signalTag": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider}",
+            "2": "{view.params.tagFolder}",
+            "3": "{view.params.tagName}"
+          },
+          "tagPath": "[{1}]{2}/{3}/SignalStrength"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.tagFolder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 92,
+      "width": 476
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Sensor Name"
+            },
+            "position": {
+              "grow": 1,
+              "shrink": 2
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.tagName"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn value.replace(\u0027_\u0027,\u0027-\u0027)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "13px",
+                "fontWeight": "bold",
+                "overflow": "visible",
+                "whiteSpace": "normal"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Value"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "publishInitial": true,
+                    "references": {
+                      "sensorType": "{view.params.tagFolder}",
+                      "tagName": "{view.params.tagName}",
+                      "tagProvider": "{view.params.tagProvider}"
+                    },
+                    "tagPath": "[{tagProvider}]{sensorType}/{tagName}/Present_Value"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "numberFormat({value},{view.custom.formatString}) + \" \" + {view.custom.Units}\r\n",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "13px",
+                "fontWeight": "bolder",
+                "marginLeft": "5px",
+                "overflow": "visible",
+                "textAlign": "right",
+                "whiteSpace": "nowrap"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Name And Temp"
+        },
+        "position": {
+          "basis": "25px"
+        },
+        "props": {
+          "alignItems": "center",
+          "style": {
+            "overflow": "visible",
+            "paddingLeft": 10,
+            "paddingRight": 10
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "pin"
+            },
+            "position": {
+              "basis": "20px"
+            },
+            "props": {
+              "path": "material/room"
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Area"
+            },
+            "position": {
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "sensorType": "{view.params.tagFolder}",
+                      "tagName": "{view.params.tagName}",
+                      "tagProvider": "{view.params.tagProvider}"
+                    },
+                    "tagPath": "[{tagProvider}]{sensorType}/{tagName}/Parameters.Area"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "fontSize": "11px",
+                "marginLeft": "5px"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "alarm"
+            },
+            "position": {
+              "basis": "20px",
+              "display": false
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagProvider}",
+                      "2": "{view.params.tagFolder}",
+                      "3": "{view.params.tagName}"
+                    },
+                    "tagPath": "[{1}]{2}/{3}/Present_Value.AlarmEvalEnabled"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "!{value}",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "tag"
+                },
+                "persistent": true
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "cx": 30,
+                  "cy": 30,
+                  "fill": {
+                    "opacity": 1,
+                    "paint": "#800000"
+                  },
+                  "id": "path4-0",
+                  "name": "path4-0",
+                  "r": 25,
+                  "stroke": {
+                    "miterlimit": "",
+                    "opacity": "0.0160643",
+                    "paint": "#800000",
+                    "width": "0.0529134"
+                  },
+                  "type": "circle"
+                },
+                {
+                  "d": "M 15.254 43.009 L 15.254 39.126 L 19.292 39.126 L 19.292 25.532 C 19.292 24.468 19.437 23.414 19.722 22.378 C 20.009 21.343 20.438 20.355 21.009 19.418 L 24.042 22.329 C 23.806 22.848 23.628 23.372 23.509 23.909 C 23.391 24.442 23.335 24.983 23.335 25.532 L 23.335 39.126 L 35.858 39.126 L 10 14.271 L 12.828 11.552 L 50 47.283 L 47.172 50 L 39.797 43.009 L 15.254 43.009 Z M 43.534 35.534 L 39.494 31.651 L 39.494 25.532 C 39.494 23.398 38.705 21.571 37.122 20.049 C 35.537 18.528 33.637 17.766 31.412 17.766 C 30.538 17.766 29.697 17.897 28.889 18.154 C 28.083 18.415 27.34 18.802 26.666 19.323 L 23.738 16.505 C 24.409 15.986 25.135 15.535 25.909 15.145 C 26.683 14.758 27.509 14.466 28.385 14.271 L 28.385 12.914 C 28.385 12.103 28.678 11.415 29.268 10.849 C 29.857 10.283 30.572 10 31.412 10 C 32.257 10 32.972 10.283 33.562 10.849 C 34.149 11.415 34.445 12.103 34.445 12.914 L 34.445 14.271 C 37.138 14.918 39.326 16.285 41.011 18.374 C 42.694 20.463 43.534 22.848 43.534 25.532 L 43.534 35.534 Z M 29.595 33.108 Z M 31.412 48.835 C 30.303 48.835 29.352 48.454 28.563 47.695 C 27.769 46.934 27.374 46.02 27.374 44.949 L 35.455 44.949 C 35.455 46.02 35.057 46.934 34.268 47.695 C 33.477 48.454 32.526 48.835 31.412 48.835 Z M 33.082 25.488 Z\n",
+                  "fill": {
+                    "opacity": 1,
+                    "paint": "#FFFFFF"
+                  },
+                  "id": "path1-9-2",
+                  "name": "path1-9-2",
+                  "stroke": {
+                    "width": 0.0237181
+                  },
+                  "type": "path"
+                }
+              ],
+              "fill": {
+                "paint": ""
+              },
+              "viewBox": "0 0 60 60"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "signal"
+            },
+            "position": {
+              "basis": "20px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.isWireless"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "sensorStatus": "!isBadOrError({.../Name And Temp/Value.props.text})\r",
+                      "wirelessStatus": "!isBadOrError({view.custom.signalTag})"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif self.view.custom.signalTag \u003e\u003d 90 and value.wirelessStatus\u003d\u003d1:\n\t\treturn \"/system/images/sensor icons/signal_cellular_4_bar_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\"\n\telif self.view.custom.signalTag \u003e\u003d75 and value.wirelessStatus\u003d\u003d1:\n\t\treturn \"/system/images/sensor icons/signal_cellular_3_bar_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\"\n\telif self.view.custom.signalTag \u003e\u003d50 and value.wirelessStatus\u003d\u003d1:\n\t\treturn \"/system/images/sensor icons/signal_cellular_2_bar_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\"\n\telif self.view.custom.signalTag \u003e\u003d25 and value.wirelessStatus\u003d\u003d1:\n\t\treturn \"/system/images/sensor icons/signal_cellular_1_bar_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\"\n\telif self.view.custom.signalTag \u003e0 and value.wirelessStatus\u003d\u003d1:\n\t\treturn \"/system/images/sensor icons/signal_cellular_0_bar_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\"\n\telif self.view.custom.signalTag \u003d\u003d 0 and value.wirelessStatus\u003d\u003d1:\n\t\treturn \"/system/images/sensor icons/signal_cellular_nodata_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\"\n\telif self.view.custom.signalTag is None and value.wirelessStatus\u003d\u003d1:\n\t\treturn \"/system/images/sensor icons/signal_cellular_connected_no_internet_0_bar_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\"\n\t\n\telif value.wirelessStatus\u003d\u003d0 and value.sensorStatus \u003d\u003d 1:\n\t\treturn \"/system/images/sensor icons/sync_alt_FILL0_wght400_GRAD0_opsz24.svg\"\n\telif value.wirelessStatus\u003d\u003d0 and value.sensorStatus \u003d\u003d 0:\n\t\treturn \"/system/images/sensor icons/warning_FILL0_wght400_GRAD0_opsz24.svg\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "fit": {
+                "mode": "contain"
+              }
+            },
+            "type": "ia.display.image"
+          },
+          {
+            "meta": {
+              "name": "battery"
+            },
+            "position": {
+              "basis": "20px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.isWireless"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.source": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "tagFolder": "{view.params.tagFolder}",
+                      "tagName": "{view.params.tagName}",
+                      "tagProvider": "{view.params.tagProvider}"
+                    },
+                    "tagPath": "[{tagProvider}]{tagFolder}/{tagName}/BatteryLevel"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tvalue \u003d int(value)\n\t\n\tif value is None:\n\t\treturn \u0027/system/images/sensor icons/battery_unknown_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\u0027\n\tif value \u003e\u003d 86: #battery life data comes in as a voltage and needs to be scaled. \n\t\treturn \u0027/system/images/sensor icons/battery_full_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\u0027\n\telif value \u003e\u003d83:\n\t\treturn \u0027/system/images/sensor icons/battery_5_bar_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\u0027\n\telif value \u003e\u003d77:\n\t\treturn \u0027/system/images/sensor icons/battery_4_bar_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\u0027\n\telif value \u003e\u003d75:\n\t\treturn \u0027/system/images/sensor icons/battery_3_bar_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\u0027\n\telif value \u003e\u003d41:\n\t\treturn \u0027/system/images/sensor icons/battery_2_bar_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\u0027\n\telif value \u003c\u003d20:\n\t\treturn \u0027/system/images/sensor icons/battery_error_FILL0_wght400_GRAD0_opsz24_INVERTED.svg\u0027\n\telif value \u003c\u003d40:\n\t\treturn \u0027/system/images/sensor icons/battery_alert_FILL0_wght400_GRAD0_opsz24.svg\u0027",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "fit": {
+                "mode": "contain"
+              },
+              "tint": {
+                "color": "#808080"
+              }
+            },
+            "type": "ia.display.image"
+          }
+        ],
+        "meta": {
+          "name": "Location and Status"
+        },
+        "position": {
+          "basis": "44px"
+        },
+        "props": {
+          "style": {
+            "overflow": "hidden",
+            "paddingLeft": 10,
+            "paddingRight": 10
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "events": {
+      "dom": {
+        "onClick": {
+          "config": {
+            "script": "\t\u0027\u0027\u0027\n\t\tPurpose: Open a popup faceplate for the selected tag(s). If multiple tags are included in the template, then the faceplate will include all tags.\n\t\u0027\u0027\u0027\n\ttag \u003d [self.view.params.tagName]\n\tprovider \u003d [self.view.params.tagProvider]\n\tfolder \u003d [self.view.params.tagFolder]\n\t\n\tsystem.perspective.openPopup(self.view.params.tagName, \"Templates/AIA_Template/AIA_Faceplate\",\n\t\tparams\u003d {\"tagName\": tag , \"tagProvider\": provider, \"tagFolder\": folder},\n\t\ttitle\u003dself.view.params.tagName, showCloseIcon\u003dTrue, draggable\u003dTrue, resizable\u003dTrue)"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "props.style.backgroundColor": {
+        "binding": {
+          "config": {
+            "fallbackDelay": 2.5,
+            "mode": "indirect",
+            "references": {
+              "tagFolder": "{view.params.tagFolder}",
+              "tagName": "{view.params.tagName}",
+              "tagProvider": "{view.params.tagProvider}"
+            },
+            "tagPath": "[{tagProvider}]{tagFolder}/{tagName}/Status"
+          },
+          "transforms": [
+            {
+              "fallback": "#000000",
+              "inputType": "scalar",
+              "mappings": [
+                {
+                  "input": 1,
+                  "output": "#ACAC00"
+                },
+                {
+                  "input": 2,
+                  "output": "#D90000"
+                }
+              ],
+              "outputType": "color",
+              "type": "map"
+            }
+          ],
+          "type": "tag"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "justify": "space-evenly",
+      "style": {
+        "borderBottomLeftRadius": 10,
+        "borderBottomRightRadius": 10,
+        "borderTopLeftRadius": 10,
+        "borderTopRightRadius": 10,
+        "classes": "Hover_opacity",
+        "color": "--neutral-10",
+        "fontFamily": "sans-serif",
+        "overflow": "hidden",
+        "transition": "background-color 0.25s ease, opacity 0.15s linear"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

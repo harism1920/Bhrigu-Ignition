@@ -1,0 +1,163 @@
+{
+  "custom": {},
+  "params": {
+    "tagFolder": [
+      "value",
+      "value"
+    ],
+    "tagName": [
+      "value",
+      "value"
+    ],
+    "tagProvider": [
+      "value",
+      "value"
+    ]
+  },
+  "propConfig": {
+    "params.tagFolder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 400,
+      "width": 400
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": "40px",
+          "width": 400
+        },
+        "props": {
+          "style": {
+            "classes": "Background/Header"
+          },
+          "text": "Home",
+          "textStyle": {
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Carousel"
+        },
+        "position": {
+          "height": "calc(100% - 40px)",
+          "width": "100%",
+          "y": 40
+        },
+        "propConfig": {
+          "props.views[0].viewParams.tagFolder": {
+            "binding": {
+              "config": {
+                "path": "view.params.tagFolder"
+              },
+              "type": "property"
+            }
+          },
+          "props.views[0].viewParams.tagName": {
+            "binding": {
+              "config": {
+                "path": "view.params.tagName"
+              },
+              "type": "property"
+            }
+          },
+          "props.views[0].viewParams.tagProvider": {
+            "binding": {
+              "config": {
+                "path": "view.params.tagProvider"
+              },
+              "type": "property"
+            }
+          },
+          "props.views[1].viewParams.tagFolder": {
+            "binding": {
+              "config": {
+                "path": "view.params.tagFolder"
+              },
+              "type": "property"
+            }
+          },
+          "props.views[1].viewParams.tagName": {
+            "binding": {
+              "config": {
+                "path": "view.params.tagName"
+              },
+              "type": "property"
+            }
+          },
+          "props.views[1].viewParams.tagProvider": {
+            "binding": {
+              "config": {
+                "path": "view.params.tagProvider"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "appearance": {
+            "arrows": {
+              "enabled": false
+            },
+            "slidePadding": 0
+          },
+          "views": [
+            {
+              "alignItems": "flex-start",
+              "direction": "row",
+              "justify": "flex-start",
+              "viewParams": {},
+              "viewPath": "Templates/AIA_Template/Faceplate_Components/Faceplate_Pages/AI_Home_Page1"
+            },
+            {
+              "alignItems": "flex-start",
+              "direction": "row",
+              "justify": "flex-start",
+              "viewParams": {
+                "edgeGateway": [
+                  "value",
+                  "value"
+                ]
+              },
+              "viewPath": "Templates/AIA_Template/Faceplate_Components/Faceplate_Pages/AI_Home_Page2"
+            }
+          ]
+        },
+        "type": "ia.display.carousel"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": 0,
+      "y": 27.5
+    },
+    "props": {
+      "style": {
+        "classes": "Background/Background"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

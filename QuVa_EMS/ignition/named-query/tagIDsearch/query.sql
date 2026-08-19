@@ -1,0 +1,1 @@
+SELECT id FROM sqlth_te WHERE tagPath LIKE :PATH

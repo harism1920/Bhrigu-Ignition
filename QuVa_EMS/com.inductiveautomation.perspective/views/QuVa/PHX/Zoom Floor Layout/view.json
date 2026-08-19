@@ -1,0 +1,156 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 900,
+      "width": 1700
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView_0"
+        },
+        "position": {
+          "basis": "320px"
+        },
+        "propConfig": {
+          "props.params.bannerTags": {
+            "binding": {
+              "config": {
+                "path": "../EmbeddedView.props.params.EMSBannerTags"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": false,
+            "manufacturingSystem": "EMS",
+            "refresh": 5000
+          },
+          "path": "Templates/Sensor Summary Template/Sensor Summary Banner"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "basis": "320px",
+          "grow": 1
+        },
+        "props": {
+          "params": {
+            "EMSBannerTags": [
+              {
+                "tagFolder": "RM HUM",
+                "tagName": "WEST_STOR_H_02",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "RM TEMP",
+                "tagName": "WEST_STOR_T_02",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "RM HUM",
+                "tagName": "WEST_STOR_H_01",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "RM TEMP",
+                "tagName": "WEST_STOR_T_01",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "RM HUM",
+                "tagName": "EAST_STOR_H_02",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "RM TEMP",
+                "tagName": "EAST_STOR_T_02",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "RM HUM",
+                "tagName": "EAST_STOR_H_01",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "RM TEMP",
+                "tagName": "EAST_STOR_T_01",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "Coolers",
+                "tagName": "WI_COOLER_T_02",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "Coolers",
+                "tagName": "WI_COOLER_T_01",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "RM TEMP",
+                "tagName": "DEA_VAULT_T_02",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "RM TEMP",
+                "tagName": "DEA_VAULT_T_01",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "Coolers",
+                "tagName": "PHX_REF_0004",
+                "tagProvider": "Ignition_ubuntu_edge"
+              },
+              {
+                "tagFolder": "Coolers",
+                "tagName": "PHX_REF_0003",
+                "tagProvider": "Ignition_ubuntu_edge"
+              }
+            ],
+            "manufacturingSystem": "value",
+            "syncViewTags": false,
+            "viewTags": [
+              "WEST_STOR_H_02",
+              "WEST_STOR_T_02",
+              "WEST_STOR_H_01",
+              "WEST_STOR_T_01",
+              "EAST_STOR_H_02",
+              "EAST_STOR_T_02",
+              "EAST_STOR_H_01",
+              "EAST_STOR_T_01",
+              "WI_COOLER_T_02",
+              "WI_COOLER_T_01",
+              "DEA_VAULT_T_02",
+              "DEA_VAULT_T_01",
+              "PHX_REF_0004",
+              "PHX_REF_0003"
+            ]
+          },
+          "path": "QuVa/PHX/Floor Layout_Zoom"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "White",
+        "classes": "Page/Background"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

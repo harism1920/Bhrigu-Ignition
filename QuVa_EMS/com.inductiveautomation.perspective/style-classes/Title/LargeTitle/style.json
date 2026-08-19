@@ -1,0 +1,11 @@
+{
+  "base": {
+    "style": {
+      "color": "Black",
+      "fontFamily": "Noto Sans",
+      "fontSize": "30px",
+      "fontWeight": "bold",
+      "textAlign": "center"
+    }
+  }
+}

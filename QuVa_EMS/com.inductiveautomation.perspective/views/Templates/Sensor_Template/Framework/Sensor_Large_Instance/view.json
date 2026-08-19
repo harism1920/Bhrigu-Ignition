@@ -1,0 +1,1305 @@
+{
+  "custom": {
+    "Units": null,
+    "alarmEvalEnabled": null,
+    "enabledPV": true,
+    "formatString": null
+  },
+  "params": {
+    "activeAlarmPriority": "value",
+    "alarmEvalEnabled": false,
+    "alarmMessaging": false,
+    "invertDisplay": false,
+    "tagFolder": "value",
+    "tagName": "value",
+    "tagProvider": "value"
+  },
+  "propConfig": {
+    "custom.Units": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider}",
+            "2": "{view.params.tagFolder}+ \u0027/\u0027",
+            "3": "{view.params.tagName}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value.EngUnit"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.alarmEvalEnabled": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider}",
+            "2": "{view.params.tagFolder} + \u0027/\u0027",
+            "3": "{view.params.tagName}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value.AlarmEvalEnabled"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "custom.enabledPV": {
+      "binding": {
+        "config": {
+          "path": "session.custom.visibleDisplays"
+        },
+        "transforms": [
+          {
+            "code": "\tif \"PV\" in value:\n\t\treturn True\n\telse:\n\t\treturn False",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.formatString": {
+      "binding": {
+        "config": {
+          "fallbackDelay": 2.5,
+          "mode": "indirect",
+          "references": {
+            "1": "{view.params.tagProvider}",
+            "2": "{view.params.tagFolder} + \u0027/\u0027",
+            "3": "{view.params.tagName}"
+          },
+          "tagPath": "[{1}]{2}{3}/Present_Value.FormatString"
+        },
+        "type": "tag"
+      },
+      "persistent": true
+    },
+    "params.activeAlarmPriority": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.alarmEvalEnabled": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.alarmMessaging": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.invertDisplay": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagFolder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50,
+      "width": 50
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Pressure_ALMoff"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 25% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002725%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\n\tif \"DP\" in value[\u0027tagFolder\u0027] and not value[\u0027alarmEvalEnabled\u0027]:\n\t\treturn True\n\t\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.elements[0].stroke.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#00000061",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#00000061"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#00000061"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[1].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#800000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[2].fill": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#FAFAFB",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FAFAFB"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M 20.6933 17.3294 C 21.0506 15.9959 21.0964 14.5982 20.8271 13.2442 C 20.5577 11.8902 19.9806 10.6164 19.1402 9.52115 C 18.2998 8.42593 17.2187 7.53872 15.9806 6.9281500000000005 C 14.7425 6.31757 13.3805 6 12 6 C 10.6195 6 9.25752 6.31757 8.0194 6.9281500000000005 C 6.78128 7.53872 5.70021 8.42593 4.85982 9.52115 C 4.01943 10.6164 3.44225 11.8902 3.17293 13.2442 C 2.90361 14.5982 2.94937 15.9959 3.30667 17.3294 M 3.30664 17.3291 L 5.23849 16.8115 M 12 6 L 12 8 M 20.6934 17.3291 L 18.7615 16.8115 M 12.7657 15.5823 C 13.2532 16.2916 12.9104 17.3738 12 17.9994 C 11.0897 18.625 9.95652 18.5571 9.46906 17.8477 C 8.94955 17.0917 7.15616 12.8409 6.06713 10.2114 C 5.86203 9.71621 6.4677 9.3 6.85648 9.669 C 8.920770000000001 11.6283 12.2462 14.8263 12.7657 15.5823 Z",
+                  "id": "path14",
+                  "name": "path14",
+                  "stroke": {
+                    "linecap": "round",
+                    "width": "2"
+                  },
+                  "type": "path"
+                },
+                {
+                  "cx": "17.223745",
+                  "cy": "9.3037491",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path4-0",
+                  "name": "path4-0",
+                  "r": "6.0824108",
+                  "stroke": {
+                    "miterlimit": "10",
+                    "opacity": "0.0160643",
+                    "paint": "#020000",
+                    "width": "0.0226771"
+                  },
+                  "type": "circle"
+                },
+                {
+                  "d": "m 14.083193,11.769526 v -0.773389 h 0.821078 V 8.289361 q 0,-0.3190635 0.08658,-0.6283341 0.08658,-0.3094121 0.261722,-0.5897287 l 0.615845,0.5800776 Q 15.796028,7.8060816 15.76055,7.965613 15.72507,8.1251448 15.72507,8.2895028 v 2.7067762 h 2.545428 l -5.255061,-4.9495329 0.574825,-0.5413298 7.554146,7.1149367 -0.574826,0.541329 -1.498506,-1.392071 z m 5.747703,-1.488727 -0.821078,-0.7733892 v -1.218063 q 0,-0.6379855 -0.482428,-1.0923107 -0.482427,-0.4543252 -1.159728,-0.4543252 -0.266833,0 -0.513228,0.076644 -0.246252,0.076643 -0.451628,0.232059 L 15.807542,6.4907812 q 0.205235,-0.1547064 0.44141,-0.270665 0.236033,-0.1163844 0.502865,-0.174009 V 5.7754426 q 0,-0.2417106 0.179686,-0.410894 0.179545,-0.1691831 0.436159,-0.1691831 0.256613,0 0.436157,0.1691831 0.179686,0.1691834 0.179686,0.410894 v 0.2706646 q 0.821079,0.1933119 1.334306,0.8168203 0.513226,0.6235085 0.513226,1.4258801 z M 16.998112,9.7975195 Z m 0.36945,3.1321185 q -0.33865,0 -0.579935,-0.227234 -0.241144,-0.227234 -0.241144,-0.546155 h 1.642199 q 0,0.319063 -0.241142,0.546155 -0.241143,0.227234 -0.579935,0.227234 z m 0.338651,-4.6498432 z",
+                  "id": "path1-9-2",
+                  "name": "path1-9-2",
+                  "stroke": {
+                    "color": "value",
+                    "width": "0.0101649"
+                  },
+                  "type": "path"
+                }
+              ],
+              "fill": {
+                "paint": "none"
+              },
+              "viewBox": "0 0 24 24"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Humidity_ALMoff"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 25% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002725%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\n\tif (\"RM HUM\" in value[\u0027tagFolder\u0027]) and not value[\u0027alarmEvalEnabled\u0027]:\n\t\treturn True\n\t\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.elements[1].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#800000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[2].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#FAFAFB",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FAFAFB"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#00000061",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#00000061"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#00000061"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M 16 2.9996875 A 1.04 1.04 0 0 0 15.152812 3.4364844 L 8.4940625 14.044375 A 9.9861 9.9861 0 0 0 7 19 A 9 9 0 0 0 25 19 A 10.0632 10.0632 0 0 0 24.643281 16.712578 A 8.0506334 8 0 0 1 22.330859 17.053047 A 8.0506334 8 0 0 1 14.280234 9.0530469 A 8.0506334 8 0 0 1 16.729375 3.334375 A 1.04 1.04 0 0 0 16 2.9996875 z M 11.153281 13.567891 L 21.227109 23.641094 A 6.9772 6.9772 0 0 1 16 26.000469 A 7.0089 7.0089 0 0 1 9 19.000469 A 7.978 7.978 0 0 1 10.218281 15.056719 L 11.153281 13.567891 z ",
+                  "id": "path1",
+                  "name": "path1",
+                  "type": "path"
+                },
+                {
+                  "cx": "22.120583",
+                  "cy": "9.3417759",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path4-0",
+                  "name": "path4-0",
+                  "r": "8.1098814",
+                  "stroke": {
+                    "miterlimit": "10",
+                    "opacity": "0.0160643",
+                    "paint": "#020000",
+                    "width": "0.0302362"
+                  },
+                  "type": "circle"
+                },
+                {
+                  "d": "m 17.933172,12.629478 v -1.031186 h 1.094771 V 7.989258 q 0,-0.4254181 0.115438,-0.8377787 0.115437,-0.4125494 0.348963,-0.7863049 l 0.821126,0.7734368 q -0.09652,0.2062744 -0.143824,0.4189835 -0.04731,0.212709 -0.04731,0.4318527 v 3.6090346 h 3.393903 l -7.006742,-6.5993771 0.766434,-0.721773 10.072194,9.4865821 -0.766434,0.721772 -1.998009,-1.856095 z m 7.663604,-1.98497 -1.094771,-1.0311849 V 7.9892393 q 0,-0.8506475 -0.643237,-1.4564144 -0.643237,-0.6057669 -1.546305,-0.6057669 -0.355777,0 -0.684303,0.1021918 -0.328336,0.1021908 -0.602171,0.309412 L 20.232304,5.5911517 Q 20.50595,5.3848765 20.82085,5.230265 21.135561,5.0750858 21.491337,4.9982531 V 4.6373669 q 0,-0.3222808 0.239582,-0.5478587 0.239393,-0.2255774 0.581544,-0.2255774 0.342152,0 0.581544,0.2255774 0.239581,0.2255779 0.239581,0.5478587 v 0.3608862 q 1.094772,0.2577492 1.779074,1.0890937 0.684302,0.8313447 0.684302,1.9011733 z m -3.777045,-0.644372 z m 0.4926,4.176158 q -0.451534,0 -0.773247,-0.302979 -0.321525,-0.302978 -0.321525,-0.728207 h 2.189598 q 0,0.425418 -0.321523,0.728207 -0.321524,0.302979 -0.773246,0.302979 z m 0.451534,-6.1997907 z",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path1-9-2",
+                  "name": "path1-9-2",
+                  "stroke": {
+                    "width": "0.0135532"
+                  },
+                  "type": "path"
+                }
+              ],
+              "fill": {},
+              "viewBox": "0 0 32 32"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Temperature_ALMoff"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 25% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002725%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\n\tif \"RM TEMP\" in value[\u0027tagFolder\u0027] and not value[\u0027alarmEvalEnabled\u0027]:\n\t\treturn True\n\t\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.elements[1].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#800000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[2].fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#FAFAFB",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#FAFAFB"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#800000"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#FAFAFB"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#00000061",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#00000061"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF61"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#00000061"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M 25.011738 1.960957 C 20.582043 1.960957 17.605547 5.2186924 17.605547 10.117188 L 17.628926 31.164082 C 17.628926 31.867181 17.51167 32.12495 17.01957 32.59375 C 14.206973 35.124947 12.753945 38.242269 12.753945 41.804766 C 12.753945 48.554759 18.214945 54.039043 25.011738 54.039043 C 31.761732 54.039043 37.246152 48.554759 37.246152 41.804766 C 37.246152 38.242269 35.769625 35.124947 32.980527 32.59375 C 32.464928 32.12495 32.347656 31.867181 32.347656 31.164082 L 32.359824 25.718164 A 14.088609 14 0 0 1 28.925859 23.009355 L 28.925859 32.66416 C 28.925859 33.625059 29.207014 34.0703 29.933613 34.5625 C 32.418011 36.226598 33.80084 38.875069 33.80084 41.804766 C 33.80084 46.656361 29.863333 50.640762 25.011738 50.640762 C 20.136743 50.640762 16.175742 46.656361 16.175742 41.804766 C 16.175742 38.875069 17.558571 36.226598 20.042969 34.5625 C 20.769568 34.0703 21.050859 33.625059 21.050859 32.66416 L 21.050859 10.257734 C 21.050859 7.3046373 22.668041 5.4062695 25.011738 5.4062695 C 25.915451 5.4062695 26.706635 5.6976012 27.338691 6.2237109 A 14.088609 14 0 0 1 29.586348 3.4907031 C 28.368719 2.5126919 26.812659 1.960957 25.011738 1.960957 z M 24.988359 20.570293 C 24.09766 20.570293 23.371113 21.296965 23.371113 22.515664 L 23.371113 34.960898 C 23.371113 36.109397 23.113359 36.390702 22.363359 36.789102 C 20.558661 37.773401 19.316445 39.578052 19.316445 41.78125 C 19.316445 44.945247 21.847663 47.476543 24.988359 47.476543 C 28.128956 47.476543 30.660137 44.945247 30.660137 41.78125 C 30.660137 39.578052 29.418058 37.773401 27.613359 36.789102 C 26.86336 36.390702 26.605469 36.109397 26.605469 34.960898 L 26.605469 22.515664 C 26.605469 21.296965 25.902358 20.570293 24.988359 20.570293 z M 36.753965 27.578223 C 35.933666 27.578223 35.371055 28.210881 35.371055 28.93748 C 35.371055 29.66408 35.933666 30.320254 36.753965 30.320254 L 41.863281 30.320254 C 42.68358 30.320254 43.246055 29.66408 43.246055 28.93748 C 43.246055 28.210881 42.68358 27.578223 41.863281 27.578223 L 39.308555 27.578223 L 36.753965 27.578223 z ",
+                  "id": "path1",
+                  "name": "path1",
+                  "type": "path"
+                },
+                {
+                  "cx": "36.011524",
+                  "cy": "14.605339",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path4-0",
+                  "name": "path4-0",
+                  "r": "13.86887",
+                  "stroke": {
+                    "miterlimit": "10",
+                    "opacity": "0.0160643",
+                    "paint": "#020000",
+                    "width": "0.0529134"
+                  },
+                  "type": "circle"
+                },
+                {
+                  "d": "m 28.850549,20.227705 v -1.76345 h 1.87219 v -6.171882 q 0,-0.727516 0.197413,-1.432702 0.197413,-0.705509 0.59677,-1.3446757 l 1.404224,1.3226697 q -0.165051,0.352754 -0.245958,0.716512 -0.0809,0.363758 -0.0809,0.73852 v 6.171881 H 38.39827 L 26.415898,7.1788527 27.726592,5.9445346 44.951251,22.167727 43.640557,23.402045 40.223723,20.227899 Z m 13.105682,-3.394537 -1.872189,-1.763449 v -2.777378 q 0,-1.454709 -1.100013,-2.4906432 -1.100013,-1.0359339 -2.644366,-1.0359339 -0.608421,0 -1.170239,0.1747596 -0.561495,0.1747588 -1.029786,0.5291317 L 32.782341,8.1913238 Q 33.250308,7.8385685 33.788826,7.5741643 34.327019,7.3087893 34.93544,7.177396 V 6.5602373 q 0,-0.5511386 0.409713,-0.9369039 0.40939,-0.3857645 0.99451,-0.3857645 0.58512,0 0.99451,0.3857645 0.409713,0.3857653 0.409713,0.9369039 V 7.177396 q 1.872189,0.4407822 3.042428,1.8624809 1.17024,1.4216991 1.17024,3.2512341 z m -6.459199,-1.101953 z m 0.842404,7.14173 q -0.772176,0 -1.322345,-0.518129 -0.549844,-0.518129 -0.549844,-1.245321 h 3.744475 q 0,0.727516 -0.549844,1.245321 -0.549844,0.518129 -1.322344,0.518129 z m 0.772177,-10.602384 z",
+                  "fill": {
+                    "opacity": "1"
+                  },
+                  "id": "path1-9-2",
+                  "name": "path1-9-2",
+                  "stroke": {
+                    "width": "0.0237181"
+                  },
+                  "type": "path"
+                }
+              ],
+              "fill": {},
+              "viewBox": "0 0 56 56"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Temperature"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 25% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002725%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\n\tif \"RM TEMP\" in value[\u0027tagFolder\u0027] and value[\u0027alarmEvalEnabled\u0027]:\n\t\treturn True\n\t\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#000000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M 25.0117 54.0391 C 31.7617 54.0391 37.2461 48.5547 37.2461 41.8047 C 37.2461 38.2422 35.7696 35.125 32.9805 32.5938 C 32.4649 32.125 32.3476 31.8672 32.3476 31.1641 L 32.3945 10.1172 C 32.3945 5.2187 29.4180 1.9609 25.0117 1.9609 C 20.5820 1.9609 17.6055 5.2187 17.6055 10.1172 L 17.6289 31.1641 C 17.6289 31.8672 17.5117 32.125 17.0196 32.5938 C 14.2070 35.125 12.7539 38.2422 12.7539 41.8047 C 12.7539 48.5547 18.2149 54.0391 25.0117 54.0391 Z M 25.0117 50.6407 C 20.1367 50.6407 16.1758 46.6563 16.1758 41.8047 C 16.1758 38.8750 17.5586 36.2266 20.0430 34.5625 C 20.7696 34.0703 21.0508 33.625 21.0508 32.6641 L 21.0508 10.2578 C 21.0508 7.3047 22.6680 5.4063 25.0117 5.4063 C 27.3320 5.4063 28.9258 7.3047 28.9258 10.2578 L 28.9258 32.6641 C 28.9258 33.625 29.2070 34.0703 29.9336 34.5625 C 32.4180 36.2266 33.8008 38.8750 33.8008 41.8047 C 33.8008 46.6563 29.8633 50.6407 25.0117 50.6407 Z M 36.7539 10.5625 L 41.8633 10.5625 C 42.6836 10.5625 43.2461 9.9297 43.2461 9.2031 C 43.2461 8.4766 42.6836 7.8438 41.8633 7.8438 L 36.7539 7.8438 C 35.9336 7.8438 35.3711 8.4766 35.3711 9.2031 C 35.3711 9.9297 35.9336 10.5625 36.7539 10.5625 Z M 36.7539 17.1485 L 41.8633 17.1485 C 42.6836 17.1485 43.2461 16.5156 43.2461 15.7891 C 43.2461 15.0625 42.6836 14.4297 41.8633 14.4297 L 36.7539 14.4297 C 35.9336 14.4297 35.3711 15.0625 35.3711 15.7891 C 35.3711 16.5156 35.9336 17.1485 36.7539 17.1485 Z M 24.9883 47.4766 C 28.1289 47.4766 30.6602 44.9453 30.6602 41.7813 C 30.6602 39.5781 29.4180 37.7734 27.6133 36.7891 C 26.8633 36.3907 26.6055 36.1094 26.6055 34.9609 L 26.6055 22.5156 C 26.6055 21.2969 25.9023 20.5703 24.9883 20.5703 C 24.0976 20.5703 23.3711 21.2969 23.3711 22.5156 L 23.3711 34.9609 C 23.3711 36.1094 23.1133 36.3907 22.3633 36.7891 C 20.5586 37.7734 19.3164 39.5781 19.3164 41.7813 C 19.3164 44.9453 21.8476 47.4766 24.9883 47.4766 Z M 36.7539 23.7344 L 41.8633 23.7344 C 42.6836 23.7344 43.2461 23.1016 43.2461 22.375 C 43.2461 21.6485 42.6836 20.9922 41.8633 20.9922 L 36.7539 20.9922 C 35.9336 20.9922 35.3711 21.6485 35.3711 22.375 C 35.3711 23.1016 35.9336 23.7344 36.7539 23.7344 Z M 36.7539 30.3203 L 41.8633 30.3203 C 42.6836 30.3203 43.2461 29.6641 43.2461 28.9375 C 43.2461 28.2109 42.6836 27.5782 41.8633 27.5782 L 36.7539 27.5782 C 35.9336 27.5782 35.3711 28.2109 35.3711 28.9375 C 35.3711 29.6641 35.9336 30.3203 36.7539 30.3203 Z",
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "fill": {},
+              "style": {
+                "padding": "2px"
+              },
+              "viewBox": "0 0 56 56"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Pressure"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 25% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002725%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\n\tif \"DP\" in value[\u0027tagFolder\u0027] and value[\u0027alarmEvalEnabled\u0027]:\n\t\treturn True\n\t\n\treturn False\n",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.elements[0].stroke.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#000000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[3].stroke.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#000000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[4].stroke.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#000000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              },
+              "props.elements[5].stroke.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#000000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M 20.6933 17.3294 C 21.0506 15.9959 21.0964 14.5982 20.8271 13.2442 C 20.5577 11.8902 19.9806 10.6164 19.1402 9.52115 C 18.2998 8.42593 17.2187 7.53872 15.9806 6.9281500000000005 C 14.7425 6.31757 13.3805 6 12 6 C 10.6195 6 9.25752 6.31757 8.0194 6.9281500000000005 C 6.78128 7.53872 5.70021 8.42593 4.85982 9.52115 C 4.01943 10.6164 3.44225 11.8902 3.17293 13.2442 C 2.90361 14.5982 2.94937 15.9959 3.30667 17.3294 M 3.30664 17.3291 L 5.23849 16.8115 M 12 6 L 12 8 M 20.6934 17.3291 L 18.7615 16.8115 M 12.7657 15.5823 C 13.2532 16.2916 12.9104 17.3738 12 17.9994 C 11.0897 18.625 9.95652 18.5571 9.46906 17.8477 C 8.94955 17.0917 7.15616 12.8409 6.06713 10.2114 C 5.86203 9.71621 6.4677 9.3 6.85648 9.669 C 8.920770000000001 11.6283 12.2462 14.8263 12.7657 15.5823 Z",
+                  "id": "path14",
+                  "name": "path14",
+                  "stroke": {
+                    "linecap": "round",
+                    "width": "2"
+                  },
+                  "type": "path"
+                }
+              ],
+              "fill": {
+                "paint": "none"
+              },
+              "style": {
+                "padding": "2px"
+              },
+              "viewBox": "0 0 24 24"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Humidity"
+            },
+            "position": {
+              "display": false,
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 25% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002725%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "alarmEvalEnabled": "{view.custom.alarmEvalEnabled}",
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\n\tif (\"RM HUM\" in value[\u0027tagFolder\u0027]) and value[\u0027alarmEvalEnabled\u0027]:\n\t\treturn True\n\t\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                },
+                "persistent": true
+              },
+              "props.fill.paint": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#000000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "elements": [
+                {
+                  "d": "M23.4761,13.9932,16.8472,3.4365a1.04,1.04,0,0,0-1.6944,0L8.4941,14.0444A9.9861,9.9861,0,0,0,7,19a9,9,0,0,0,18,0A10.0632,10.0632,0,0,0,23.4761,13.9932ZM16,26.0005a7.0089,7.0089,0,0,1-7-7,7.978,7.978,0,0,1,1.2183-3.9438l.935-1.4888L21.2271,23.6411A6.9772,6.9772,0,0,1,16,26.0005Z",
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "fill": {},
+              "style": {
+                "padding": "2px"
+              },
+              "viewBox": "0 0 32 32"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "PV"
+            },
+            "position": {
+              "basis": "100%"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.enabledPV"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagProvider}",
+                      "2": "{view.params.tagFolder} + \u0027/\u0027",
+                      "3": "{view.params.tagName}"
+                    },
+                    "tagPath": "[{1}]{2}{3}/Present_Value"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "numberFormat({value},{view.custom.formatString}) + \" \" + {view.custom.Units}  // Returns the formatted tag PV with the correct units",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              },
+              "props.textStyle.color": {
+                "binding": {
+                  "config": {
+                    "path": "view.params.activeAlarmPriority"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#000000",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 0,
+                          "output": "#000000"
+                        },
+                        {
+                          "input": 4,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 3,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 2,
+                          "output": "#FFFFFF"
+                        },
+                        {
+                          "input": 1,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "overflow": "hidden"
+              },
+              "textStyle": {
+                "classes": "Text/SmallText",
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Dynamic Sizing Container"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "propConfig": {
+          "position.basis": {
+            "binding": {
+              "config": {
+                "expression": "//If the PV is enabled, the flex container will take up 100% of the root container. Otherwise, it will take up 30%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u0027100%\u0027,\u002740%\u0027)"
+              },
+              "enabled": false,
+              "type": "expr"
+            }
+          },
+          "props.direction": {
+            "binding": {
+              "config": {
+                "path": "view.params.invertDisplay"
+              },
+              "transforms": [
+                {
+                  "fallback": "row",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": false,
+                      "output": "row"
+                    },
+                    {
+                      "input": true,
+                      "output": "row-reverse"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "path": "view.params.activeAlarmPriority"
+              },
+              "enabled": false,
+              "transforms": [
+                {
+                  "fallback": "Hover TemplateStyles/EMS/DeviceTemplate",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 0,
+                      "output": "Hover TemplateStyles/EMS/DeviceTemplate"
+                    },
+                    {
+                      "input": 1,
+                      "output": "Hover TemplateStyles/EMS/DeviceTemplate"
+                    },
+                    {
+                      "input": 2,
+                      "output": "Hover TemplateStyles/EMS/DeviceTemplate"
+                    },
+                    {
+                      "input": 3,
+                      "output": "Hover TemplateStyles/EMS/DeviceTemplate"
+                    },
+                    {
+                      "input": 4,
+                      "output": "Hover TemplateStyles/EMS/DeviceTemplate"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "classes": "Hover TemplateStyles/EMS/DeviceTemplate"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "location": "center-right",
+        "text": "tag name | folder"
+      }
+    },
+    "propConfig": {
+      "meta.tooltip.text": {
+        "binding": {
+          "config": {
+            "expression": "{view.params.tagName} + \" | \" + {view.params.tagFolder}\t\t//Determines tooltip based on the tag currently shown and the tag folder, or device type."
+          },
+          "enabled": false,
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

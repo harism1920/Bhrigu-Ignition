@@ -1,0 +1,53 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 716,
+      "width": 766
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Carousel"
+        },
+        "position": {
+          "basis": "716px"
+        },
+        "props": {
+          "views": [
+            {
+              "alignItems": "flex-start",
+              "direction": "row",
+              "justify": "flex-start",
+              "viewParams": {},
+              "viewPath": "QuVaMisc/Diagnostic/Framework/LargeViewComponents/OPCDeviceComponents/OPCDevices"
+            },
+            {
+              "alignItems": "flex-start",
+              "direction": "row",
+              "justify": "flex-start",
+              "viewParams": {},
+              "viewPath": "QuVaMisc/Diagnostic/Framework/LargeViewComponents/OPCDeviceComponents/RemoteGateways"
+            }
+          ]
+        },
+        "type": "ia.display.carousel"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "opacity": "1",
+        "overflow": "hidden",
+        "whiteSpace": "normal"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

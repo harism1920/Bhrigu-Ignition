@@ -1,0 +1,475 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 959
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Temperature Table"
+        },
+        "position": {
+          "basis": "487px"
+        },
+        "props": {
+          "columns": [
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "Sensor",
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "justify": "auto",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "Temperature",
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "justify": "auto",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            }
+          ],
+          "data": [
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            },
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            },
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            },
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            },
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            },
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            },
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            },
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            },
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            },
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            },
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            },
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            },
+            {
+              "Sensor": {
+                "value": "Sensor #"
+              },
+              "Temperature": 100
+            }
+          ]
+        },
+        "type": "ia.display.table"
+      },
+      {
+        "meta": {
+          "name": "Temperature Table_0"
+        },
+        "position": {
+          "basis": "475px"
+        },
+        "props": {
+          "columns": [
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "Sensor",
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "justify": "auto",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "Pressure",
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "justify": "auto",
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            }
+          ],
+          "data": [
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            },
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            },
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            },
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            },
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            },
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            },
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            },
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            },
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            },
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            },
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            },
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            },
+            {
+              "Pressure": 30,
+              "Sensor": {
+                "value": "Sensor #"
+              }
+            }
+          ]
+        },
+        "type": "ia.display.table"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.flex"
+  }
+}

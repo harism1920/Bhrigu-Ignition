@@ -1,0 +1,267 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "props": {
+          "style": {
+            "classes": "Title/SummaryTitle"
+          },
+          "text": "Alarm Notification Groups"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "basis": "320px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.instances": {
+            "binding": {
+              "config": {
+                "enableValueCache": false,
+                "queryPath": "AlarmsScreen/getNotificationGroups",
+                "returnFormat": "json"
+              },
+              "type": "query"
+            }
+          }
+        },
+        "props": {
+          "alignItems": "center",
+          "direction": "column",
+          "path": "QuVa/Templates/Alarm Assignments/Framework/Alarm Notification Group",
+          "style": {
+            "backgroundColor": "#D5D5D54D"
+          }
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "addGroup",
+              "pageScope": true,
+              "script": "\timport time\n\t\n\ttime.sleep(2)\n\tself.refreshBinding(\"props.instances\")",
+              "sessionScope": false,
+              "viewScope": false
+            },
+            {
+              "messageType": "removeGroup",
+              "pageScope": true,
+              "script": "\timport time\n\t\t\n\ttime.sleep(2)\n\tself.refreshBinding(\"props.instances\")",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Notification Group Input"
+                    },
+                    "position": {
+                      "basis": "300px"
+                    },
+                    "props": {
+                      "placeholder": "Notification Group",
+                      "style": {
+                        "classes": "TemplateStyles/Inputfield/InputStyle",
+                        "margin": "20px 0"
+                      }
+                    },
+                    "type": "ia.input.text-field"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "justify": "space-around"
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "events": {
+                      "component": {
+                        "onActionPerformed": [
+                          {
+                            "config": {
+                              "script": "\t\n\tif len(self.parent.parent.getChild(\"FlexContainer\").getChild(\"Notification Group Input\").props.text) \u003e 0:\n\t\ttry:\n\t\t\tsystem.db.runNamedQuery(\"AlarmsScreen/addGroup\", {\"groupName\": self.parent.parent.getChild(\"FlexContainer\").getChild(\"Notification Group Input\").props.text})\n\t\t\tsystem.perspective.sendMessage(\"addGroup\")\n\t\texcept:\n\t\t\tsystem.perspective.openPopup(\"AddGroupError\", \"PopUps/ErrorMessage\", {\"errorMessage\": \"There is already a notification group with that name. Please choose a different name.\"}, showCloseIcon \u003d False)\n\telse:\n\t\tsystem.perspective.openPopup(\"AddGroupError\", \"PopUps/ErrorMessage\", {\"errorMessage\": \"Please enter a notification group name.\"})\n\t\t\t\n\tself.props.value \u003d 0"
+                            },
+                            "scope": "G",
+                            "type": "script"
+                          },
+                          {
+                            "config": {
+                              "script": "\timport re\n\t\t\n\temailRegex \u003d \u0027^[a-zA-Z0-9_.±]+@[a-zA-Z0-9-]+.[a-zA-Z0-9-.]+$\u0027\n\tphoneNumberRegex \u003d \u0027^[\\+]?[(]?[0-9]{3}[)]?[-\\s\\.]?[0-9]{3}[-\\s\\.]?[0-9]{4,6}$\u0027\n\temailAddress \u003d self.parent.parent.getChild(\"FlexContainer_0\").getChild(\"EmailAddressInput\").props.text\n\tphoneNumber \u003d self.parent.parent.getChild(\"FlexContainer_0\").getChild(\"PhoneNumberInput\").props.text if self.parent.parent.getChild(\"FlexContainer_0\").getChild(\"PhoneNumberInput\").props.text else None\n\tfirstName \u003d self.parent.parent.getChild(\"FlexContainer\").getChild(\"FirstNameInput\").props.text\n\tlastName \u003d self.parent.parent.getChild(\"FlexContainer\").getChild(\"LastNameInput\").props.text\n\t\n\tif re.search(emailRegex, emailAddress) is None and re.search(phoneNumberRegex, phoneNumber) is None:\n\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Email address and phone number are not correctly formatted.\"})\n\telif re.search(emailRegex, emailAddress) is None:\n\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Email address is not correctly formatted.\"})\n\telif phoneNumber !\u003d None and re.search(phoneNumberRegex, phoneNumber) is None:\n\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Phone number is not correctly formatted.\"})\n\telse:\n\t\ttry:\n\t\t\tqueryResult \u003d system.db.runNamedQuery(\"AlarmsScreen/addUser\", {\"firstName\": firstName, \"lastName\": lastName, \"emailAddress\": emailAddress, \"phoneNumber\": phoneNumber})\n\t\t\tif queryResult \u003d\u003d 1:\n\t\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/SuccessMessage\", params \u003d {\"successMessage\": \"User added.\"})\n\t\t\telif queryResult \u003d\u003d -1:\n\t\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"A user with this email address already exists. Please enter a unique email address.\"})\n\t\t\telse:\n\t\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Unknown error occured.\"})\n\t\texcept:\n\t\t\tsystem.perspective.openPopup(emailAddress, \"PopUps/ErrorMessage\", params \u003d {\"errorMessage\": \"Unknown error occured.\"})\n\t\t\t\n\tself.props.value \u003d 0"
+                            },
+                            "enabled": false,
+                            "scope": "G",
+                            "type": "script"
+                          }
+                        ]
+                      }
+                    },
+                    "meta": {
+                      "name": "AddGroupButton"
+                    },
+                    "position": {
+                      "basis": "35px"
+                    },
+                    "props": {
+                      "confirm": {
+                        "enabled": true
+                      },
+                      "readyState": {
+                        "icon": {
+                          "style": {
+                            "height": "24px",
+                            "width": "2rem"
+                          }
+                        },
+                        "text": "Add Group"
+                      },
+                      "style": {
+                        "classes": "LayoutTemplateStyles/page/general-button_dark",
+                        "margin": "3px 45%"
+                      },
+                      "writingState": {
+                        "icon": {
+                          "path": "material/hourglass_empty",
+                          "style": {
+                            "height": "24px",
+                            "width": "2rem"
+                          }
+                        },
+                        "text": "Writing..."
+                      }
+                    },
+                    "type": "ia.input.oneshotbutton"
+                  }
+                ],
+                "meta": {
+                  "name": "FlexContainer_1"
+                },
+                "position": {
+                  "basis": "150px"
+                },
+                "props": {
+                  "direction": "column",
+                  "justify": "center"
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "UserInput"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "path": "../Expand.custom.expanded"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "borderColor": "#87898c",
+                "borderStyle": "solid",
+                "borderWidth": "1px 0px"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "custom": {
+              "expanded": false
+            },
+            "events": {
+              "dom": {
+                "onClick": {
+                  "config": {
+                    "script": "\t#self.getSibling(\"UserInput\").position.display \u003d not self.getSibling(\"UserInput\").position.display\n\tself.custom.expanded \u003d not self.custom.expanded"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Expand",
+              "tooltip": {
+                "text": "Add User"
+              }
+            },
+            "position": {
+              "basis": "25px"
+            },
+            "propConfig": {
+              "props.path": {
+                "binding": {
+                  "config": {
+                    "path": "this.custom.expanded"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "if({value}\u003dTrue, \"material/expand_more\", \"material/expand_less\")",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Add Groups"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

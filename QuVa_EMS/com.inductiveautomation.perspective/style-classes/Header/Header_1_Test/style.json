@@ -1,0 +1,12 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "#183A53",
+      "color": "White",
+      "fontSize": "14px",
+      "lineHeight": "17px",
+      "opacity": "1",
+      "fill": "#FFFFFF"
+    }
+  }
+}

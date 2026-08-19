@@ -1,0 +1,17 @@
+{
+  "scope": "A",
+  "documentation": "Additions:\n-Duration filter\n-Separate calculation of the MIN and MAX values\n-Limit added according to the alarm name (HIHI or LOLO)\n",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "data.bin"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "QVNBNB02",
+      "timestamp": "2026-08-13T12:23:03Z"
+    },
+    "lastModificationSignature": "b1d85ff5fc10b04bedfbefa169ecc0140ee509d65bdca6baabaf8d2c2fafb79b"
+  }
+}

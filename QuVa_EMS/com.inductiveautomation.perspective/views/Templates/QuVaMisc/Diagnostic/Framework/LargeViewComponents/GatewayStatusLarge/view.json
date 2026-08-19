@@ -1,0 +1,201 @@
+{
+  "custom": {},
+  "params": {
+    "BackupGateway": "value",
+    "PrimaryGateway": "value"
+  },
+  "propConfig": {
+    "params.BackupGateway": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.PrimaryGateway": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 378,
+      "width": 596
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Server Mirrored"
+            },
+            "position": {
+              "basis": "25px"
+            },
+            "props": {
+              "elements": [
+                {
+                  "id": "defs18",
+                  "name": "defs18",
+                  "type": "defs"
+                },
+                {
+                  "d": "m 22,18 c 0,-0.9319 0,-1.3978 -0.15224,-1.7654 -0.20299,-0.49 -0.59234,-0.8794 -1.08239,-1.0824 C 20.39782,15 19.93188,15 19,15 H 4.9999997 c -0.9319,0 -1.3978,0 -1.7654,0.1522 -0.49,0.203 -0.8794,0.5924 -1.0824,1.0824 -0.1522,0.3676 -0.1522,0.8335 -0.1522,1.7654 0,0.9319 0,1.3978 0.1522,1.7654 0.203,0.49 0.5924,0.8794 1.0824,1.0824 C 3.6021997,21 4.0680997,21 4.9999997,21 H 19 c 0.93188,0 1.39782,0 1.76537,-0.1522 0.49005,-0.203 0.8794,-0.5924 1.08239,-1.0824 C 22,19.3978 22,18.9319 22,18 Z",
+                  "fill": "",
+                  "id": "path2",
+                  "name": "path2",
+                  "stroke": {
+                    "opacity": "1",
+                    "paint": "grey",
+                    "width": 2
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "M 22,12 C 22,11.0681 22,10.6022 21.84776,10.2346 21.64477,9.74458 21.25542,9.35523 20.76537,9.15224 20.39782,9 19.93188,9 19,9 H 4.9999997 c -0.9319,0 -1.3978,0 -1.7654,0.15224 -0.49,0.20299 -0.8794,0.59234 -1.0824,1.08236 -0.1522,0.3676 -0.1522,0.8335 -0.1522,1.7654 0,0.9319 0,1.3978 0.1522,1.7654 0.203,0.49 0.5924,0.8794 1.0824,1.0824 C 3.6021997,15 4.0680997,15 4.9999997,15 H 19 c 0.93188,0 1.39782,0 1.76537,-0.1522 0.49005,-0.203 0.8794,-0.5924 1.08239,-1.0824 C 22,13.3978 22,12.9319 22,12 Z",
+                  "fill": "",
+                  "id": "path4",
+                  "name": "path4",
+                  "stroke": {
+                    "opacity": 1,
+                    "paint": "grey",
+                    "width": 2
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "M 22,6 C 22,5.06812 22,4.60218 21.84776,4.23463 21.64477,3.74458 21.25542,3.35523 20.76537,3.15224 20.39782,3 19.93188,3 19,3 H 4.9999997 c -0.9319,0 -1.3978,0 -1.7654,0.15224 -0.49,0.20299 -0.8794,0.59234 -1.0824,1.08239 -0.1522,0.36755 -0.1522,0.83349 -0.1522,1.76537 0,0.93188 0,1.39782 0.1522,1.76537 0.203,0.49005 0.5924,0.8794 1.0824,1.08239 C 3.6021997,9 4.0680997,9 4.9999997,9 H 19 c 0.93188,0 1.39782,0 1.76537,-0.15224 0.49005,-0.20299 0.8794,-0.59234 1.08239,-1.08239 C 22,7.39782 22,6.93188 22,6 Z",
+                  "fill": {
+                    "opacity": "1",
+                    "paint": ""
+                  },
+                  "id": "path6",
+                  "name": "path6",
+                  "stroke": {
+                    "opacity": "1",
+                    "paint": "grey",
+                    "width": 2
+                  },
+                  "type": "path"
+                },
+                {
+                  "cx": "-19",
+                  "cy": "12",
+                  "fill": {
+                    "opacity": "1",
+                    "paint": "grey"
+                  },
+                  "id": "circle8",
+                  "name": "circle8",
+                  "r": "1",
+                  "transform": "scale(-1,1)",
+                  "type": "circle"
+                },
+                {
+                  "cx": "5",
+                  "cy": "6",
+                  "fill": {
+                    "opacity": "1",
+                    "paint": "grey"
+                  },
+                  "id": "circle10",
+                  "name": "circle10",
+                  "r": "1",
+                  "style": {
+                    "classes": ""
+                  },
+                  "transform": "matrix(-1,0,0,1,24,0)",
+                  "type": "circle"
+                },
+                {
+                  "cx": "-19",
+                  "cy": "18",
+                  "fill": {
+                    "opacity": "1",
+                    "paint": "grey"
+                  },
+                  "id": "circle12",
+                  "name": "circle12",
+                  "r": "1",
+                  "transform": "scale(-1,1)",
+                  "type": "circle"
+                }
+              ],
+              "fill": {
+                "paint": "transparent"
+              },
+              "style": {
+                "marginLeft": "15px",
+                "marginRight": "15px"
+              },
+              "viewBox": "0 0 24 24"
+            },
+            "type": "ia.shapes.svg"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "classes": "Text/MediumText",
+                "color": "#808080",
+                "textAlign": "left"
+              },
+              "text": "JSatOne Gateway Redundancy"
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Carousel"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "props": {
+          "views": [
+            {
+              "alignItems": "flex-start",
+              "direction": "row",
+              "justify": "flex-start",
+              "viewParams": {},
+              "viewPath": "QuVaMisc/Diagnostic/Framework/LargeViewComponents/GatewayComponents/GatewayStatus_Page1"
+            },
+            {
+              "alignItems": "flex-start",
+              "direction": "row",
+              "justify": "flex-start",
+              "viewParams": {
+                "BackupGateway": "vmquvbnbusp01-Backup",
+                "PrimaryGateway": "vmquvbnbusp01-Master"
+              },
+              "viewPath": "QuVaMisc/Diagnostic/Framework/LargeViewComponents/GatewayComponents/GatewayStatus_Page2"
+            }
+          ]
+        },
+        "type": "ia.display.carousel"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

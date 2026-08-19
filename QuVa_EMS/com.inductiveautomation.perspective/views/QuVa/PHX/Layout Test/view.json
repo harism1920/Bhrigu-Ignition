@@ -1,0 +1,673 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Layout Img"
+        },
+        "position": {
+          "height": 0.92,
+          "width": 0.6669,
+          "x": 0.1551,
+          "y": 0.0413
+        },
+        "props": {
+          "fit": {
+            "mode": "percent"
+          },
+          "source": "/system/images/Builtin/Large Images/QuVa Floor Plan Graphic_rev4.png"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "WEST_STOR_T_02_Display"
+        },
+        "position": {
+          "height": 0.0362,
+          "width": 0.0356,
+          "x": 0.2524,
+          "y": 0.5408
+        },
+        "propConfig": {
+          "props.format": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM TEMP/WEST_STOR_T_02/Present_Value.FormatString"
+              },
+              "type": "tag"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM TEMP/WEST_STOR_T_02/Present_Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "WEST_STOR_H_02_Display"
+        },
+        "position": {
+          "height": 0.0362,
+          "width": 0.0356,
+          "x": 0.2524,
+          "y": 0.5771
+        },
+        "propConfig": {
+          "props.format": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM HUM/WEST_STOR_H_02/Present_Value.FormatString"
+              },
+              "type": "tag"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM HUM/WEST_STOR_H_02/Present_Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "WEST_COOLER_DT820PD_T_01_Display"
+        },
+        "position": {
+          "height": 0.0362,
+          "width": 0.0356,
+          "x": 0.2273,
+          "y": 0.6658
+        },
+        "propConfig": {
+          "props.format": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]Coolers/WEST_COOLER_DT820PD_T_01/Present_Value.FormatString"
+              },
+              "type": "tag"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]Coolers/WEST_COOLER_DT820PD_T_01/Present_Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "enabled": false,
+          "style": {
+            "backgroundColor": "#FFFFFF"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "WEST_STOR_T_01_Display"
+        },
+        "position": {
+          "height": 0.0362,
+          "width": 0.0356,
+          "x": 0.3418,
+          "y": 0.8608
+        },
+        "propConfig": {
+          "props.format": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM TEMP/WEST_STOR_T_01/Present_Value.FormatString"
+              },
+              "type": "tag"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM TEMP/WEST_STOR_T_01/Present_Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "enabled": false,
+          "style": {
+            "backgroundColor": "#FFFFFF"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "WEST_STOR_H_01_Display"
+        },
+        "position": {
+          "height": 0.0362,
+          "width": 0.0356,
+          "x": 0.3418,
+          "y": 0.8971
+        },
+        "propConfig": {
+          "props.format": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM HUM/WEST_STOR_H_01/Present_Value.FormatString"
+              },
+              "type": "tag"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM HUM/WEST_STOR_H_01/Present_Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "enabled": false,
+          "style": {
+            "backgroundColor": "#FFFFFF"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "custom": {
+          "PLCName": "[Ignition_ubuntu_edge]",
+          "pointNameHum": "WEST_STOR_H_02",
+          "pointNameTemp": "WEST_STOR_T_02"
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "Y-qon4oh",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "title": "{/root/ZONED_SensorsFP.custom.pointNameTemp} / {/root/ZONED_SensorsFP.custom.pointNameHum}",
+                "type": "open",
+                "viewParams": {
+                  "PLCName": "{/root/ZONED_SensorsFP.custom.PLCName}",
+                  "pointName": "{/root/ZONED_SensorsFP.custom.pointNameTemp}",
+                  "pointName2": "{/root/ZONED_SensorsFP.custom.pointNameHum}"
+                },
+                "viewPath": "QuVa/Templates/Point View",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\t\tbackground \u003d {\"classes\": \"Page/FaceplateHover\"}\n\t\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "ZONED_SensorsFP"
+        },
+        "position": {
+          "height": 0.0775,
+          "width": 0.0706,
+          "x": 0.2192,
+          "y": 0.5369
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "PLCName": "[Ignition_ubuntu_edge]",
+          "pointNameHum": "WEST_STOR_H_01",
+          "pointNameTemp": "WEST_STOR_T_01"
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "k6AmAoY0",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "title": "{/root/ZONEA_SensorsFP.custom.pointNameTemp} / {/root/ZONEA_SensorsFP.custom.pointNameHum}",
+                "type": "open",
+                "viewParams": {
+                  "PLCName": "{/root/ZONEA_SensorsFP.custom.PLCName}",
+                  "pointName": "{/root/ZONEA_SensorsFP.custom.pointNameTemp}",
+                  "pointName2": "{/root/ZONEA_SensorsFP.custom.pointNameHum}"
+                },
+                "viewPath": "QuVa/Templates/Point View",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\t\tbackground \u003d {\"classes\": \"Page/FaceplateHover\"}\n\t\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "ZONEA_SensorsFP"
+        },
+        "position": {
+          "height": 0.0775,
+          "rotate": {
+            "anchor": "50% 39%"
+          },
+          "width": 0.065,
+          "x": 0.3136,
+          "y": 0.8589
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "EAST_STOR_H_02_Display"
+        },
+        "position": {
+          "height": 0.0362,
+          "width": 0.0356,
+          "x": 0.4188,
+          "y": 0.8233
+        },
+        "propConfig": {
+          "props.format": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM HUM/EAST_STOR_H_02/Present_Value.FormatString"
+              },
+              "type": "tag"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM HUM/EAST_STOR_H_02/Present_Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "enabled": false,
+          "style": {
+            "backgroundColor": "#FFFFFF"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "EAST_STOR_T_02_Display"
+        },
+        "position": {
+          "height": 0.0362,
+          "width": 0.0356,
+          "x": 0.4188,
+          "y": 0.787
+        },
+        "propConfig": {
+          "props.format": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM TEMP/EAST_STOR_T_02/Present_Value.FormatString"
+              },
+              "type": "tag"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM TEMP/EAST_STOR_T_02/Present_Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "enabled": false,
+          "style": {
+            "backgroundColor": "#FFFFFF"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "EAST_STOR_T_01_Display"
+        },
+        "position": {
+          "height": 0.0362,
+          "width": 0.0356,
+          "x": 0.675,
+          "y": 0.387
+        },
+        "propConfig": {
+          "props.format": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM TEMP/EAST_STOR_T_01/Present_Value.FormatString"
+              },
+              "type": "tag"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM TEMP/EAST_STOR_T_01/Present_Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "enabled": false,
+          "style": {
+            "backgroundColor": "#FFFFFF"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "meta": {
+          "name": "EAST_STOR_H_01_Display"
+        },
+        "position": {
+          "height": 0.0362,
+          "width": 0.0356,
+          "x": 0.675,
+          "y": 0.4233
+        },
+        "propConfig": {
+          "props.format": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM HUM/EAST_STOR_H_01/Present_Value.FormatString"
+              },
+              "type": "tag"
+            }
+          },
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[Ignition_ubuntu_edge]RM HUM/EAST_STOR_H_01/Present_Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "enabled": false,
+          "style": {
+            "backgroundColor": "#FFFFFF"
+          }
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "custom": {
+          "PLCName": "[Ignition_ubuntu_edge]",
+          "pointNameHum": "EAST_STOR_H_02",
+          "pointNameTemp": "EAST_STOR_T_02"
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "6kvGjoxH",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "title": "{/root/ZONEB_SensorsFP.custom.pointNameTemp} / {/root/ZONEB_SensorsFP.custom.pointNameHum}",
+                "type": "open",
+                "viewParams": {
+                  "PLCName": "{/root/ZONEB_SensorsFP.custom.PLCName}",
+                  "pointName": "{/root/ZONEB_SensorsFP.custom.pointNameTemp}",
+                  "pointName2": "{/root/ZONEB_SensorsFP.custom.pointNameHum}"
+                },
+                "viewPath": "QuVa/Templates/Point View",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\t\tbackground \u003d {\"classes\": \"Page/FaceplateHover\"}\n\t\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "ZONEB_SensorsFP"
+        },
+        "position": {
+          "height": 0.0775,
+          "width": 0.0625,
+          "x": 0.4175,
+          "y": 0.7832
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "PLCName": "[Ignition_ubuntu_edge]",
+          "pointNameHum": "EAST_STOR_H_01",
+          "pointNameTemp": "EAST_STOR_T_01"
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "Y-qon4oh",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "title": "{/root/ZONEC_SensorsFP.custom.pointNameTemp} / {/root/ZONEC_SensorsFP.custom.pointNameHum}",
+                "type": "open",
+                "viewParams": {
+                  "PLCName": "{/root/ZONEC_SensorsFP.custom.PLCName}",
+                  "pointName": "{/root/ZONEC_SensorsFP.custom.pointNameTemp}",
+                  "pointName2": "{/root/ZONEC_SensorsFP.custom.pointNameHum}"
+                },
+                "viewPath": "QuVa/Templates/Point View",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\t\tbackground \u003d {\"classes\": \"Page/FaceplateHover\"}\n\t\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "ZONEC_SensorsFP"
+        },
+        "position": {
+          "height": 0.0775,
+          "width": 0.0619,
+          "x": 0.6497,
+          "y": 0.3846
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "custom": {
+          "PLCName": "[Ignition_ubuntu_edge]",
+          "equipmentType": "Coolers",
+          "pointName": "WEST_COOLER_DT820PD_T_01"
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "draggable": true,
+                "id": "xcmu0WRr",
+                "modal": false,
+                "overlayDismiss": false,
+                "resizable": true,
+                "showCloseIcon": true,
+                "title": "{/root/WEST_COOLER_DT820PD_T_01_FP.custom.pointName}",
+                "type": "open",
+                "viewParams": {
+                  "PLCName": "{/root/WEST_COOLER_DT820PD_T_01_FP.custom.PLCName}",
+                  "equipmentType": "{/root/WEST_COOLER_DT820PD_T_01_FP.custom.equipmentType}",
+                  "pointName": "{/root/WEST_COOLER_DT820PD_T_01_FP.custom.pointName}"
+                },
+                "viewPath": "QuVa/Templates/Point View Single",
+                "viewportBound": false
+              },
+              "scope": "C",
+              "type": "popup"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\t\tbackground \u003d {\"classes\": \"Page/FaceplateHover\"}\n\t\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "WEST_COOLER_DT820PD_T_01_FP"
+        },
+        "position": {
+          "height": 0.0838,
+          "width": 0.055,
+          "x": 0.2148,
+          "y": 0.6194
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": 0.0347,
+      "y": -0.0678
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

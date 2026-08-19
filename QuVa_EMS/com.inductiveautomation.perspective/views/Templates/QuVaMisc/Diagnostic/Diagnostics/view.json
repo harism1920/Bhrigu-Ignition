@@ -1,0 +1,46 @@
+{
+  "custom": {},
+  "params": {},
+  "permissions": {
+    "securityLevels": [],
+    "type": "AnyOf"
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "DiagnosticsLarge"
+        },
+        "position": {
+          "size": "large"
+        },
+        "props": {
+          "path": "QuVaMisc/Diagnostic/Framework/DiagnosticsLargeView"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "DiagnosticsMobile"
+        },
+        "props": {
+          "path": "Templates/QuVaMisc/Diagnostic/Framework/DiagnosticsLargeView"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "breakpoint": 770
+    },
+    "type": "ia.container.breakpt"
+  }
+}

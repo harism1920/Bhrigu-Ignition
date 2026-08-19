@@ -1,0 +1,564 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 212,
+      "width": 815
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "25px"
+            },
+            "props": {
+              "color": "#808080",
+              "path": "material/sticky_note_2",
+              "style": {
+                "marginLeft": "15px",
+                "marginRight": "15px",
+                "marginTop": "5px"
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "87px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/MediumText",
+                "color": "#808080",
+                "marginTop": "5px",
+                "textAlign": "left"
+              },
+              "text": "Database"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Value"
+            },
+            "position": {
+              "basis": "250px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": ""
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tres \u003d system.tag.browse(\"[System]Gateway/Database\").results\n\tfor result in res:\n\t\tDatabaseTagPath \u003d str(result[\u0027fullPath\u0027])\n\t\tDatabaseName \u003d DatabaseTagPath.split(\u0027/\u0027)[2]\n\treturn DatabaseName",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Text/SmallText",
+                "color": "#808080",
+                "fontWeight": "normal",
+                "marginLeft": "30px",
+                "marginTop": "5px",
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Header"
+        },
+        "position": {
+          "basis": "60px"
+        },
+        "props": {
+          "alignItems": "center"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "custom": {
+                  "properties": {
+                    "arcBackgroundColor": "#24263B",
+                    "arcColorGradient1": "#B9BBB6",
+                    "arcColorGradient2": "#D22B2B",
+                    "label": "Pressure",
+                    "maxValue": 100,
+                    "unit": "%"
+                  }
+                },
+                "meta": {
+                  "name": "simpleGauge"
+                },
+                "position": {
+                  "basis": "50px",
+                  "grow": 7
+                },
+                "propConfig": {
+                  "custom.properties.value": {
+                    "binding": {
+                      "config": {
+                        "queryPath": "DatabaseDiskUtilizationQuery"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tdata \u003d system.dataset.toPyDataSet(value)\n\tutilization \u003d data[0][\u0027Utilization\u0027]\n\treturn round(utilization,1)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "query"
+                    }
+                  },
+                  "props.elements[0].elements[0].elements[0].style.stopColor": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.properties.arcColorGradient1"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.elements[0].elements[0].elements[1].style.stopColor": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.properties.arcColorGradient2"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.elements[1].elements[0].stroke.paint": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.properties.arcBackgroundColor"
+                      },
+                      "type": "property"
+                    }
+                  },
+                  "props.elements[1].elements[1].style.stroke-dashoffset": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.properties.value"
+                      },
+                      "transforms": [
+                        {
+                          "expression": "134-(({this.custom.properties.value}/{this.custom.properties.maxValue})*134)",
+                          "type": "expression"
+                        },
+                        {
+                          "code": "\tif value \u003c 0:\n\t\treturn 0\n\telif value \u003e 134:\n\t\treturn 134\n\telse:\n\t\treturn value",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.elements[1].elements[2].elements[0].text": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.properties.value"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\treturn round(value,2)",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "property"
+                    }
+                  },
+                  "props.elements[1].elements[3].elements[0].text": {
+                    "binding": {
+                      "config": {
+                        "path": "this.custom.properties.unit"
+                      },
+                      "type": "property"
+                    }
+                  }
+                },
+                "props": {
+                  "elements": [
+                    {
+                      "elements": [
+                        {
+                          "elements": [
+                            {
+                              "id": "stop859",
+                              "name": "stop859",
+                              "offset": ".27",
+                              "stopColor": "",
+                              "stopOpacity": 0,
+                              "style": {
+                                "stopOpacity": 2
+                              },
+                              "type": "stop"
+                            },
+                            {
+                              "id": "stop861",
+                              "name": "stop861",
+                              "offset": ".6",
+                              "stopColor": "",
+                              "stopOpacity": 0,
+                              "style": {
+                                "stopOpacity": 2
+                              },
+                              "type": "stop"
+                            }
+                          ],
+                          "id": "linearGradient863",
+                          "name": "linearGradient863",
+                          "type": "linearGradient"
+                        },
+                        {
+                          "gradientTransform": "translate(-61.93965,4.5430594)",
+                          "gradientUnits": "userSpaceOnUse",
+                          "href": "#linearGradient863",
+                          "id": "linearGradient865",
+                          "name": "linearGradient865",
+                          "type": "linearGradient",
+                          "x1": 13,
+                          "x2": -4.5,
+                          "y1": 105,
+                          "y2": 94.5
+                        }
+                      ],
+                      "id": "defs2",
+                      "name": "defs2",
+                      "type": "defs"
+                    },
+                    {
+                      "elements": [
+                        {
+                          "cx": -32.041725,
+                          "cy": "95.824318",
+                          "fill": {
+                            "paint": "transparent",
+                            "rule": "evenodd"
+                          },
+                          "id": "path837",
+                          "name": "path837",
+                          "r": "21.43125",
+                          "stroke": {
+                            "dasharray": "none",
+                            "linecap": "round",
+                            "linejoin": "round",
+                            "miterlimit": "4",
+                            "opacity": 1,
+                            "width": "5.29167"
+                          },
+                          "type": "circle"
+                        },
+                        {
+                          "d": "m -32.046923,74.393077 a 21.43125,21.43125 0 0 1 21.436386,21.381625 21.43125,21.43125 0 0 1 -21.33714,21.480668 21.43125,21.43125 0 0 1 -21.524854,-21.292564 21.43125,21.43125 0 0 1 21.247893,-21.56895",
+                          "fill": {
+                            "paint": "transparent",
+                            "rule": "evenodd"
+                          },
+                          "id": "circle849",
+                          "name": "circle849",
+                          "stroke": {
+                            "dasharray": "none",
+                            "linecap": "round",
+                            "linejoin": "round",
+                            "miterlimit": 4,
+                            "opacity": "1",
+                            "url": "url(#linearGradient865)",
+                            "width": "5.29167"
+                          },
+                          "style": {
+                            "opacity": 1,
+                            "stroke-dasharray": 134,
+                            "transition": "linear 0.5s"
+                          },
+                          "type": "path"
+                        },
+                        {
+                          "elements": [
+                            {
+                              "fill": {
+                                "paint": "#808080"
+                              },
+                              "id": "tspan880",
+                              "name": "tspan880",
+                              "stroke": {
+                                "width": "0.384469"
+                              },
+                              "style": {
+                                "fontSize": "12px",
+                                "textAlign": "center",
+                                "textAnchor": "middle"
+                              },
+                              "type": "tspan",
+                              "x": "-32.203171",
+                              "y": 99.4036
+                            }
+                          ],
+                          "fill": {
+                            "opacity": 1,
+                            "paint": "#FFFFFF"
+                          },
+                          "id": "text882",
+                          "name": "text882",
+                          "stroke": {
+                            "paint": "transparent",
+                            "width": "0.384469"
+                          },
+                          "style": {
+                            "fontFamily": "sans-serif",
+                            "fontSize": "15.3787px",
+                            "fontStyle": "normal",
+                            "fontWeight": "normal",
+                            "lineHeight": "1.25",
+                            "opacity": "0.991",
+                            "textAlign": "center",
+                            "textAnchor": "middle"
+                          },
+                          "text": "",
+                          "type": "text",
+                          "x": "-32.203171",
+                          "y": 99.4036
+                        },
+                        {
+                          "elements": [
+                            {
+                              "fill": {
+                                "paint": "#808080"
+                              },
+                              "id": "tspan880-9",
+                              "name": "tspan880-9",
+                              "stroke": {
+                                "width": 0.13695
+                              },
+                              "style": {
+                                "textAlign": "center",
+                                "textAnchor": "middle"
+                              },
+                              "type": "tspan",
+                              "x": "-32.041725",
+                              "y": "110.43338"
+                            }
+                          ],
+                          "fill": {
+                            "opacity": 1,
+                            "paint": "#cccccc"
+                          },
+                          "id": "text882-0",
+                          "name": "text882-0",
+                          "stroke": {
+                            "paint": "transparent",
+                            "width": "0.13695"
+                          },
+                          "style": {
+                            "fontFamily": "sans-serif",
+                            "fontSize": "5.47799px",
+                            "fontStyle": "normal",
+                            "fontWeight": "normal",
+                            "lineHeight": "1.25",
+                            "opacity": "0.991",
+                            "textAlign": "center",
+                            "textAnchor": "middle"
+                          },
+                          "text": "",
+                          "type": "text",
+                          "x": "-32.041725",
+                          "y": "110.43338"
+                        }
+                      ],
+                      "id": "layer1",
+                      "name": "layer1",
+                      "transform": "translate(56.11881,-71.747233)",
+                      "type": "group"
+                    }
+                  ],
+                  "style": {
+                    "marginTop": "5px"
+                  },
+                  "viewBox": "0 0 48.154884 48.155201"
+                },
+                "type": "ia.shapes.svg"
+              },
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "15px"
+                },
+                "props": {
+                  "alignVertical": "top",
+                  "style": {
+                    "classes": "Text/SmallText",
+                    "fontWeight": "normal",
+                    "marginBottom": "10px",
+                    "marginTop": "5px"
+                  },
+                  "text": "Disk Utilization",
+                  "textStyle": {
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "DatabaseDiskUtilization"
+            },
+            "position": {
+              "basis": "210px"
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Label"
+                },
+                "position": {
+                  "basis": "28px"
+                },
+                "props": {
+                  "style": {
+                    "classes": "Text/SmallText",
+                    "color": "#000000",
+                    "fontWeight": "normal",
+                    "textAlign": "center"
+                  },
+                  "text": "Database Size:"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Label_0"
+                },
+                "position": {
+                  "basis": "24px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "queryPath": "DataBaseSizeQuery"
+                      },
+                      "transforms": [
+                        {
+                          "code": "\tdata \u003d system.dataset.toPyDataSet(value)\n\tsize \u003d data[0][\u0027size\u0027]\n\treturn str(size) + \u0027 GB\u0027",
+                          "type": "script"
+                        }
+                      ],
+                      "type": "query"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "Text/SmallText",
+                    "color": "#000000",
+                    "fontWeight": "normal",
+                    "textAlign": "center"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "300px"
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center",
+              "style": {
+                "backgroundColor": "#D3D3D3",
+                "borderBottomLeftRadius": 10,
+                "borderBottomRightRadius": 10,
+                "borderTopLeftRadius": 10,
+                "borderTopRightRadius": 10,
+                "color": "#FFFFFF",
+                "marginBottom": "15px",
+                "marginTop": "15px",
+                "opacity": "0.7",
+                "overflow": "hidden",
+                "whiteSpace": "normal"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 4
+        },
+        "props": {
+          "justify": "space-evenly"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "propConfig": {
+      "custom.CDriveDiskUtilizationQuery": {
+        "binding": {
+          "config": {
+            "queryPath": "DatabaseDiskUtilizationQuery"
+          },
+          "type": "query"
+        }
+      },
+      "custom.DataBaseSizeValueQuery": {
+        "binding": {
+          "config": {
+            "queryPath": "DataBaseSizeQuery"
+          },
+          "type": "query"
+        }
+      },
+      "custom.DataBaseValues": {
+        "binding": {
+          "config": {
+            "queryPath": "DiagnosticDatabaseQuery"
+          },
+          "type": "query"
+        }
+      }
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

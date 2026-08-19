@@ -1,0 +1,12 @@
+{
+  "base": {
+    "style": {
+      "color": "#FFFFFF",
+      "cursor": "pointer",
+      "fontFamily": "Helvetica",
+      "fontSize": "calc(1.35*(1vh + 1vw)) ",
+      "fontWeight": "normal",
+      "textAlign": "center"
+    }
+  }
+}

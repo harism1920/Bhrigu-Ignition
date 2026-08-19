@@ -1,0 +1,41 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Table"
+        },
+        "position": {
+          "height": 400,
+          "width": 400,
+          "x": 154,
+          "y": 242
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "config": {
+                "expression": "true\r\n"
+              },
+              "transforms": [
+                {
+                  "expression": "runScript(\"system.dataset.toDataSet([\u0027TagsSelected\u0027], [[\u0027[JSOQUVBMBSRV01]RM CLEAN/B1/RM_131A_DIRTY\u0027], [\u0027[JSOQUVBMBSRV01]RM CLEAN/B1/RM_173_DIRTY\u0027]])\")\r\n",
+                  "type": "expression"
+                }
+              ],
+              "type": "expr"
+            }
+          }
+        },
+        "type": "ia.display.table"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}

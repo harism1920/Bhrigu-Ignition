@@ -1,0 +1,220 @@
+{
+  "custom": {},
+  "params": {
+    "ID": "value",
+    "alarmName": "value",
+    "emailAddress": "aaron.wong@jsatautomation.com",
+    "firstName": "Aaron",
+    "lastName": "Wong",
+    "phoneNumber": ""
+  },
+  "propConfig": {
+    "params.ID": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.alarmName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.emailAddress": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.firstName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.lastName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.phoneNumber": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 30,
+      "width": 599
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "path": "material/person",
+          "style": {
+            "borderStyle": "none",
+            "classes": "Hover",
+            "margin": "0 10px"
+          }
+        },
+        "type": "ia.display.icon"
+      },
+      {
+        "meta": {
+          "name": "Name"
+        },
+        "position": {
+          "basis": "100px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "firstName": "{view.params.firstName}",
+                  "lastName": "{view.params.lastName}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "expression": "{value}[\u0027firstName\u0027] + \" \" + {value}[\u0027lastName\u0027]",
+                  "type": "expression"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "overflow": "hidden",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Email"
+        },
+        "position": {
+          "basis": "200px",
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "path": "view.params.emailAddress"
+              },
+              "transforms": [
+                {
+                  "expression": "!isNull({value})",
+                  "type": "expression"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.emailAddress"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "enabled": false,
+          "style": {
+            "backgroundColor": "white",
+            "borderStyle": "none",
+            "classes": "Text/SmallText",
+            "opacity": "80%"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "Phone"
+        },
+        "position": {
+          "basis": "30px",
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "!isNull({../Phone.props.text})"
+              },
+              "type": "expr"
+            }
+          },
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.phoneNumber"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "transparent",
+            "borderStyle": "none",
+            "classes": "Text/Text/SmallText",
+            "opacity": "80%"
+          }
+        },
+        "type": "ia.input.text-field"
+      },
+      {
+        "meta": {
+          "name": "alarmName"
+        },
+        "position": {
+          "basis": "30px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.alarmName"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "transparent",
+            "borderStyle": "none",
+            "classes": "Text/Text/SmallText",
+            "opacity": "80%"
+          }
+        },
+        "type": "ia.input.text-field"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "borderRadius": "10px",
+        "boxShadow": "0px 0px 5px black",
+        "classes": "Text/Text/SmallText",
+        "margin": "5px 0px",
+        "textAlign": "start"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

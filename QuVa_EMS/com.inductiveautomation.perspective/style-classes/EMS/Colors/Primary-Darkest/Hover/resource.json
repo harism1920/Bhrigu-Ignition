@@ -1,0 +1,17 @@
+{
+  "scope": "G",
+  "documentation": "Set the initial Opacity before Mouse Hover:\n\tBase Style \u003e\u003e opacity (default: 0.20)\n\nSet the Mouse Hover Opacity:\n\tElement State [Hover] \u003e\u003e  100% \u003e\u003e opacity (default: 0.50)",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "style.json"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "QVNBNB01",
+      "timestamp": "2024-08-27T16:21:55Z"
+    },
+    "lastModificationSignature": "c1749be4b5b0ea1bbb3062bdcceb11a77b2bd9231c0d9077201d490a719a4efc"
+  }
+}

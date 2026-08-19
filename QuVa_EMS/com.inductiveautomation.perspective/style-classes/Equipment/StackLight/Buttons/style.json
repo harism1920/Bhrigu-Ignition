@@ -1,0 +1,15 @@
+{
+  "base": {
+    "style": {
+      "cursor": "pointer"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "disabled",
+      "style": {
+        "opacity": "0.30"
+      }
+    }
+  ]
+}

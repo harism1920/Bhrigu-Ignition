@@ -1,0 +1,877 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 968,
+      "width": 1700
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Temperature Table"
+            },
+            "position": {
+              "basis": "487px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data[0].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM TEMP/WEST_STOR_T_01/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[1].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM TEMP/WEST_STOR_T_02/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[2].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM TEMP/EAST_STOR_T_01/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[3].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM TEMP/EAST_STOR_T_02/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[4].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM TEMP/DEA_VAULT_T_01/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[5].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM TEMP/DEA_VAULT_T_02/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[6].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]Coolers/WI_COOLER_T_01/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[7].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]Coolers/WI_COOLER_T_02/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[8].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]Coolers/PHX_REF_0003/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[9].Temperature": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]Coolers/PHX_REF_0004/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "cells": {
+                "style": {
+                  "classes": "Page/TableSpacing"
+                }
+              },
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Sensor",
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "left",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "RoomName",
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Room Name"
+                  },
+                  "justify": "auto",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Temperature",
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Temperature (°C)"
+                  },
+                  "justify": "auto",
+                  "number": "value",
+                  "numberFormat": "0,0.0",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                }
+              ],
+              "data": [
+                {
+                  "RoomName": "WEST",
+                  "Sensor": {
+                    "value": "WEST_STOR_T_01"
+                  }
+                },
+                {
+                  "RoomName": "WEST",
+                  "Sensor": {
+                    "value": "WEST_STOR_T_02"
+                  }
+                },
+                {
+                  "RoomName": "EAST",
+                  "Sensor": {
+                    "value": "EAST_STOR_T_01"
+                  }
+                },
+                {
+                  "RoomName": "EAST",
+                  "Sensor": {
+                    "value": "EAST_STOR_T_02"
+                  }
+                },
+                {
+                  "RoomName": "DEA VAULT",
+                  "Sensor": {
+                    "value": "DEA_VAULT_T_01"
+                  }
+                },
+                {
+                  "RoomName": "DEA VAULT",
+                  "Sensor": {
+                    "value": "DEA_VAULT_T_02"
+                  }
+                },
+                {
+                  "RoomName": "WALK-IN COOLER",
+                  "Sensor": {
+                    "value": "WI_COOLER_T_01"
+                  }
+                },
+                {
+                  "RoomName": "WALK-IN COOLER",
+                  "Sensor": {
+                    "value": "WI_COOLER_T_02"
+                  }
+                },
+                {
+                  "RoomName": "FRIDGE",
+                  "Sensor": {
+                    "value": "PHX_REF_0003"
+                  }
+                },
+                {
+                  "RoomName": "FRIDGE",
+                  "Sensor": {
+                    "value": "PHX_REF_0004"
+                  }
+                }
+              ],
+              "selection": {
+                "data": [
+                  {
+                    "RoomName": "FRIDGE",
+                    "Sensor": {
+                      "value": "PHX_REF_0003"
+                    },
+                    "Temperature": 24.543
+                  }
+                ],
+                "selectedRow": 8
+              }
+            },
+            "type": "ia.display.table"
+          },
+          {
+            "meta": {
+              "name": "Label"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Humidity Table"
+            },
+            "position": {
+              "basis": "475px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data[0].RelativeHumidity": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM HUM/WEST_STOR_H_01/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[1].RelativeHumidity": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM HUM/WEST_STOR_H_02/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[2].RelativeHumidity": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM HUM/EAST_STOR_H_01/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.data[3].RelativeHumidity": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "direct",
+                    "tagPath": "[Ignition_ubuntu_edge]RM HUM/EAST_STOR_H_02/Present_Value"
+                  },
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Sensor",
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "RoomName",
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Room Name"
+                  },
+                  "justify": "auto",
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "RelativeHumidity",
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Relative Humidity (%RH)"
+                  },
+                  "justify": "auto",
+                  "number": "value",
+                  "numberFormat": "0,0.0",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                }
+              ],
+              "data": [
+                {
+                  "RoomName": "WEST",
+                  "Sensor": "WEST_STOR_H_01"
+                },
+                {
+                  "RoomName": "WEST",
+                  "Sensor": "WEST_STOR_H_02"
+                },
+                {
+                  "RoomName": "EAST",
+                  "Sensor": "EAST_STOR_H_01"
+                },
+                {
+                  "RoomName": "EAST",
+                  "Sensor": "EAST_STOR_H_02"
+                }
+              ]
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "SensorTables"
+        },
+        "position": {
+          "height": 0.5176,
+          "width": 0.9582,
+          "x": 0.0206,
+          "y": 0.0596
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Label",
+          "tooltip": {
+            "location": "center-left"
+          }
+        },
+        "position": {
+          "height": 0.0331,
+          "width": 0.3065,
+          "x": 0.3443,
+          "y": 0.0152
+        },
+        "props": {
+          "style": {
+            "classes": "Title/Text"
+          },
+          "text": "MONITORING SUMMARY",
+          "textStyle": {
+            "classes": "Title/SummaryTitle",
+            "color": "Black",
+            "fontFamily": "Noto Sans",
+            "whiteSpace": "nowrap"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "AlarmStatusTable"
+            },
+            "position": {
+              "basis": "800px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.enableAcknowledge": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableShelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableUnshelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\")"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "columns": {
+                "active": {
+                  "displayPath": {
+                    "order": 2
+                  },
+                  "label": {
+                    "enabled": true,
+                    "order": 1
+                  },
+                  "priority": {
+                    "order": 3
+                  },
+                  "source": {
+                    "order": 5
+                  },
+                  "state": {
+                    "order": 4
+                  }
+                }
+              },
+              "rowStyles": {
+                "activeAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ActAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ActAck"
+                    }
+                  }
+                },
+                "activeUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Blinking_High__ActUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Blinking_Low__ActUnack"
+                    }
+                  }
+                },
+                "clearAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrAck"
+                    }
+                  }
+                },
+                "clearUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrUnack"
+                    }
+                  }
+                }
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": [
+                {
+                  "enabled": true,
+                  "name": "filterAlarm",
+                  "script": "\tPaths \u003d [\"ignition_ubuntu_edge\"]\n\t\n\tdisplay \u003d str(alarmEvent.get(\u0027source\u0027))\n\t\t\n\talarmResult \u003d False\n\t\n\n\tfor i in Paths:\n\t\tif display.find(i) !\u003d -1:\n\t\t\talarmResult \u003d True\n\t\t\n\t\n\treturn alarmResult"
+                }
+              ],
+              "messageHandlers": []
+            },
+            "type": "ia.display.alarmstatustable"
+          }
+        ],
+        "meta": {
+          "name": "AlarmFlex"
+        },
+        "position": {
+          "height": 0.3843,
+          "width": 0.9594,
+          "x": 0.0209,
+          "y": 0.5999
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "backgroundColor": "White",
+        "classes": "Header/Header_1"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

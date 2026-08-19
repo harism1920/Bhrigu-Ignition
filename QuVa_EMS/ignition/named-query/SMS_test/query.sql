@@ -1,0 +1,1 @@
+SELECT phoneNumber FROM Users WHERE ID = 45;

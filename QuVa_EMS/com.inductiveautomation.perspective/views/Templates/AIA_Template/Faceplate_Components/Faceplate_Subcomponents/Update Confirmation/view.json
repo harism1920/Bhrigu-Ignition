@@ -1,0 +1,111 @@
+{
+  "custom": {},
+  "params": {
+    "message": "value",
+    "popupType": "value"
+  },
+  "propConfig": {
+    "params.message": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.popupType": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 81,
+      "width": 205
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 0.32,
+          "width": 0.5233,
+          "x": 0.2104,
+          "y": 0.109
+        },
+        "props": {
+          "style": {
+            "classes": "Page/Alarm/TextCenter"
+          },
+          "text": "Are you sure?",
+          "textStyle": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t# Close the popup if No is clicked on the confirmation popup\n\tsystem.perspective.closePopup(\u0027Update Confirmation\u0027)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "No Button"
+        },
+        "position": {
+          "height": 0.358,
+          "width": 0.2537,
+          "x": 0.1822,
+          "y": 0.5052
+        },
+        "props": {
+          "primary": false,
+          "text": "No"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\t# Require authorization when Yes is clicked on confirmation popup\n\tsystem.perspective.authenticationChallenge(idp\u003d\"Auth0\", timeout \u003d 1, payload \u003d {\"type\":\"updateAlarm\"}, framing \u003d \"new\")"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Yes Button"
+        },
+        "position": {
+          "height": 0.358,
+          "width": 0.2537,
+          "x": 0.5204,
+          "y": 0.5071
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#3570A7"
+          },
+          "text": "Yes"
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

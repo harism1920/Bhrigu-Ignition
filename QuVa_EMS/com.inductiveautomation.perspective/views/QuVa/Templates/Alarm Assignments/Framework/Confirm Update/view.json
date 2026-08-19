@@ -1,0 +1,124 @@
+{
+  "custom": {},
+  "params": {
+    "confirmMessage": "value",
+    "confirmType": "value",
+    "id": "value",
+    "optionalParameters": {}
+  },
+  "propConfig": {
+    "params.confirmMessage": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.confirmType": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.optionalParameters": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 150,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 48,
+          "width": 279,
+          "x": 11.01,
+          "y": 20.14
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.confirmMessage"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "classes": "Page/Alarm/TextCenter"
+          },
+          "textStyle": {
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tsystem.perspective.sendMessage(self.view.params.confirmType, payload \u003d {\"confirm\": True, \"id\": self.view.params.id, \"optionalParameters\": self.view.params.optionalParameters}, scope \u003d \"page\")\n\tsystem.perspective.closePopup(self.view.params.id)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Yes"
+        },
+        "position": {
+          "height": 34.01,
+          "width": 80.01,
+          "x": 175.98,
+          "y": 87.01
+        },
+        "props": {
+          "text": "Yes"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\tsystem.perspective.sendMessage(self.view.params.confirmType, payload \u003d  {\"confirm\": False, \"id\": self.view.params.id, \"optionalParameters\": self.view.params.optionalParameters}, scope \u003d \"page\")\n\tsystem.perspective.closePopup(self.view.params.id)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "No"
+        },
+        "position": {
+          "height": 34.01,
+          "width": 80.01,
+          "x": 39.9487,
+          "y": 87.01
+        },
+        "props": {
+          "primary": false,
+          "text": "No"
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}

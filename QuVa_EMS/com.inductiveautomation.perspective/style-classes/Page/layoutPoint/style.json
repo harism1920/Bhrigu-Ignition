@@ -1,0 +1,15 @@
+{
+  "base": {
+    "style": {
+      "backgroundColor": "#AAAAAA",
+      "color": "#000000",
+      "cursor": "pointer",
+      "fontSize": "8px",
+      "fontWeight": "normal",
+      "overflow": "hidden",
+      "overflowX": "hidden",
+      "overflowY": "hidden",
+      "textAlign": "center"
+    }
+  }
+}

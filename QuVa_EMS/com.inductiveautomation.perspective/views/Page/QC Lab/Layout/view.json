@@ -1,0 +1,290 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "page": "/QC-Testing-Inspection-Room-126"
+              },
+              "scope": "C",
+              "type": "nav"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"Page/Alarm/Hover\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Testing_Navi"
+        },
+        "position": {
+          "height": 0.4512,
+          "width": 0.155,
+          "x": 0.5091,
+          "y": 0.0103
+        },
+        "props": {
+          "textstyle": {
+            "classes": ""
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "QC Lab Layout"
+        },
+        "position": {
+          "height": 0.995,
+          "width": 0.34,
+          "x": 0.3316,
+          "y": 0.0002
+        },
+        "props": {
+          "fit": {
+            "mode": "percent"
+          },
+          "source": "/system/images/Builtin/Large Images/QC Lab Layout.PNG"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "page": "/QC-Micro-Room-116"
+              },
+              "scope": "C",
+              "type": "nav"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"Page/Alarm/Hover\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "QC_Micro_Navi"
+        },
+        "position": {
+          "height": 0.2188,
+          "width": 0.0881,
+          "x": 0.3953,
+          "y": 0.6126
+        },
+        "props": {
+          "style": {
+            "classes": "Page/RoomLabel"
+          },
+          "text": "QC Micro - Clean Room 116",
+          "textstyle": {
+            "classes": ""
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "page": "/QC-Bacterial-Culture-Room-118"
+              },
+              "scope": "C",
+              "type": "nav"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"Page/Alarm/Hover\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "QC_Bacterial Navi"
+        },
+        "position": {
+          "height": 0.1363,
+          "width": 0.0862,
+          "x": 0.3958,
+          "y": 0.8427
+        },
+        "props": {
+          "style": {
+            "classes": "Page/RoomLabel"
+          },
+          "text": "QC Micro - Dirty Room 118",
+          "textstyle": {
+            "classes": ""
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "RM126_INC0005_T_01"
+        },
+        "position": {
+          "height": 0.0413,
+          "width": 0.055,
+          "x": 0.5055,
+          "y": 0.0911
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM126_INC0005_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM126_FRZ0001_T_01"
+        },
+        "position": {
+          "height": 0.0413,
+          "width": 0.055,
+          "x": 0.5236,
+          "y": 0.4334
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM126_FRZ0001_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM126_REF0001_T_01"
+        },
+        "position": {
+          "height": 0.0413,
+          "width": 0.055,
+          "x": 0.5842,
+          "y": 0.4334
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM126_REF0001_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM132_REF0006_T_01"
+        },
+        "position": {
+          "height": 0.0413,
+          "width": 0.055,
+          "x": 0.428,
+          "y": 0.6284
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM116_REF0006_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM118_INC0006_T_01"
+        },
+        "position": {
+          "height": 0.0413,
+          "width": 0.055,
+          "x": 0.4311,
+          "y": 0.8521
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM118_INC0006_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM118_INC0007_T_02"
+        },
+        "position": {
+          "height": 0.0413,
+          "width": 0.055,
+          "x": 0.3942,
+          "y": 0.9446
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM118_INC0007_T_02"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": 0.0347,
+      "y": -0.0678
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

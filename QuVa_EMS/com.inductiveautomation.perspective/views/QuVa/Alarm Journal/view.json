@@ -1,0 +1,349 @@
+{
+  "custom": {},
+  "params": {},
+  "propConfig": {
+    "params.feature": {
+      "paramDirection": "input"
+    },
+    "params.key": {
+      "paramDirection": "input"
+    },
+    "params.tier1": {
+      "paramDirection": "input"
+    },
+    "params.tier2": {
+      "paramDirection": "input"
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "width": 998
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "50px"
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "White"
+          },
+          "text": "ALARMS",
+          "textStyle": {
+            "classes": "Title/LargeTitle"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "AlarmJournalTable"
+            },
+            "propConfig": {
+              "props.dateRange.historical.endDate": {
+                "binding": {
+                  "config": {
+                    "expression": "midnight(now(3600000))"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.dateRange.historical.startDate": {
+                "binding": {
+                  "config": {
+                    "path": "this.props.dateRange.historical.endDate"
+                  },
+                  "transforms": [
+                    {
+                      "expression": "dateArithmetic({value},-1,\u0027week\u0027)",
+                      "type": "expression"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "columns": {
+                "displayPath": {
+                  "enabled": true,
+                  "order": 2
+                },
+                "eventId": {
+                  "enabled": false
+                },
+                "eventTime": {
+                  "sort": "descending"
+                },
+                "source": {
+                  "enabled": false
+                }
+              },
+              "dateRange": {
+                "historical": {},
+                "mode": "historical",
+                "realtime": {
+                  "interval": 1,
+                  "unit": "days"
+                }
+              },
+              "filter": {
+                "conditions": {
+                  "provider": "JSOQUVBMBSRV01"
+                }
+              },
+              "name": "Alarm_Journal",
+              "rowStyles": {
+                "acked": {
+                  "base": {
+                    "classes": "Alarm_Messages/Static_Low_ClrUnack"
+                  },
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrUnack"
+                    }
+                  }
+                },
+                "active": {
+                  "base": {
+                    "backgroundColor": "#DB3939"
+                  },
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ActAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ActAck"
+                    }
+                  }
+                },
+                "cleared": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrAck"
+                    }
+                  }
+                }
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": [
+                {
+                  "enabled": true,
+                  "name": "filterAlarm",
+                  "script": "\tif \u0027PLUMAT\u0027 in str(alarmEvent.get(\u0027source\u0027)) or \u0027Cycle Stop\u0027 in str(alarmEvent.getDisplayPath()) or \u0027USBMBEDGE\u0027 in str(alarmEvent.get(\u0027source\u0027)): \n\t\treturn False"
+                }
+              ],
+              "messageHandlers": []
+            },
+            "type": "ia.display.alarmjournaltable"
+          },
+          {
+            "meta": {
+              "name": "AlarmStatusTable"
+            },
+            "position": {
+              "tabIndex": 1
+            },
+            "propConfig": {
+              "props.enableAcknowledge": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_ADMIN\", \"Authenticated/Roles/JSATONE_OPR\")"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableShelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_OPR\") \u003d True"
+                  },
+                  "type": "expr"
+                }
+              },
+              "props.enableUnshelve": {
+                "binding": {
+                  "config": {
+                    "expression": "isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_OPR\") \u003d True"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "activeSortOrder": [
+                "activeTime"
+              ],
+              "columns": {
+                "active": {
+                  "activeTime": {
+                    "sort": "descending"
+                  },
+                  "displayPath": {
+                    "order": 2
+                  },
+                  "label": {
+                    "enabled": true,
+                    "order": 1
+                  },
+                  "name": {
+                    "order": 5
+                  },
+                  "priority": {
+                    "order": 3
+                  },
+                  "source": {
+                    "enabled": false
+                  },
+                  "state": {
+                    "order": 4
+                  }
+                }
+              },
+              "enableDetails": false,
+              "filters": {
+                "active": {
+                  "conditions": {
+                    "provider": "JSOQUVBMBSRV01,Ignition_ubuntu_edge,jso-quv-sl-ems-edge-01"
+                  }
+                }
+              },
+              "rowStyles": {
+                "activeAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ActAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ActAck"
+                    }
+                  }
+                },
+                "activeUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Blinking_High__ActUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Blinking_Low__ActUnack"
+                    }
+                  }
+                },
+                "clearAcked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrAck"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrAck"
+                    }
+                  }
+                },
+                "clearUnacked": {
+                  "priorities": {
+                    "high": {
+                      "classes": "Alarm_Messages/Static_High_ClrUnack"
+                    },
+                    "low": {
+                      "classes": "Alarm_Messages/Static_Low_ClrUnack"
+                    }
+                  }
+                }
+              },
+              "style": {
+                "classes": "Page/Alarm/Alarm"
+              }
+            },
+            "scripts": {
+              "customMethods": [],
+              "extensionFunctions": [
+                {
+                  "enabled": true,
+                  "name": "filterAlarm",
+                  "script": "\tif \u0027PLUMAT\u0027 in str(alarmEvent.get(\u0027source\u0027)) or \u0027Cycle Stop\u0027 in str(alarmEvent.getDisplayPath()) or \u0027USBMBEDGE\u0027 in str(alarmEvent.get(\u0027source\u0027)): \n\t\treturn False\n"
+                },
+                {
+                  "enabled": false,
+                  "name": "filterShelvedAlarm",
+                  "script": null
+                }
+              ],
+              "messageHandlers": []
+            },
+            "type": "ia.display.alarmstatustable"
+          },
+          {
+            "meta": {
+              "name": "Alarm Assignments"
+            },
+            "position": {
+              "tabIndex": 2
+            },
+            "props": {
+              "path": "QuVa/Templates/Alarm Assignments/Alarm Assignment_Large"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "TabContainer"
+        },
+        "position": {
+          "basis": "300px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.tabs[2].disabled": {
+            "binding": {
+              "config": {
+                "expression": "!isAuthorized(false, \"Authenticated/Roles/JSATONE_ENG\",\"Authenticated/Roles/JSATONE_ADMIN\")"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "currentTabIndex": 2,
+          "menuType": "modern",
+          "tabSize": {
+            "width": 140
+          },
+          "tabs": [
+            "History",
+            "Alarm Status",
+            {
+              "text": "Alarm Assignments"
+            }
+          ]
+        },
+        "type": "ia.container.tab"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-start",
+      "direction": "column",
+      "style": {
+        "classes": "Page/Alarm/Page Page/Page"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "base": {
+    "style": {
+      "overflow": "hidden"
+    }
+  },
+  "variants": [
+    {
+      "pseudo": "hover",
+      "style": {
+        "overflow": "auto"
+      }
+    }
+  ]
+}

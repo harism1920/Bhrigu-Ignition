@@ -1,0 +1,18 @@
+{
+  "scope": "G",
+  "documentation": "Used as a system control mechanic.\nIf your system does not have a Start/Stop functionality, you will not use this Popup.",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "view.json",
+    "thumbnail.png"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "QVNBNB01",
+      "timestamp": "2024-08-27T16:28:29Z"
+    },
+    "lastModificationSignature": "422e21837dc510bf53faf65f8fe95d4a7994cc3f3b2c053d4f3c7cd94b80af90"
+  }
+}

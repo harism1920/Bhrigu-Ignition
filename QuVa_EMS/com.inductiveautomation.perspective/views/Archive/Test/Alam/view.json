@@ -1,0 +1,145 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1159
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Table"
+        },
+        "position": {
+          "height": 401,
+          "width": 906,
+          "x": 35,
+          "y": 37
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "config": {
+                "avoidScanClassValidation": true,
+                "dateRange": {
+                  "mostRecent": "1",
+                  "mostRecentUnits": "HOUR"
+                },
+                "enableValueCache": true,
+                "ignoreBadQuality": false,
+                "polling": {
+                  "enabled": false,
+                  "rate": "30"
+                },
+                "preventInterpolation": false,
+                "returnFormat": "Wide",
+                "returnSize": {
+                  "type": "RAW"
+                },
+                "tags": [
+                  {
+                    "path": "[sqldb_quv_bnb_eus_01_prod_01/jsoquvbmbsrv01:jsoquvbmbsrv01]fill/plumat_2578/automatic_lockbit"
+                  },
+                  {
+                    "path": "[sqldb_quv_bnb_eus_01_prod_01/jsoquvbmbsrv01:jsoquvbmbsrv01]fill/plumat_2578/process_active"
+                  }
+                ],
+                "valueFormat": "DATASET"
+              },
+              "type": "tag-history"
+            }
+          }
+        },
+        "props": {
+          "selection": {
+            "data": [
+              {
+                "automatic_lockbit": 1,
+                "process_active": 1,
+                "t_stamp": 1786374507677
+              }
+            ],
+            "selectedColumn": "automatic_lockbit",
+            "selectedRow": 29
+          }
+        },
+        "type": "ia.display.table"
+      },
+      {
+        "meta": {
+          "name": "DateTimeInput"
+        },
+        "position": {
+          "height": 32,
+          "width": 170,
+          "x": 1000,
+          "y": 5
+        },
+        "props": {
+          "formattedValue": "Jun 9, 2026 7:31 AM",
+          "value": {
+            "$": [
+              "ts",
+              0,
+              1781176340159
+            ],
+            "$ts": 1780990260000
+          }
+        },
+        "type": "ia.input.date-time-input"
+      },
+      {
+        "meta": {
+          "name": "DateTimeInput_0"
+        },
+        "position": {
+          "height": 32,
+          "width": 170,
+          "x": 980,
+          "y": 231
+        },
+        "props": {
+          "formattedValue": "Jun 11, 2026 11:31 AM",
+          "value": {
+            "$": [
+              "ts",
+              0,
+              1781174105344
+            ],
+            "$ts": 1781177460000
+          }
+        },
+        "type": "ia.input.date-time-input"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tfrom java.io import ByteArrayOutputStream\n\tfrom java.awt import Color\n\tfrom org.apache.poi.xssf.usermodel import XSSFWorkbook, XSSFColor\n\tfrom org.apache.poi.ss.usermodel import (\n\t    Workbook, FillPatternType, HorizontalAlignment,\n\t    VerticalAlignment, BorderStyle, IndexedColors\n\t)\n\tfrom org.apache.poi.ss.util import CellRangeAddress\n\t\n\t\n\tdef isValidTagPath(tagPath):\n\t    try:\n\t        path \u003d str(tagPath)\n\t        if not path.endswith(\"/Present_Value\"):\n\t            return False\n\t        if \"]\" in path:\n\t            path \u003d path.split(\"]\", 1)[1]\n\t        parts \u003d [p for p in path.split(\"/\") if p]\n\t        if len(parts) \u003c 2:\n\t            return False\n\t        if parts[-1] !\u003d \"Present_Value\":\n\t            return False\n\t        return True\n\t    except:\n\t        return False\n\t\n\t\n\t########################################################\n\t# INPUTS\n\t########################################################\n\tselectedTagsDataset \u003d system.dataset.toDataSet([\u0027TagsSelected\u0027], [])\n\tstartDate \u003d system.date.addDays(system.date.now(), -1)\n\tendDate \u003d system.date.now()\n\tpathColumn \u003d \u0027path\u0027\n\treportTitle \u003d \"EMS ALARMS REPORT\"\n\treportSubtitle \u003d \"1 DAY\"\n\t\n\t########################################################\n\t# STEP 1: convert incoming tags dataset -\u003e list of path strings\n\t########################################################\n\ttagsPyDS \u003d system.dataset.toPyDataSet(selectedTagsDataset)\n\ttagHeaders \u003d list(selectedTagsDataset.getColumnNames())\n\tif pathColumn in tagHeaders:\n\t    tags \u003d [str(r[pathColumn]) for r in tagsPyDS]\n\telse:\n\t    tags \u003d [str(r[0]) for r in tagsPyDS]\n\t\n\t########################################################\n\t# STEP 2: query the journal\n\t########################################################\n\tresults \u003d system.alarm.queryJournal(\n\t    journalName   \u003d \u0027Alarm_Journal\u0027,\n\t    startDate     \u003d startDate,\n\t    endDate       \u003d endDate,\n\t    source        \u003d utilFunctions.sourcepath(selectedTagsDataset),\n\t    state         \u003d [\u0027ActiveUnacked\u0027, \u0027ClearUnacked\u0027, \u0027ClearAcked\u0027, \u0027ActiveAcked\u0027],\n\t    priority      \u003d [\u0027Low\u0027, \u0027Medium\u0027, \u0027High\u0027, \u0027Critical\u0027, \u0027Diagnostic\u0027],\n\t    displayPath   \u003d \u0027\u0027,\n\t    includeData   \u003d True,\n\t    includeSystem \u003d False\n\t)\n\t\n\t########################################################\n\t# STEP 3: pull the 5 properties per event\n\t########################################################\n\theaders \u003d [\u0027Timestamp\u0027, \u0027DisplayPath\u0027, \u0027State\u0027, \u0027AckUser\u0027, \u0027AckNotes\u0027]\n\t\n\tfilteredRows \u003d []\n\tfor event in results:\n\t    displayPath \u003d event.get(\u0027DisplayPath\u0027)\n\t\n\t    if not isValidTagPath(displayPath):\n\t        continue\n\t\n\t    tagFilter \u003d not len(tags)\n\t    for tag in tags:\n\t        if tag in str(displayPath):\n\t            tagFilter \u003d True\n\t            break\n\t    if not tagFilter:\n\t        continue\n\t\n\t    ackNotes \u003d event.get(\u0027AckNotes\u0027)\n\t    if not ackNotes:\n\t        ackNotes \u003d \"N/A\"\n\t\n\t    rawTime \u003d event.get(\u0027EventTime\u0027)\n\t    timeStr \u003d system.date.format(rawTime, \"yyyy-MM-dd HH:mm:ss.SSS\") if rawTime else \"\"\n\t\n\t    rowVals \u003d [\n\t        timeStr,\n\t        displayPath,\n\t        event.get(\u0027State\u0027),\n\t        event.get(\u0027AckUser\u0027),\n\t        ackNotes\n\t    ]\n\t    filteredRows.append(rowVals)\n\t\n\t########################################################\n\t# STEP 4: fetch the logo\n\t########################################################\n\tclient \u003d system.net.httpClient()\n\tresponse \u003d client.get(\"https://logo.bhrigu.tech/\")\n\tif not response.good:\n\t    raise Exception(\"Failed to fetch logo: HTTP %s\" % response.statusCode)\n\tlogoBytes \u003d response.getBody()\n\t\n\t########################################################\n\t# STEP 5: build the styled workbook from scratch\n\t########################################################\n\tworkbook \u003d XSSFWorkbook()\n\tsheet \u003d workbook.createSheet(\"Alarms Report\")\n\t\n\tnumCols \u003d len(headers)\n\tLOGO_COL \u003d 0\n\tTITLE_START_COL \u003d 1\n\tTITLE_END_COL \u003d numCols - 1\n\t\n\t# ---- fonts ----\n\ttitleFont \u003d workbook.createFont()\n\ttitleFont.setBold(True)\n\ttitleFont.setFontHeightInPoints(16)\n\ttitleFont.setColor(XSSFColor(Color(31, 56, 100), None))\n\t\n\tsubtitleFont \u003d workbook.createFont()\n\tsubtitleFont.setBold(True)\n\tsubtitleFont.setFontHeightInPoints(12)\n\tsubtitleFont.setColor(XSSFColor(Color(31, 56, 100), None))\n\t\n\theaderFont \u003d workbook.createFont()\n\theaderFont.setBold(True)\n\theaderFont.setColor(IndexedColors.WHITE.getIndex())\n\t\n\t# ---- styles ----\n\tblackBarStyle \u003d workbook.createCellStyle()\n\tblackBarStyle.setFillForegroundColor(IndexedColors.BLACK.getIndex())\n\tblackBarStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND)\n\t\n\ttitleStyle \u003d workbook.createCellStyle()\n\ttitleStyle.setFont(titleFont)\n\ttitleStyle.setAlignment(HorizontalAlignment.CENTER)\n\ttitleStyle.setVerticalAlignment(VerticalAlignment.CENTER)\n\t\n\tsubtitleStyle \u003d workbook.createCellStyle()\n\tsubtitleStyle.setFont(subtitleFont)\n\tsubtitleStyle.setAlignment(HorizontalAlignment.CENTER)\n\tsubtitleStyle.setVerticalAlignment(VerticalAlignment.CENTER)\n\t\n\theaderStyle \u003d workbook.createCellStyle()\n\theaderStyle.setFont(headerFont)\n\theaderStyle.setFillForegroundColor(XSSFColor(Color(79, 129, 189), None))\n\theaderStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND)\n\theaderStyle.setAlignment(HorizontalAlignment.CENTER)\n\theaderStyle.setVerticalAlignment(VerticalAlignment.CENTER)\n\theaderStyle.setBorderBottom(BorderStyle.THIN)\n\theaderStyle.setBorderTop(BorderStyle.THIN)\n\t\n\tdef makeBandStyle(rgb):\n\t    style \u003d workbook.createCellStyle()\n\t    if rgb is not None:\n\t        style.setFillForegroundColor(XSSFColor(Color(*rgb), None))\n\t        style.setFillPattern(FillPatternType.SOLID_FOREGROUND)\n\t    style.setBorderBottom(BorderStyle.THIN)\n\t    return style\n\t\n\tbandLight \u003d makeBandStyle((220, 230, 241))\n\tbandWhite \u003d makeBandStyle(None)\n\t\n\t########################################################\n\t# STEP 6: write the header band (rows 0-3)\n\t########################################################\n\tr0 \u003d sheet.createRow(0)\n\tr0.setHeightInPoints(6)\n\tfor c in range(numCols):\n\t    r0.createCell(c).setCellStyle(blackBarStyle)\n\t\n\tr1 \u003d sheet.createRow(1)\n\tr1.setHeightInPoints(26)\n\ttitleCell \u003d r1.createCell(TITLE_START_COL)\n\ttitleCell.setCellValue(reportTitle)\n\ttitleCell.setCellStyle(titleStyle)\n\tfor c in range(TITLE_START_COL, TITLE_END_COL + 1):\n\t    if c !\u003d TITLE_START_COL:\n\t        r1.createCell(c).setCellStyle(titleStyle)\n\tsheet.addMergedRegion(CellRangeAddress(1, 1, TITLE_START_COL, TITLE_END_COL))\n\t\n\tr2 \u003d sheet.createRow(2)\n\tr2.setHeightInPoints(22)\n\tsubCell \u003d r2.createCell(TITLE_START_COL)\n\tsubCell.setCellValue(reportSubtitle)\n\tsubCell.setCellStyle(subtitleStyle)\n\tfor c in range(TITLE_START_COL, TITLE_END_COL + 1):\n\t    if c !\u003d TITLE_START_COL:\n\t        r2.createCell(c).setCellStyle(subtitleStyle)\n\tsheet.addMergedRegion(CellRangeAddress(2, 2, TITLE_START_COL, TITLE_END_COL))\n\t\n\tsheet.createRow(3)\n\t\n\t########################################################\n\t# STEP 7: insert the logo (spans rows 1-3, column A)\n\t########################################################\n\tpictureIdx \u003d workbook.addPicture(logoBytes, Workbook.PICTURE_TYPE_PNG)\n\thelper \u003d workbook.getCreationHelper()\n\tdrawing \u003d sheet.createDrawingPatriarch()\n\tanchor \u003d helper.createClientAnchor()\n\tanchor.setCol1(LOGO_COL)\n\tanchor.setRow1(1)\n\tanchor.setCol2(LOGO_COL + 1)\n\tanchor.setRow2(4)\n\tdrawing.createPicture(anchor, pictureIdx)\n\t\n\t########################################################\n\t# STEP 8: header row (row 4)\n\t########################################################\n\theaderRowIdx \u003d 4\n\theaderRow \u003d sheet.createRow(headerRowIdx)\n\tfor c, h in enumerate(headers):\n\t    cell \u003d headerRow.createCell(c)\n\t    cell.setCellValue(h)\n\t    cell.setCellStyle(headerStyle)\n\t\n\t########################################################\n\t# STEP 9: data rows with banding (starting row 5)\n\t########################################################\n\tdataStartRow \u003d headerRowIdx + 1\n\tfor i, rowVals in enumerate(filteredRows):\n\t    excelRow \u003d sheet.createRow(dataStartRow + i)\n\t    style \u003d bandLight if (i % 2 \u003d\u003d 0) else bandWhite\n\t    for c, val in enumerate(rowVals):\n\t        cell \u003d excelRow.createCell(c)\n\t        cell.setCellValue(str(val) if val is not None else \"\")\n\t        cell.setCellStyle(style)\n\t\n\t########################################################\n\t# STEP 10: column widths\n\t########################################################\n\tcolWidths \u003d [7000, 8000, 3500, 4500, 8000]\n\tfor c, w in enumerate(colWidths):\n\t    sheet.setColumnWidth(c, w)\n\t\n\t########################################################\n\t# STEP 11: write out and download\n\t########################################################\n\tbaos \u003d ByteArrayOutputStream()\n\tworkbook.write(baos)\n\texcelBytes \u003d baos.toByteArray()\n\tworkbook.close()\n\t\n\tsystem.perspective.download(\n\t    \"EMS_Alarms_Report.xlsx\",\n\t    excelBytes,\n\t    mimeType\u003d\u0027application/vnd.openxmlformats-officedocument.spreadsheetml.sheet\u0027\n\t)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button"
+        },
+        "position": {
+          "height": 34,
+          "width": 80,
+          "x": 447,
+          "y": 523
+        },
+        "type": "ia.input.button"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}

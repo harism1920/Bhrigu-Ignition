@@ -1,0 +1,232 @@
+{
+  "custom": {},
+  "params": {
+    "Building": 1,
+    "Zone": 2
+  },
+  "propConfig": {
+    "params.Building": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.Zone": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 908,
+      "width": 1075
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "45px"
+        },
+        "propConfig": {
+          "props.params.ViewName": {
+            "binding": {
+              "config": {
+                "expression": "\"BUILDING \" + {view.params.Building} + \" ZONE \" + {view.params.Zone} + \" LAYOUT\""
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "path": "QuVa/Templates/EMS Header",
+          "style": {
+            "marginTop": 12
+          }
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Floorplan"
+                },
+                "position": {
+                  "grow": 1
+                },
+                "propConfig": {
+                  "props.path": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"QuVa/BMB/EMS/Zones/B\" + {view.params.Building} + \"_Z\" + {view.params.Zone}"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "params": {
+                    "alarmTags": [],
+                    "syncViewTags": false,
+                    "viewTags": [
+                      "B2-1500_INC0014_T_01",
+                      "B2-1500_INC0015_T_01",
+                      "B2-1500_INC0016_T_01",
+                      "B2-1500_INC0017_T_01",
+                      "B2-1500_INC0018_T_01",
+                      "B2-1500_INC0019_T_01",
+                      "B2-1503_RM_T_01",
+                      "B2-1503_RM_H_01"
+                    ]
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "align": "stretch",
+              "basis": "100%",
+              "grow": 1
+            },
+            "props": {
+              "justify": "center"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "params": {
+                          "Building": "{view.params.Building}"
+                        },
+                        "view": "QuVa/BMB/EMS/Floor Layout"
+                      },
+                      "scope": "C",
+                      "type": "nav"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "LabelBack",
+                  "visible": false
+                },
+                "position": {
+                  "basis": 25
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"TO BUILDING \" + {view.params.Building}"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "params": {
+                          "Building": "{view.params.Building}"
+                        },
+                        "view": "QuVa/BMB/EMS/Floor Layout"
+                      },
+                      "scope": "C",
+                      "type": "nav"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "BuildingThumbnail"
+                },
+                "position": {
+                  "grow": 1,
+                  "shrink": 1.5
+                },
+                "propConfig": {
+                  "props.source": {
+                    "binding": {
+                      "config": {
+                        "expression": "\"/system/images/EMS/BMB/Floorplan/BMB_B\" + {view.params.Building}  + \"_Z\" + {view.params.Zone} + \"_T.svg\""
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "fit": {
+                    "mode": "contain"
+                  },
+                  "style": {
+                    "cursor": "pointer",
+                    "paddingBottom": 2,
+                    "paddingLeft": 5,
+                    "paddingRight": 50,
+                    "paddingTop": 5
+                  }
+                },
+                "type": "ia.display.image"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "align": "flex-start",
+              "basis": 200
+            },
+            "props": {
+              "alignContent": "flex-start",
+              "alignItems": "flex-start",
+              "direction": "column",
+              "justify": "space-between",
+              "style": {
+                "overflow": "hidden"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "align": "auto",
+          "basis": "100%",
+          "grow": 1
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "flex-start"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "center",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

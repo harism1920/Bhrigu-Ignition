@@ -1,0 +1,9 @@
+{
+  "base": {
+    "style": {
+      "color": "#100707",
+      "fontSize": "calc(.6*(1vh + 1vw)) ",
+      "fontWeight": "normal"
+    }
+  }
+}

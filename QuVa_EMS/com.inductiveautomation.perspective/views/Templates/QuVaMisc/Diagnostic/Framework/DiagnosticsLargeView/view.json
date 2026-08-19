@@ -1,0 +1,166 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "props": {
+          "style": {
+            "classes": "Title/LargeTitle",
+            "fontFamily": "sans-serif",
+            "marginBottom": "8px",
+            "marginTop": "10px"
+          },
+          "text": "NETWORK DIAGNOSTICS"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "SystemPerformance"
+                },
+                "position": {
+                  "basis": "400px",
+                  "grow": 1
+                },
+                "props": {
+                  "params": {
+                    "BackupGateway": "vmquvbnbusp01-Backup",
+                    "PrimaryGateway": "vmquvbnbusp01-Master"
+                  },
+                  "path": "Templates/QuVaMisc/Diagnostic/Framework/LargeViewComponents/OPCDeviceComponents/RemoteGateways",
+                  "style": {
+                    "classes": "Page/sectionBorder"
+                  }
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "Clients"
+                },
+                "position": {
+                  "basis": "400px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "isAuthorized(False,\u0027Authenticated/Roles/Administrator\u0027, \u0027Authenticated/Roles/JSATONE_ADMIN\u0027)"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "path": "Templates/QuVaMisc/Diagnostic/Framework/LargeViewComponents/Clients",
+                  "style": {
+                    "classes": "Page/sectionBorder"
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "921px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "RemoteDevices"
+                },
+                "position": {
+                  "basis": "500px",
+                  "grow": 2
+                },
+                "props": {
+                  "path": "Templates/QuVaMisc/Diagnostic/Framework/LargeViewComponents/OPCDeviceComponents/OPCDevices",
+                  "style": {
+                    "classes": "Page/sectionBorder"
+                  }
+                },
+                "type": "ia.display.view"
+              },
+              {
+                "meta": {
+                  "name": "Database"
+                },
+                "position": {
+                  "basis": "120px",
+                  "grow": 1
+                },
+                "propConfig": {
+                  "position.display": {
+                    "binding": {
+                      "config": {
+                        "expression": "isAuthorized(False, \u0027Authenticated/Roles/Administrator\u0027,\u0027Authenticated/Roles/JSATONE_ADMIN\u0027)"
+                      },
+                      "type": "expr"
+                    }
+                  }
+                },
+                "props": {
+                  "path": "Templates/QuVaMisc/Diagnostic/Framework/LargeViewComponents/DatabasePerformanceLarge",
+                  "style": {
+                    "classes": "Page/sectionBorder"
+                  }
+                },
+                "type": "ia.display.view"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer_0"
+            },
+            "position": {
+              "basis": "848px",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Content"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "justify": "space-around"
+    },
+    "type": "ia.container.flex"
+  }
+}

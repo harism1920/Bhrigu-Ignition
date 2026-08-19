@@ -1,0 +1,15 @@
+{
+  "base": {
+    "style": {
+      "color": "#FFFFFF",
+      "fontFamily": "Noto Sans",
+      "fontSize": "60px",
+      "fontWeight": "bold",
+      "overflow": "visible",
+      "overflowWrap": "normal",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "textAlign": "center"
+    }
+  }
+}

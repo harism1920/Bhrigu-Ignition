@@ -1,0 +1,1516 @@
+{
+  "custom": {
+    "SFM": {
+      "SFM1": {
+        "batchTag": "[USBMBEDGE01]NJ_SFM_0001_PROD_BatchRunning",
+        "capRejectTag": "[USBMBEDGE01]PV_AutoScreen_Rejects_CapTorque_CNT/NJ_SFM_0001_PV_AutoScreen_Rejects_CapTorque_CNT/Present_Value",
+        "lotNumTag": "[USBMBEDGE01]PROD_Setup_LOT_Number/NJ_SFM_0001_PROD_Setup_LOT_Number/Present_Value",
+        "particulateCountTag": "[USBMBEDGE01]PV_EnvironmentScreen_ParticulateCounter/NJ_SFM_0001_PV_EnvironmentScreen_ParticulateCounter/Present_Value",
+        "syringeRejectTag": "[USBMBEDGE01]PV_AutoScreen_Rejects_SyringeFill_CNT/NJ_SFM_0001_PV_AutoScreen_Rejects_SyringeFill_CNT/Present_Value",
+        "totalGoodTag": "[USBMBEDGE01]PV_AutoScreen_GoodParts_CNT/NJ_SFM_0001_PV_AutoScreen_GoodParts_CNT/Present_Value",
+        "totalPartsTag": "[USBMBEDGE01]PV_AutoScreen_TotalParts/NJ_SFM_0001_PV_AutoScreen_TotalParts/Present_Value",
+        "totalPurgedTag": "[USBMBEDGE01]PV_AutoScreen_PurgedSyringeQTY/NJ_SFM_0001_PV_AutoScreen_PurgedSyringeQTY/Present_Value",
+        "totalRejectsTag": "[USBMBEDGE01]PV_AutoScreen_RejectParts_CNT/NJ_SFM_0001_PV_AutoScreen_RejectParts_CNT/Present_Value",
+        "visionRejectTag": "[USBMBEDGE01]PV_AutoScreen_Rejects_Vision_CNT/NJ_SFM_0001_PV_AutoScreen_Rejects_Vision_CNT/Present_Value"
+      },
+      "SFM2": {
+        "batchTag": "[USBMBEDGE02]NJ_SFM_0002_PROD_BatchRunning",
+        "capRejectTag": "[USBMBEDGE02]PV_AutoScreen_Rejects_CapTorque_CNT/NJ_SFM_0002_PV_AutoScreen_Rejects_CapTorque_CNT/Present_Value",
+        "lotNumTag": "[USBMBEDGE02]PROD_Setup_LOT_Number/NJ_SFM_0002_PROD_Setup_LOT_Number/Present_Value",
+        "particulateCountTag": "[USBMBEDGE02]PV_EnvironmentScreen_ParticulateCounter/NJ_SFM_0002_PV_EnvironmentScreen_ParticulateCounter/Present_Value",
+        "syringeRejectTag": "[USBMBEDGE02]PV_AutoScreen_Rejects_SyringeFill_CNT/NJ_SFM_0002_PV_AutoScreen_Rejects_SyringeFill_CNT/Present_Value",
+        "totalGoodTag": "[USBMBEDGE02]PV_AutoScreen_GoodParts_CNT/NJ_SFM_0002_PV_AutoScreen_GoodParts_CNT/Present_Value",
+        "totalPartsTag": "[USBMBEDGE02]PV_AutoScreen_TotalParts/NJ_SFM_0002_PV_AutoScreen_TotalParts/Present_Value",
+        "totalPurgedTag": "[USBMBEDGE02]PV_AutoScreen_PurgedSyringeQTY/NJ_SFM_0002_PV_AutoScreen_PurgedSyringeQTY/Present_Value",
+        "totalRejectsTag": "[USBMBEDGE02]PV_AutoScreen_RejectParts_CNT/NJ_SFM_0002_PV_AutoScreen_RejectParts_CNT/Present_Value",
+        "visionRejectTag": "[USBMBEDGE02]PV_AutoScreen_Rejects_Vision_CNT/NJ_SFM_0002_PV_AutoScreen_Rejects_Vision_CNT/Present_Value"
+      },
+      "SFM3": {
+        "batchTag": "[USBMBEDGE03]NJ_SFM_0003_PROD_BatchRunning",
+        "capRejectTag": "[USBMBEDGE03]PV_AutoScreen_Rejects_CapTorque_CNT/NJ_SFM_0003_PV_AutoScreen_Rejects_CapTorque_CNT/Present_Value",
+        "lotNumTag": "[USBMBEDGE03]PROD_Setup_LOT_Number/NJ_SFM_0003_PROD_Setup_LOT_Number/Present_Value",
+        "particulateCountTag": "[USBMBEDGE03]PV_EnvironmentScreen_ParticulateCounter/NJ_SFM_0003_PV_EnvironmentScreen_ParticulateCounter/Present_Value",
+        "syringeRejectTag": "[USBMBEDGE03]PV_AutoScreen_Rejects_SyringeFill_CNT/NJ_SFM_0003_PV_AutoScreen_Rejects_SyringeFill_CNT/Present_Value",
+        "totalGoodTag": "[USBMBEDGE03]PV_AutoScreen_GoodParts_CNT/NJ_SFM_0003_PV_AutoScreen_GoodParts_CNT/Present_Value",
+        "totalPartsTag": "[USBMBEDGE03]PV_AutoScreen_TotalParts/NJ_SFM_0003_PV_AutoScreen_TotalParts/Present_Value",
+        "totalPurgedTag": "[USBMBEDGE03]PV_AutoScreen_PurgedSyringeQTY/NJ_SFM_0003_PV_AutoScreen_PurgedSyringeQTY/Present_Value",
+        "totalRejectsTag": "[USBMBEDGE03]PV_AutoScreen_RejectParts_CNT/NJ_SFM_0003_PV_AutoScreen_RejectParts_CNT/Present_Value",
+        "visionRejectTag": "[USBMBEDGE03]PV_AutoScreen_Rejects_Vision_CNT/NJ_SFM_0003_PV_AutoScreen_Rejects_Vision_CNT/Present_Value"
+      }
+    },
+    "SFM1_gauge": {
+      "batchdata": {
+        "$": [
+          "ds",
+          192,
+          1778781916011
+        ],
+        "$columns": [
+          {
+            "data": [
+              30052349,
+              30052356
+            ],
+            "name": "LotNum",
+            "type": "Long"
+          },
+          {
+            "data": [
+              1778702614586,
+              1778751148635
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778729620614,
+              1778776621195
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "7:30:06",
+              "7:04:32"
+            ],
+            "name": "Duration",
+            "type": "String"
+          },
+          {
+            "data": [
+              true,
+              true
+            ],
+            "name": "Complete",
+            "type": "Boolean"
+          },
+          {
+            "data": [
+              3499,
+              3877
+            ],
+            "name": "Total Parts",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              3489,
+              3858
+            ],
+            "name": "Total Good",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              6,
+              11
+            ],
+            "name": "Total Rejects",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              4,
+              8
+            ],
+            "name": "Total Purged",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              1,
+              9
+            ],
+            "name": "Syringe Rejects",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              0,
+              0
+            ],
+            "name": "Vision Rejects",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              5,
+              2
+            ],
+            "name": "Cap Rejects",
+            "type": "Integer"
+          }
+        ]
+      },
+      "downtime": 0,
+      "isActive": false,
+      "totalGoodParts": 3858,
+      "uptime": 100
+    },
+    "SFM2_gauge": {
+      "batchdata": {
+        "$": [
+          "ds",
+          192,
+          1778781916258
+        ],
+        "$columns": [
+          {
+            "data": [
+              30052355,
+              30052367
+            ],
+            "name": "LotNum",
+            "type": "Long"
+          },
+          {
+            "data": [
+              1778701652356,
+              1778751853234
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778727101932,
+              1778776675588
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "7:04:09",
+              "6:53:42"
+            ],
+            "name": "Duration",
+            "type": "String"
+          },
+          {
+            "data": [
+              true,
+              true
+            ],
+            "name": "Complete",
+            "type": "Boolean"
+          },
+          {
+            "data": [
+              4200,
+              3888
+            ],
+            "name": "Total Parts",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              4188,
+              3876
+            ],
+            "name": "Total Good",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              2,
+              1
+            ],
+            "name": "Total Rejects",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              10,
+              11
+            ],
+            "name": "Total Purged",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              2,
+              1
+            ],
+            "name": "Syringe Rejects",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              0,
+              0
+            ],
+            "name": "Vision Rejects",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              0,
+              0
+            ],
+            "name": "Cap Rejects",
+            "type": "Integer"
+          }
+        ]
+      },
+      "downtime": 0.53,
+      "totalGoodParts": 3813,
+      "uptime": 99.47
+    },
+    "SFM3_gauge": {
+      "batchdata": {
+        "$": [
+          "ds",
+          192,
+          1778781916061
+        ],
+        "$columns": [
+          {
+            "data": [
+              30052354,
+              30052364
+            ],
+            "name": "LotNum",
+            "type": "Double"
+          },
+          {
+            "data": [
+              1778702149398,
+              1778758751173
+            ],
+            "name": "StartTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              1778723490593,
+              1778775681753
+            ],
+            "name": "EndTime",
+            "type": "Date"
+          },
+          {
+            "data": [
+              "5:55:41",
+              "4:42:10"
+            ],
+            "name": "Duration",
+            "type": "String"
+          },
+          {
+            "data": [
+              true,
+              true
+            ],
+            "name": "Complete",
+            "type": "Boolean"
+          },
+          {
+            "data": [
+              2990,
+              2735
+            ],
+            "name": "Total Parts",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              2973,
+              2724
+            ],
+            "name": "Total Good",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              4,
+              1
+            ],
+            "name": "Total Rejects",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              13,
+              10
+            ],
+            "name": "Total Purged",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              2,
+              0
+            ],
+            "name": "Syringe Rejects",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              2,
+              1
+            ],
+            "name": "Vision Rejects",
+            "type": "Integer"
+          },
+          {
+            "data": [
+              0,
+              0
+            ],
+            "name": "Cap Rejects",
+            "type": "Integer"
+          }
+        ]
+      },
+      "downtime": 0,
+      "totalGoodParts": 2724,
+      "uptime": 100
+    },
+    "batches": {},
+    "endDate": {
+      "$": [
+        "ts",
+        192,
+        1778781855311
+      ],
+      "$ts": 1778781855311
+    },
+    "endDate_Gauge": {
+      "$": [
+        "ts",
+        192,
+        1778781925865
+      ],
+      "$ts": 1778781925865
+    },
+    "result_month_SFM2": {
+      "totalDuration": 1177834,
+      "totalGood": 176813,
+      "totalParts": 178062,
+      "totalRejects": 812,
+      "totalTimeRunning": 1176158.695
+    },
+    "result_month_SFM3": {
+      "totalDuration": 834936,
+      "totalGood": 120154,
+      "totalParts": 120726,
+      "totalRejects": 225,
+      "totalTimeRunning": 845097.03
+    },
+    "result_month_SMF1": {
+      "totalDuration": 1137130,
+      "totalGood": 169355,
+      "totalParts": 170121,
+      "totalRejects": 287,
+      "totalTimeRunning": 1135917.662
+    },
+    "result_week_SFM1": {
+      "totalDuration": 1699646,
+      "totalGood": 244372,
+      "totalParts": 245559,
+      "totalRejects": 510,
+      "totalTimeRunning": 52478.588
+    },
+    "result_week_SFM2": {
+      "totalDuration": 1734780,
+      "totalGood": 256869,
+      "totalParts": 258749,
+      "totalRejects": 1238,
+      "totalTimeRunning": 256179.47
+    },
+    "result_week_SFM3": {
+      "totalDuration": 1272517,
+      "totalGood": 178134,
+      "totalParts": 179420,
+      "totalRejects": 785,
+      "totalTimeRunning": 198413.229
+    },
+    "result_year_SFM1": {
+      "totalDuration": 10960113,
+      "totalGood": 1406404,
+      "totalParts": 1416749,
+      "totalRejects": 5226,
+      "totalTimeRunning": 9783823.319
+    },
+    "result_year_SFM2": {
+      "totalDuration": 11011951,
+      "totalGood": 1446388,
+      "totalParts": 1456886,
+      "totalRejects": 5770,
+      "totalTimeRunning": 10161486.694
+    },
+    "result_year_SFM3": {
+      "totalDuration": 8418690,
+      "totalGood": 1100758,
+      "totalParts": 1115278,
+      "totalRejects": 10501,
+      "totalTimeRunning": 8888634.701
+    },
+    "startDate_Gauge": {
+      "$": [
+        "ts",
+        192,
+        1778781925865
+      ],
+      "$ts": 1778695525865
+    },
+    "startDate_GaugeendDate": {
+      "$": [
+        "ts",
+        192,
+        1774634630854
+      ],
+      "$ts": 1774634630817
+    },
+    "startDate_month_0": {
+      "$": [
+        "ts",
+        192,
+        1778780595307
+      ],
+      "$ts": 1776188595307
+    },
+    "startDate_week_0": {
+      "$": [
+        "ts",
+        192,
+        1778780595311
+      ],
+      "$ts": 1778175795311
+    },
+    "startDate_year_0": {
+      "$": [
+        "ts",
+        192,
+        1778780595311
+      ],
+      "$ts": 1747244595311
+    },
+    "trigger": {
+      "$": [
+        "ts",
+        192,
+        1778781925394
+      ],
+      "$ts": 1778781925394
+    }
+  },
+  "params": {},
+  "propConfig": {
+    "custom.%up": {
+      "binding": {
+        "config": {
+          "expression": "({view.custom.result_week_SFM1.totalTimeRunning}/{view.custom.result_week_SFM1.totalDuration})*100"
+        },
+        "type": "expr"
+      },
+      "persistent": false
+    },
+    "custom.SFM": {
+      "persistent": true
+    },
+    "custom.SFM1_gauge": {
+      "binding": {
+        "config": {
+          "struct": {
+            "data": "{view.custom.SFM.SFM1}",
+            "trigger": "{view.custom.trigger}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "    data \u003d value.get(\"data\")\n\n    batchTag         \u003d data.batchTag\n    lotNumTag        \u003d data.lotNumTag\n    totalPartsTag    \u003d data.totalPartsTag\n    totalGoodTag     \u003d data.totalGoodTag\n    totalRejectsTag  \u003d data.totalRejectsTag\n    totalPurgedTag   \u003d data.totalPurgedTag\n    syringeRejectTag \u003d data.syringeRejectTag\n    visionRejectTag  \u003d data.visionRejectTag\n    capRejectTag     \u003d data.capRejectTag\n\n    startDate \u003d self.custom.startDate_Gauge\n    endDate   \u003d self.custom.endDate_Gauge\n\n    try:\n        historyResult \u003d system.tag.queryTagHistory(\n            paths     \u003d [totalGoodTag],\n            startDate \u003d startDate,\n            endDate   \u003d endDate\n        )\n        if historyResult.getRowCount() \u003e 0:\n            totalGoodParts \u003d historyResult.getValueAt(\n                historyResult.getRowCount() - 1, 1\n            )\n        else:\n            totalGoodParts \u003d 0\n    except Exception as e:\n        print(\"totalGoodParts error:\", str(e))\n        totalGoodParts \u003d 0\n\n    try:\n        batchData \u003d SFM.getData(\n            batchTag, lotNumTag, startDate, endDate,\n            totalPartsTag, totalGoodTag, totalRejectsTag, totalPurgedTag,\n            syringeRejectTag, visionRejectTag, capRejectTag\n        )\n        totalDuration    \u003d SFM.getTotalDuration(batchData, \"Duration\")\n        uptimeinfo       \u003d system.tag.queryTagHistory(\n            paths     \u003d [batchTag],\n            startDate \u003d startDate,\n            endDate   \u003d endDate\n        )\n        totalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n        if totalDuration !\u003d 0:\n            uptime   \u003d round((totalTimeRunning / float(totalDuration)) * 100, 2)\n            downtime \u003d round(100 - uptime, 2)\n            if downtime \u003c 0:\n                downtime \u003d 0.00\n            if uptime \u003e 100:\n                uptime \u003d 100.00\n        else:\n            uptime   \u003d 0.00\n            downtime \u003d 0.00\n\n    except Exception as e:\n        print(\"SFM.getData error:\", str(e))\n        uptime    \u003d 0.00\n        downtime  \u003d 0.00\n        batchData \u003d None\n    \n    try:\n    \tliveRead \u003d system.tag.readBlocking([batchActive])[0]\n    \tisActive \u003d bool(liveRead.value) and str(liveRead.quality) \u003d\u003d \"Good\"\n    except:\n    \tisActive \u003d False   \n        \n    return {\n        \"uptime\"        : uptime,\n        \"downtime\"      : downtime,\n        \"totalGoodParts\": totalGoodParts,\n        \"batchdata\"     : batchData,\n        \"isActive\"      : isActive\n    }",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.SFM2_gauge": {
+      "binding": {
+        "config": {
+          "struct": {
+            "data": "{view.custom.SFM.SFM2}",
+            "trigger": "{view.custom.trigger}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "    data \u003d value.get(\"data\")\n\n    batchTag         \u003d data.batchTag\n    lotNumTag        \u003d data.lotNumTag\n    totalPartsTag    \u003d data.totalPartsTag\n    totalGoodTag     \u003d data.totalGoodTag\n    totalRejectsTag  \u003d data.totalRejectsTag\n    totalPurgedTag   \u003d data.totalPurgedTag\n    syringeRejectTag \u003d data.syringeRejectTag\n    visionRejectTag  \u003d data.visionRejectTag\n    capRejectTag     \u003d data.capRejectTag\n\n    startDate \u003d self.custom.startDate_Gauge\n    endDate   \u003d self.custom.endDate_Gauge\n\n    try:\n        historyResult \u003d system.tag.queryTagHistory(\n            paths     \u003d [totalGoodTag],\n            startDate \u003d startDate,\n            endDate   \u003d endDate\n        )\n        if historyResult.getRowCount() \u003e 0:\n            totalGoodParts \u003d historyResult.getValueAt(\n                historyResult.getRowCount() - 1, 1\n            )\n        else:\n            totalGoodParts \u003d 0\n    except Exception as e:\n        print(\"totalGoodParts error:\", str(e))\n        totalGoodParts \u003d 0\n\n    try:\n        batchData \u003d SFM.getData(\n            batchTag, lotNumTag, startDate, endDate,\n            totalPartsTag, totalGoodTag, totalRejectsTag, totalPurgedTag,\n            syringeRejectTag, visionRejectTag, capRejectTag\n        )\n        totalDuration    \u003d SFM.getTotalDuration(batchData, \"Duration\")\n        uptimeinfo       \u003d system.tag.queryTagHistory(\n            paths     \u003d [batchTag],\n            startDate \u003d startDate,\n            endDate   \u003d endDate\n        )\n        totalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n        if totalDuration !\u003d 0:\n            uptime   \u003d round((totalTimeRunning / float(totalDuration)) * 100, 2)\n            downtime \u003d round(100 - uptime, 2)\n            if downtime \u003c 0:\n                downtime \u003d 0.00\n            if uptime \u003e 100:\n                uptime \u003d 100.00\n        else:\n            uptime   \u003d 0.00\n            downtime \u003d 0.00\n\n    except Exception as e:\n        print(\"SFM.getData error:\", str(e))\n        uptime    \u003d 0.00\n        downtime  \u003d 0.00\n        batchData \u003d None\n\n    return {\n        \"uptime\"        : uptime,\n        \"downtime\"      : downtime,\n        \"totalGoodParts\": totalGoodParts,\n        \"batchdata\"     : batchData\n    }",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.SFM3_gauge": {
+      "binding": {
+        "config": {
+          "struct": {
+            "data": "{view.custom.SFM.SFM3}",
+            "trigger": "{view.custom.trigger}"
+          },
+          "waitOnAll": true
+        },
+        "transforms": [
+          {
+            "code": "    data \u003d value.get(\"data\")\n\n    batchTag         \u003d data.batchTag\n    lotNumTag        \u003d data.lotNumTag\n    totalPartsTag    \u003d data.totalPartsTag\n    totalGoodTag     \u003d data.totalGoodTag\n    totalRejectsTag  \u003d data.totalRejectsTag\n    totalPurgedTag   \u003d data.totalPurgedTag\n    syringeRejectTag \u003d data.syringeRejectTag\n    visionRejectTag  \u003d data.visionRejectTag\n    capRejectTag     \u003d data.capRejectTag\n\n    startDate \u003d self.custom.startDate_Gauge\n    endDate   \u003d self.custom.endDate_Gauge\n\n    try:\n        historyResult \u003d system.tag.queryTagHistory(\n            paths     \u003d [totalGoodTag],\n            startDate \u003d startDate,\n            endDate   \u003d endDate\n        )\n        if historyResult.getRowCount() \u003e 0:\n            totalGoodParts \u003d historyResult.getValueAt(\n                historyResult.getRowCount() - 1, 1\n            )\n        else:\n            totalGoodParts \u003d 0\n    except Exception as e:\n        print(\"totalGoodParts error:\", str(e))\n        totalGoodParts \u003d 0\n\n    try:\n        batchData \u003d SFM.getData(\n            batchTag, lotNumTag, startDate, endDate,\n            totalPartsTag, totalGoodTag, totalRejectsTag, totalPurgedTag,\n            syringeRejectTag, visionRejectTag, capRejectTag\n        )\n        totalDuration    \u003d SFM.getTotalDuration(batchData, \"Duration\")\n        uptimeinfo       \u003d system.tag.queryTagHistory(\n            paths     \u003d [batchTag],\n            startDate \u003d startDate,\n            endDate   \u003d endDate\n        )\n        totalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n        if totalDuration !\u003d 0:\n            uptime   \u003d round((totalTimeRunning / float(totalDuration)) * 100, 2)\n            downtime \u003d round(100 - uptime, 2)\n            if downtime \u003c 0:\n                downtime \u003d 0.00\n            if uptime \u003e 100:\n                uptime \u003d 100.00\n        else:\n            uptime   \u003d 0.00\n            downtime \u003d 0.00\n\n    except Exception as e:\n        print(\"SFM.getData error:\", str(e))\n        uptime    \u003d 0.00\n        downtime  \u003d 0.00\n        batchData \u003d None\n\n    return {\n        \"uptime\"        : uptime,\n        \"downtime\"      : downtime,\n        \"totalGoodParts\": totalGoodParts,\n        \"batchdata\"     : batchData\n    }",
+            "type": "script"
+          }
+        ],
+        "type": "expr-struct"
+      },
+      "persistent": true
+    },
+    "custom.batches": {
+      "persistent": true
+    },
+    "custom.batches.data_month_SMF1": {
+      "binding": {
+        "config": {
+          "path": "view.custom.SFM.SFM1"
+        },
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\ttotalGoodTag \u003d value[\"totalGoodTag\"]\n\ttotalRejectsTag \u003d value[\"totalRejectsTag\"]\n\ttotalPurgedTag \u003d value[\"totalPurgedTag\"]\n\tsyringeRejectTag \u003d value[\"syringeRejectTag\"]\n\tvisionRejectTag \u003d value[\"visionRejectTag\"]\n\tcapRejectTag \u003d value[\"capRejectTag\"]\n\tstartDate \u003d self.custom.startDate_month_0\n\tendDate \u003d self.custom.endDate\n\t\n\treturn SFM.getData(batchTag, lotNumTag, startDate, endDate, totalPartsTag, totalGoodTag, totalRejectsTag, totalPurgedTag, syringeRejectTag, visionRejectTag, capRejectTag)\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.batches.data_month_SMF2": {
+      "binding": {
+        "config": {
+          "path": "view.custom.SFM.SFM2"
+        },
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\ttotalGoodTag \u003d value[\"totalGoodTag\"]\n\ttotalRejectsTag \u003d value[\"totalRejectsTag\"]\n\ttotalPurgedTag \u003d value[\"totalPurgedTag\"]\n\tsyringeRejectTag \u003d value[\"syringeRejectTag\"]\n\tvisionRejectTag \u003d value[\"visionRejectTag\"]\n\tcapRejectTag \u003d value[\"capRejectTag\"]\n\tstartDate \u003d self.custom.startDate_month_0\n\tendDate \u003d self.custom.endDate\n\t\n\treturn SFM.getData(batchTag, lotNumTag, startDate, endDate, totalPartsTag, totalGoodTag, totalRejectsTag, totalPurgedTag, syringeRejectTag, visionRejectTag, capRejectTag)\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.batches.data_month_SMF3": {
+      "binding": {
+        "config": {
+          "path": "view.custom.SFM.SFM3"
+        },
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\ttotalGoodTag \u003d value[\"totalGoodTag\"]\n\ttotalRejectsTag \u003d value[\"totalRejectsTag\"]\n\ttotalPurgedTag \u003d value[\"totalPurgedTag\"]\n\tsyringeRejectTag \u003d value[\"syringeRejectTag\"]\n\tvisionRejectTag \u003d value[\"visionRejectTag\"]\n\tcapRejectTag \u003d value[\"capRejectTag\"]\n\tstartDate \u003d self.custom.startDate_month_0\n\tendDate \u003d self.custom.endDate\n\t\n\treturn SFM.getData(batchTag, lotNumTag, startDate, endDate, totalPartsTag, totalGoodTag, totalRejectsTag, totalPurgedTag, syringeRejectTag, visionRejectTag, capRejectTag)\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.batches.data_week_SFM1": {
+      "binding": {
+        "config": {
+          "path": "view.custom.SFM.SFM1"
+        },
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\ttotalGoodTag \u003d value[\"totalGoodTag\"]\n\ttotalRejectsTag \u003d value[\"totalRejectsTag\"]\n\ttotalPurgedTag \u003d value[\"totalPurgedTag\"]\n\tsyringeRejectTag \u003d value[\"syringeRejectTag\"]\n\tvisionRejectTag \u003d value[\"visionRejectTag\"]\n\tcapRejectTag \u003d value[\"capRejectTag\"]\n\tstartDate \u003d self.custom.startDate_week_0\n\tendDate \u003d self.custom.endDate\n\t\n\treturn SFM.getData(batchTag, lotNumTag, startDate, endDate, totalPartsTag, totalGoodTag, totalRejectsTag, totalPurgedTag, syringeRejectTag, visionRejectTag, capRejectTag)\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.batches.data_week_SFM2": {
+      "binding": {
+        "config": {
+          "path": "view.custom.SFM.SFM2"
+        },
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\ttotalGoodTag \u003d value[\"totalGoodTag\"]\n\ttotalRejectsTag \u003d value[\"totalRejectsTag\"]\n\ttotalPurgedTag \u003d value[\"totalPurgedTag\"]\n\tsyringeRejectTag \u003d value[\"syringeRejectTag\"]\n\tvisionRejectTag \u003d value[\"visionRejectTag\"]\n\tcapRejectTag \u003d value[\"capRejectTag\"]\n\tstartDate \u003d self.custom.startDate_week_0\n\tendDate \u003d self.custom.endDate\n\t\n\treturn SFM.getData(batchTag, lotNumTag, startDate, endDate, totalPartsTag, totalGoodTag, totalRejectsTag, totalPurgedTag, syringeRejectTag, visionRejectTag, capRejectTag)\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.batches.data_week_SFM3": {
+      "binding": {
+        "config": {
+          "path": "view.custom.SFM.SFM3"
+        },
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\ttotalGoodTag \u003d value[\"totalGoodTag\"]\n\ttotalRejectsTag \u003d value[\"totalRejectsTag\"]\n\ttotalPurgedTag \u003d value[\"totalPurgedTag\"]\n\tsyringeRejectTag \u003d value[\"syringeRejectTag\"]\n\tvisionRejectTag \u003d value[\"visionRejectTag\"]\n\tcapRejectTag \u003d value[\"capRejectTag\"]\n\tstartDate \u003d self.custom.startDate_week_0\n\tendDate \u003d self.custom.endDate\n\t\n\treturn SFM.getData(batchTag, lotNumTag, startDate, endDate, totalPartsTag, totalGoodTag, totalRejectsTag, totalPurgedTag, syringeRejectTag, visionRejectTag, capRejectTag)\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.batches.data_year_SFM1": {
+      "binding": {
+        "config": {
+          "path": "view.custom.SFM.SFM1"
+        },
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\ttotalGoodTag \u003d value[\"totalGoodTag\"]\n\ttotalRejectsTag \u003d value[\"totalRejectsTag\"]\n\ttotalPurgedTag \u003d value[\"totalPurgedTag\"]\n\tsyringeRejectTag \u003d value[\"syringeRejectTag\"]\n\tvisionRejectTag \u003d value[\"visionRejectTag\"]\n\tcapRejectTag \u003d value[\"capRejectTag\"]\n\tstartDate \u003d self.custom.startDate_year_0\n\tendDate \u003d self.custom.endDate\n\t\n\treturn SFM.getData(batchTag, lotNumTag, startDate, endDate, totalPartsTag, totalGoodTag, totalRejectsTag, totalPurgedTag, syringeRejectTag, visionRejectTag, capRejectTag)\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.batches.data_year_SFM2": {
+      "binding": {
+        "config": {
+          "path": "view.custom.SFM.SFM2"
+        },
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\ttotalGoodTag \u003d value[\"totalGoodTag\"]\n\ttotalRejectsTag \u003d value[\"totalRejectsTag\"]\n\ttotalPurgedTag \u003d value[\"totalPurgedTag\"]\n\tsyringeRejectTag \u003d value[\"syringeRejectTag\"]\n\tvisionRejectTag \u003d value[\"visionRejectTag\"]\n\tcapRejectTag \u003d value[\"capRejectTag\"]\n\tstartDate \u003d self.custom.startDate_year_0\n\tendDate \u003d self.custom.endDate\n\t\n\treturn SFM.getData(batchTag, lotNumTag, startDate, endDate, totalPartsTag, totalGoodTag, totalRejectsTag, totalPurgedTag, syringeRejectTag, visionRejectTag, capRejectTag)\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.batches.data_year_SFM3": {
+      "binding": {
+        "config": {
+          "path": "view.custom.SFM.SFM3"
+        },
+        "transforms": [
+          {
+            "code": "\tbatchTag \u003d value[\"batchTag\"]\n\tlotNumTag \u003d value[\"lotNumTag\"]\n\ttotalPartsTag \u003d value[\"totalPartsTag\"]\n\ttotalGoodTag \u003d value[\"totalGoodTag\"]\n\ttotalRejectsTag \u003d value[\"totalRejectsTag\"]\n\ttotalPurgedTag \u003d value[\"totalPurgedTag\"]\n\tsyringeRejectTag \u003d value[\"syringeRejectTag\"]\n\tvisionRejectTag \u003d value[\"visionRejectTag\"]\n\tcapRejectTag \u003d value[\"capRejectTag\"]\n\tstartDate \u003d self.custom.startDate_year_0\n\tendDate \u003d self.custom.endDate\n\t\n\treturn SFM.getData(batchTag, lotNumTag, startDate, endDate, totalPartsTag, totalGoodTag, totalRejectsTag, totalPurgedTag, syringeRejectTag, visionRejectTag, capRejectTag)\n\t",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      }
+    },
+    "custom.endDate": {
+      "binding": {
+        "config": {
+          "expression": "now(180000)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.endDate_Gauge": {
+      "binding": {
+        "config": {
+          "expression": "now(120)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.result_month_SFM2": {
+      "binding": {
+        "config": {
+          "path": "view.custom.batches.data_month_SMF2"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalGood\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalGood \u003d 0\n\ttotalRejects \u003d 0\n\ttotalParts \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalGood +\u003d value.getValueAt(row, \"Total Good\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tuptimeinfo \u003d system.tag.queryTagHistory([self.custom.SFM.SFM2.batchTag], self.custom.startDate_month_0, self.custom.endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalGood\": totalGood,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalParts\": totalParts,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.result_month_SFM3": {
+      "binding": {
+        "config": {
+          "path": "view.custom.batches.data_month_SMF3"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalGood\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalGood \u003d 0\n\ttotalRejects \u003d 0\n\ttotalParts \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalGood +\u003d value.getValueAt(row, \"Total Good\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tuptimeinfo \u003d system.tag.queryTagHistory([self.custom.SFM.SFM3.batchTag], self.custom.startDate_month_0, self.custom.endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalGood\": totalGood,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalParts\": totalParts,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.result_month_SMF1": {
+      "binding": {
+        "config": {
+          "path": "view.custom.batches.data_month_SMF1"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalGood\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalGood \u003d 0\n\ttotalRejects \u003d 0\n\ttotalParts \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalGood +\u003d value.getValueAt(row, \"Total Good\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tuptimeinfo \u003d system.tag.queryTagHistory([self.custom.SFM.SFM1.batchTag], self.custom.startDate_month_0, self.custom.endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalGood\": totalGood,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalParts\": totalParts,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.result_week_SFM1": {
+      "binding": {
+        "config": {
+          "path": "view.custom.batches.data_week_SFM1"
+        },
+        "transforms": [
+          {
+            "code": "\n\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalGood\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalGood \u003d 0\n\ttotalRejects \u003d 0\n\ttotalParts \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalGood +\u003d value.getValueAt(row, \"Total Good\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tuptimeinfo \u003d system.tag.queryTagHistory([self.custom.SFM.SFM1.batchTag], self.custom.startDate_Gauge, self.custom.endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalGood\": totalGood,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalParts\": totalParts,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.result_week_SFM2": {
+      "binding": {
+        "config": {
+          "path": "view.custom.batches.data_week_SFM2"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalGood\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalGood \u003d 0\n\ttotalRejects \u003d 0\n\ttotalParts \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalGood +\u003d value.getValueAt(row, \"Total Good\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tuptimeinfo \u003d system.tag.queryTagHistory([self.custom.SFM.SFM2.batchTag], self.custom.startDate_week_0, self.custom.endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalGood\": totalGood,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalParts\": totalParts,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.result_week_SFM3": {
+      "binding": {
+        "config": {
+          "path": "view.custom.batches.data_week_SFM3"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalGood\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalGood \u003d 0\n\ttotalRejects \u003d 0\n\ttotalParts \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalGood +\u003d value.getValueAt(row, \"Total Good\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tuptimeinfo \u003d system.tag.queryTagHistory([self.custom.SFM.SFM3.batchTag], self.custom.startDate_week_0, self.custom.endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalGood\": totalGood,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalParts\": totalParts,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.result_year_SFM1": {
+      "binding": {
+        "config": {
+          "path": "view.custom.batches.data_year_SFM1"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalGood\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalGood \u003d 0\n\ttotalRejects \u003d 0\n\ttotalParts \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalGood +\u003d value.getValueAt(row, \"Total Good\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tuptimeinfo \u003d system.tag.queryTagHistory([self.custom.SFM.SFM1.batchTag], self.custom.startDate_year_0, self.custom.endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalGood\": totalGood,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalParts\": totalParts,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.result_year_SFM2": {
+      "binding": {
+        "config": {
+          "path": "view.custom.batches.data_year_SFM2"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalGood\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalGood \u003d 0\n\ttotalRejects \u003d 0\n\ttotalParts \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalGood +\u003d value.getValueAt(row, \"Total Good\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tuptimeinfo \u003d system.tag.queryTagHistory([self.custom.SFM.SFM2.batchTag], self.custom.startDate_year_0, self.custom.endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalGood\": totalGood,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalParts\": totalParts,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.result_year_SFM3": {
+      "binding": {
+        "config": {
+          "path": "view.custom.batches.data_year_SFM3"
+        },
+        "transforms": [
+          {
+            "code": "\tif value is None or value.getRowCount() \u003d\u003d 0:\n\t\treturn {\n\t\t\t\"totalGood\": 0,\n\t\t\t\"totalRejects\": 0,\n\t\t\t\"totalParts\": 0,\n\t\t\t\"totalTimeRunning\": 0,\n\t\t\t\"totalDuration\" : 0\n\t\t#\t\"%Loss\": 0\n\t\t}\n\t\n\ttotalGood \u003d 0\n\ttotalRejects \u003d 0\n\ttotalParts \u003d 0\n\t\n\n\tfor row in range(value.getRowCount()):\n\t\ttotalGood +\u003d value.getValueAt(row, \"Total Good\") or 0\n\t\ttotalRejects +\u003d value.getValueAt(row, \"Total Rejects\") or 0\n\t\ttotalParts +\u003d value.getValueAt(row, \"Total Parts\") or 0\n\t\n\ttotalDuration \u003d SFM.getTotalDuration(value, \"Duration\")\n\tuptimeinfo \u003d system.tag.queryTagHistory([self.custom.SFM.SFM3.batchTag], self.custom.startDate_year_0, self.custom.endDate)\n\ttotalTimeRunning \u003d SFM.getTimeRunning(uptimeinfo)\n\n\t#if totalParts \u003e 0:\n\t#\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t#else:\n\t#\tpercentLoss \u003d 0\n\t\n\treturn {\n\t\t\"totalGood\": totalGood,\n\t\t\"totalRejects\": totalRejects,\n\t\t\"totalParts\": totalParts,\n\t\t\"totalTimeRunning\": totalTimeRunning,\n\t\t\"totalDuration\": totalDuration\n\t#\t\"%Loss\": percentLoss\n\t}",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "custom.startDate_Gauge": {
+      "binding": {
+        "config": {
+          "expression": "dateArithmetic(now(120), -1, \u0027day\u0027)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.startDate_month_0": {
+      "binding": {
+        "config": {
+          "expression": "dateArithmetic(now(1800000), -1, \u0027month\u0027)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.startDate_week_0": {
+      "binding": {
+        "config": {
+          "expression": "dateArithmetic(now(1800000), -1, \u0027week\u0027)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.startDate_year_0": {
+      "binding": {
+        "config": {
+          "expression": "dateArithmetic(now(1800000), -1, \u0027year\u0027)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    },
+    "custom.trigger": {
+      "binding": {
+        "config": {
+          "expression": "now(10000)"
+        },
+        "type": "expr"
+      },
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 627,
+      "width": 881
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "EmbeddedView"
+            },
+            "position": {
+              "basis": "350px"
+            },
+            "propConfig": {
+              "props.params.ProdCount": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.SFM1_gauge.totalGoodParts"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.downtimeCount": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.SFM1_gauge.downtime"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.uptimeCount": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.SFM1_gauge.uptime"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "DeviceName": "SFM1",
+                "isActive": 0
+              },
+              "path": "Templates/Dashboard_Templates/ProductionKPIGauge DEV"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "EmbeddedView_0"
+            },
+            "position": {
+              "basis": "350px"
+            },
+            "propConfig": {
+              "props.params.ProdCount": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.SFM2_gauge.totalGoodParts"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.downtimeCount": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.SFM2_gauge.downtime"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.uptimeCount": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.SFM2_gauge.uptime"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "DeviceName": "SFM2"
+              },
+              "path": "Templates/Dashboard_Templates/ProductionKPIGauge DEV"
+            },
+            "type": "ia.display.view"
+          },
+          {
+            "meta": {
+              "name": "EmbeddedView_1"
+            },
+            "position": {
+              "basis": "350px"
+            },
+            "propConfig": {
+              "props.params.ProdCount": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.SFM3_gauge.totalGoodParts"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.downtimeCount": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.SFM3_gauge.downtime"
+                  },
+                  "type": "property"
+                }
+              },
+              "props.params.uptimeCount": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.SFM3_gauge.uptime"
+                  },
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "params": {
+                "DeviceName": "SFM3"
+              },
+              "path": "Templates/Dashboard_Templates/ProductionKPIGauge DEV"
+            },
+            "type": "ia.display.view"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer"
+        },
+        "position": {
+          "basis": "399px"
+        },
+        "props": {
+          "justify": "space-between"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Table"
+            },
+            "position": {
+              "basis": "174px"
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "v_m_SFM1": "{view.custom.result_month_SMF1}",
+                      "v_m_SFM2": "{view.custom.result_month_SFM2}",
+                      "v_m_SFM3": "{view.custom.result_month_SFM3}",
+                      "v_w_SFM1": "{view.custom.result_week_SFM1}",
+                      "v_w_SFM2": "{view.custom.result_week_SFM2}",
+                      "v_w_SFM3": "{view.custom.result_week_SFM3}",
+                      "v_y_SFM1": "{view.custom.result_year_SFM1}",
+                      "v_y_SFM2": "{view.custom.result_year_SFM2}",
+                      "v_y_SFM3": "{view.custom.result_year_SFM3}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\theaders \u003d [\"Period\", \"Good\", \"Rejects\", \"%Loss\"]\n\trows \u003d []\n\n\tdef safeInt(obj, key):\n\t\ttry:\n\t\t\treturn int(obj[key])\n\t\texcept:\n\t\t\treturn 0\n\n\tdef compute_period(prefix):\n\t\t\n\t\ttotalGood \u003d 0\n\t\ttotalRejects \u003d 0\n\t\ttotalParts \u003d 0\n\t\t\n\t\tfor k in value.keys():\n\t\t\tif k.startswith(prefix):\n\t\t\t\tobj \u003d value.get(k, {})\n\t\t\t\ttotalGood +\u003d safeInt(obj, \"totalGood\")\n\t\t\t\ttotalRejects +\u003d safeInt(obj, \"totalRejects\")\n\t\t\t\ttotalParts +\u003d safeInt(obj, \"totalParts\")\n\t\t\n\t\tif totalParts \u003e 0:\n\t\t\tpercentLoss \u003d ((totalParts - totalGood) / float(totalParts)) * 100\n\t\telse:\n\t\t\tpercentLoss \u003d 0.0\n\t\t\n\t\treturn totalGood, totalRejects, percentLoss\n\n\t# WTD\n\tg, r, p \u003d compute_period(\"v_w_\")\n\trows.append([\"Last week\", g, r, p])\n\n\t# MTD\n\tg, r, p \u003d compute_period(\"v_m_\")\n\trows.append([\"Last month\", g, r, p])\n\n\t# YTD\n\tg, r, p \u003d compute_period(\"v_y_\")\n\trows.append([\"Last year\", g, r, p])\n\n\treturn system.dataset.toDataSet(headers, rows)",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Period",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": "",
+                      "color": "#D5D5D5"
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": "",
+                    "color": "#D5D5D5"
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Good",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": "",
+                      "color": "#D5D5D5"
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": "",
+                    "color": "#00FF08"
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "Rejects",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": "",
+                      "color": "#D5D5D5"
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": "",
+                    "color": "#FF0031"
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "%Loss",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": "",
+                      "color": "#D5D5D5"
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": "",
+                    "color": "#ffa500"
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                }
+              ],
+              "rows": {
+                "highlight": {
+                  "color": "#FFFFFF"
+                },
+                "striped": {
+                  "color": {
+                    "even": "#1A1A2E",
+                    "odd": "#1A1A2E"
+                  }
+                }
+              }
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "FlexContainer_0"
+        },
+        "position": {
+          "basis": "165px"
+        },
+        "props": {
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "text": "Disclaimer:This  KPI dashboad is not yet released for USE",
+          "textStyle": {
+            "color": "#ffffff"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "center",
+      "alignItems": "flex-start",
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#0a0a0f"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

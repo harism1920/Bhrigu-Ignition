@@ -1,0 +1,7 @@
+{
+  "title": "QuVa_EMS",
+  "description": "",
+  "parent": "ReportingDB_test_env",
+  "enabled": true,
+  "inheritable": false
+}

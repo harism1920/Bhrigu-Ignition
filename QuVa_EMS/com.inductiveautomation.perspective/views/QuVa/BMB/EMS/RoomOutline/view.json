@@ -1,0 +1,296 @@
+{
+  "custom": {},
+  "params": {
+    "box": "0 0 82.679892 56.502472",
+    "building": 1,
+    "d": "m 586.06822,110.97299 h 80.02134 v 44.0369 h -46.05002 v 10.06557 h -9.81394 v -10.31721 h -24.40902 z",
+    "name": "RM_400",
+    "transform": "translate(-584.60966,-109.77299)",
+    "zone": 3
+  },
+  "propConfig": {
+    "params.box": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.building": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.d": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.name": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.transform": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.zone": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "custom": {
+          "Building": 2,
+          "Zone": 3
+        },
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\n\tsystem.perspective.navigate(view \u003d \u0027QuVa/BMB/EMS/Zone\u0027, params \u003d {\"Building\":self.view.params.building, \"Zone\":self.view.params.zone})\n\t"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "position": {
+          "grow": 1
+        },
+        "propConfig": {
+          "custom.RVRSActive": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "refresh": "now(\u00275000\u0027)",
+                  "room": "{view.params.name}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\timport ast\n\t\n\tparams \u003d {\"roomName\": value[\"room\"]}\n\talarmTags \u003d  ast.literal_eval(system.db.runNamedQuery(\"roomAlarmSearch\", params))\n\t\n\t\n\talarms \u003d system.alarm.queryStatus(path\u003d[\"*\" + i + \"*\" for i in alarmTags], state \u003d [\"ActiveUnacked\", \"ActiveAcked\", \"ClearUnacked\"])\n\n\tsources \u003d []\n\tfor alarm in alarms:\n\t\tsource \u003d alarm.get(\"Source\")\n\t\tsources.append(source)\n\t\n\tfor i in sources:\n\t\tif \u0027RVRS\u0027 in str(i):\n\t\t\treturn True\n\t\telse:\n\t\t\tpass\n\t\t",
+                  "type": "script"
+                },
+                {
+                  "fallback": false,
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": true,
+                      "output": true
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "custom.highPriority": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "refresh": "now(\u002710000\u0027)",
+                  "room": "{view.params.name}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "    import ast\n    logger \u003d system.util.getLogger(\"MAP_ROOM_ALARMS\")\n\n    try:\n        if not value or \"room\" not in value:\n            return -1\n\n        roomName \u003d value.get(\"room\")\n        if not roomName:\n            return -1\n\n        alarmString \u003d system.db.runNamedQuery(\n            \"roomAlarmSearch\",\n            {\"roomName\": roomName}\n        )\n\n        if not alarmString:\n            return -1\n\n        try:\n            alarmNames \u003d ast.literal_eval(alarmString)\n        except Exception:\n            logger.error(\"Unable to convert to list: %s\" % alarmString)\n            return -1\n\n        if not isinstance(alarmNames, list):\n            return -1\n\n        alarmNames \u003d [a for a in alarmNames if a]\n\n        if not alarmNames:\n            return -1\n\n        alarms \u003d system.alarm.queryStatus(\n            state\u003d[\"ActiveUnacked\",\"ActiveAcked\",\"ClearUnacked\"]\n        )\n\n        if not alarms:\n            return -1\n\n        maxLevel \u003d -1\n\n        for alarm in alarms:\n\n            displayPath \u003d alarm[\u0027displayPath\u0027]\n            if not displayPath:\n                continue\n\n            pathStr \u003d str(displayPath)\n            priorityStr \u003d str(alarm[\u0027priority\u0027])\n\n           \n            #stateStr \u003d str(alarm[\u0027state\u0027])\n            #isAcked \u003d \"Acknowledged\" in stateStr\n\n            for alarmName in alarmNames:\n\n                if alarmName in pathStr:\n                \tstateStr \u003d str(alarm[\u0027state\u0027])\n                \tif priorityStr \u003d\u003d \"Low\":\n                \t\tif stateStr \u003d\u003d \"Active, Unacknowledged\":\n                \t\t\tmaxLevel \u003d max(maxLevel,1)\n                \telif priorityStr \u003d\u003d \"Medium\":\n                \t\tpass\n                \telif priorityStr \u003d\u003d \"High\":\n                \t\tif stateStr \u003d\u003d \"Active, Unacknowledged\":\n                \t\t\tmaxLevel \u003d max(maxLevel,3)\n                \t\telif stateStr \u003d\u003d \"Active, Acknowledged\":\n                \t\t\tmaxLevel \u003d max(maxLevel,2)\n                \t\telif stateStr \u003d\u003d \"Cleared, Unacknowledged\":\n                \t\t\tmaxLevel \u003d max(maxLevel,3)\n                \telif priorityStr \u003d\u003d \"Critical\":\n                \t\tpass\n                \t\n\t\t\t\t\t######################################\n                    #if priorityStr \u003d\u003d \"Critical\":\n                    #    maxLevel \u003d max(maxLevel, 3)\n\n                    #elif priorityStr \u003d\u003d \"High\":\n                    #    if not isAcked:\n                    #        maxLevel \u003d max(maxLevel, 3)\n                    #    else:\n                    #        maxLevel \u003d max(maxLevel, 2)\n\n                    #elif priorityStr \u003d\u003d \"Medium\":\n                    #    maxLevel \u003d max(maxLevel, 2)\n\n                    #elif priorityStr \u003d\u003d \"Low\":\n                    #    maxLevel \u003d max(maxLevel, 1)\n\n        return maxLevel if maxLevel !\u003d -1 else -1\n\n    except Exception as e:\n        logger.error(\"Error evaluating alarms for room %s: %s\" % (value, e))\n        return -1\n",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "meta.name": {
+            "binding": {
+              "config": {
+                "path": "view.params.name"
+              },
+              "type": "property"
+            }
+          },
+          "meta.visible": {
+            "binding": {
+              "config": {
+                "path": "this.custom.highPriority"
+              },
+              "transforms": [
+                {
+                  "fallback": true,
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": -1,
+                      "output": false
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.elements[1].elements[0].elements[0].d": {
+            "binding": {
+              "config": {
+                "path": "view.params.d"
+              },
+              "type": "property"
+            }
+          },
+          "props.elements[1].elements[0].elements[0].fill.opacity": {
+            "binding": {
+              "config": {
+                "path": "this.custom.highPriority"
+              },
+              "transforms": [
+                {
+                  "fallback": "25%",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": null,
+                      "output": 1
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.elements[1].elements[0].elements[0].fill.paint": {
+            "binding": {
+              "config": {
+                "path": "this.custom.highPriority"
+              },
+              "transforms": [
+                {
+                  "fallback": "#00000000",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 3,
+                      "output": "#AC00AC"
+                    },
+                    {
+                      "input": 2,
+                      "output": "#FF4747"
+                    },
+                    {
+                      "input": 1,
+                      "output": "#D9D900"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.elements[1].elements[0].elements[0].stroke.paint": {
+            "binding": {
+              "config": {
+                "path": "this.custom.highPriority"
+              },
+              "transforms": [
+                {
+                  "fallback": "#00000000",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 3,
+                      "output": "#AC00AC"
+                    },
+                    {
+                      "input": 2,
+                      "output": "#EA2019"
+                    },
+                    {
+                      "input": 1,
+                      "output": "#FDF50E"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.elements[1].transform": {
+            "binding": {
+              "config": {
+                "path": "view.params.transform"
+              },
+              "type": "property"
+            }
+          },
+          "props.viewBox": {
+            "binding": {
+              "config": {
+                "path": "view.params.box"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "elements": [
+            {
+              "id": "defs492",
+              "name": "defs492",
+              "type": "defs"
+            },
+            {
+              "elements": [
+                {
+                  "elements": [
+                    {
+                      "fill": {},
+                      "id": "path4",
+                      "name": "path4",
+                      "stroke": {
+                        "dasharray": "none",
+                        "opacity": 1,
+                        "width": 2.4
+                      },
+                      "style": {
+                        "classes": "Alarms_RoomOutlines/Blinking_opacity"
+                      },
+                      "type": "path"
+                    }
+                  ],
+                  "id": "layer15",
+                  "name": "layer15",
+                  "type": "group"
+                }
+              ],
+              "id": "layer8",
+              "name": "layer8",
+              "style": {
+                "classes": ""
+              },
+              "type": "group"
+            }
+          ]
+        },
+        "type": "ia.shapes.svg"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

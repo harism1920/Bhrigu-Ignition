@@ -1,0 +1,850 @@
+{
+  "custom": {},
+  "params": {
+    "rowIndex": "",
+    "value": {
+      "controllerModel": "",
+      "controllerName": "",
+      "devStatus": "",
+      "devStatusTime": "",
+      "deviceStatus": "",
+      "driverName": "",
+      "gateStatus": "",
+      "gateStatusBackup": "",
+      "remoteGateway": "",
+      "remoteGatewayBackup": ""
+    }
+  },
+  "propConfig": {
+    "params.rowIndex": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.value": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 183,
+      "width": 485
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Device Connection"
+                },
+                "position": {
+                  "basis": "18px",
+                  "shrink": 0
+                },
+                "props": {
+                  "style": {
+                    "backgroundColor": "#24263B",
+                    "borderBottomColor": "#E1E8EE",
+                    "borderBottomStyle": "solid",
+                    "borderBottomWidth": "1px",
+                    "classes": "Diagnostics/device-diagnostics/font",
+                    "color": "#D3D3D3",
+                    "paddingLeft": "8px"
+                  },
+                  "text": "Device"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Name"
+                    },
+                    "position": {
+                      "basis": "25%",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "paddingLeft": "8px"
+                      },
+                      "text": "Status"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value"
+                    },
+                    "position": {
+                      "basis": "75%",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.style.color": {
+                        "binding": {
+                          "config": {
+                            "path": "this.props.text"
+                          },
+                          "transforms": [
+                            {
+                              "fallback": "#FF0000",
+                              "inputType": "scalar",
+                              "mappings": [
+                                {
+                                  "input": "Connected",
+                                  "output": "#174F31"
+                                }
+                              ],
+                              "outputType": "color",
+                              "type": "map"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.value.devStatus"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "borderLeftColor": "--neutral-30",
+                        "borderLeftStyle": "solid",
+                        "borderLeftWidth": "1px",
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "fontWeight": "bold",
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Status"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Name"
+                    },
+                    "position": {
+                      "basis": "25%",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "paddingLeft": "8px"
+                      },
+                      "text": "Controller Model #"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value"
+                    },
+                    "position": {
+                      "basis": "75%",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.value.controllerModel"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "borderLeftColor": "--neutral-30",
+                        "borderLeftStyle": "solid",
+                        "borderLeftWidth": "1px",
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "fontSize": "11px",
+                        "fontWeight": "normal",
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Controller"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Name"
+                    },
+                    "position": {
+                      "basis": "25%",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "paddingLeft": "8px"
+                      },
+                      "text": "Driver"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value"
+                    },
+                    "position": {
+                      "basis": "75%",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.value.driverName"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "borderLeftColor": "--neutral-30",
+                        "borderLeftStyle": "solid",
+                        "borderLeftWidth": "1px",
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "fontSize": "11px",
+                        "fontWeight": "normal",
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Driver"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Name"
+                    },
+                    "position": {
+                      "basis": "25%",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "paddingLeft": "8px"
+                      },
+                      "text": "Status Changed"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Value"
+                    },
+                    "position": {
+                      "basis": "75%",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.value.devStatusTime"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "borderLeftColor": "--neutral-30",
+                        "borderLeftStyle": "solid",
+                        "borderLeftWidth": "1px",
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "fontSize": "11px",
+                        "fontWeight": "normal",
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Last Changed"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Device"
+            },
+            "position": {
+              "basis": "88px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "classes": "Diagnostics/device-diagnostics/section"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Primary"
+                    },
+                    "position": {
+                      "basis": "70%",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "backgroundColor": "#24263B",
+                        "borderBottomColor": "#E1E8EE",
+                        "borderBottomStyle": "solid",
+                        "borderBottomWidth": "1px",
+                        "borderRightColor": "--neutral-30",
+                        "borderRightStyle": "solid",
+                        "borderRightWidth": "1px",
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "color": "#D3D3D3",
+                        "paddingLeft": "8px"
+                      },
+                      "text": "Primary Remote Gateway"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Backup"
+                    },
+                    "position": {
+                      "basis": "30%",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "backgroundColor": "#24263B",
+                        "borderBottomColor": "#E1E8EE",
+                        "borderBottomStyle": "solid",
+                        "borderBottomWidth": "1px",
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "color": "#D3D3D3",
+                        "paddingLeft": "5px"
+                      },
+                      "text": "Backup"
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Header"
+                },
+                "position": {
+                  "basis": "210px"
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "25%",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "paddingLeft": "8px"
+                      },
+                      "text": "Status"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Primary Value"
+                    },
+                    "position": {
+                      "basis": "45%",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.style.color": {
+                        "binding": {
+                          "config": {
+                            "path": "this.props.text"
+                          },
+                          "transforms": [
+                            {
+                              "fallback": "#AC5F00",
+                              "inputType": "scalar",
+                              "mappings": [
+                                {
+                                  "input": "Active",
+                                  "output": "#174F31"
+                                },
+                                {
+                                  "input": "Error",
+                                  "output": "#FF0000"
+                                }
+                              ],
+                              "outputType": "color",
+                              "type": "map"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.value.gateStatus"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "borderLeftColor": "--neutral-30",
+                        "borderLeftStyle": "solid",
+                        "borderLeftWidth": "1px",
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "fontWeight": "bold",
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Backup Value"
+                    },
+                    "position": {
+                      "basis": "30%",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.style.color": {
+                        "binding": {
+                          "config": {
+                            "path": "this.props.text"
+                          },
+                          "transforms": [
+                            {
+                              "fallback": "#AC5F00",
+                              "inputType": "scalar",
+                              "mappings": [
+                                {
+                                  "input": "Active",
+                                  "output": "#174F31"
+                                },
+                                {
+                                  "input": "Error",
+                                  "output": "#FF0000"
+                                },
+                                {
+                                  "input": "N/A",
+                                  "output": "#000000"
+                                }
+                              ],
+                              "outputType": "color",
+                              "type": "map"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      },
+                      "props.style.fontWeight": {
+                        "binding": {
+                          "config": {
+                            "path": "this.props.text"
+                          },
+                          "transforms": [
+                            {
+                              "fallback": "bold",
+                              "inputType": "scalar",
+                              "mappings": [
+                                {
+                                  "input": "N/A",
+                                  "output": "normal"
+                                }
+                              ],
+                              "outputType": "scalar",
+                              "type": "map"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      },
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.value.gateStatusBackup"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "borderLeftColor": "--neutral-30",
+                        "borderLeftStyle": "solid",
+                        "borderLeftWidth": "1px",
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Status"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "25%",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "paddingLeft": "8px"
+                      },
+                      "text": "Name"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Primary Value"
+                    },
+                    "position": {
+                      "basis": "45%",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.value.remoteGateway"
+                          },
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "borderLeftColor": "--neutral-30",
+                        "borderLeftStyle": "solid",
+                        "borderLeftWidth": "1px",
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "fontWeight": "normal",
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Backup Value"
+                    },
+                    "position": {
+                      "basis": "30%",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.value.remoteGatewayBackup"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\tif value is None:\n\t\tvalue \u003d \"\"\n\treturn value",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "borderLeftColor": "--neutral-30",
+                        "borderLeftStyle": "solid",
+                        "borderLeftWidth": "1px",
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "fontWeight": "normal",
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "Name"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              },
+              {
+                "children": [
+                  {
+                    "meta": {
+                      "name": "Label"
+                    },
+                    "position": {
+                      "basis": "25%",
+                      "shrink": 0
+                    },
+                    "props": {
+                      "style": {
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "paddingLeft": "8px"
+                      },
+                      "text": "Last Comm"
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Primary Value"
+                    },
+                    "position": {
+                      "basis": "45%",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.value.remoteGateway"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\t\t\n\t# Determine tag path and read LastComm tag for each edge gateway\n\tif self.view.params.value.remoteGateway \u003d\u003d \"JSOQUVBMBSRV01\":\n\t\tlastcommPath \u003d \u0027[System]Gateway/Gateway Network/_0:1:\u0027+value+\u0027/LastComm\u0027\n\telif self.view.params.value.remoteGateway \u003d\u003d \"jso-quv-sl-ems-edge-01\":\n\t\tlastcommPath \u003d \u0027[System]Gateway/Gateway Network/_0:1:Ignition-\u0027+value+\u0027/LastComm\u0027\n\telse: \n\t\tlastcommPath \u003d \u0027[System]Gateway/Gateway Network/_0:0:\u0027+value+\u0027/LastComm\u0027\n\tlastcommValue \u003d system.tag.readBlocking(lastcommPath)[0].value\n\tlastcomm \u003d str(lastcommValue)\n\t\n\treturn lastcomm",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "borderLeftColor": "--neutral-30",
+                        "borderLeftStyle": "solid",
+                        "borderLeftWidth": "1px",
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "fontSize": "11px",
+                        "fontWeight": "normal",
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  },
+                  {
+                    "meta": {
+                      "name": "Backup Value"
+                    },
+                    "position": {
+                      "basis": "30%",
+                      "grow": 1,
+                      "shrink": 0
+                    },
+                    "propConfig": {
+                      "props.text": {
+                        "binding": {
+                          "config": {
+                            "path": "view.params.value.remoteGatewayBackup"
+                          },
+                          "transforms": [
+                            {
+                              "code": "\t\n\tif value is not None:\t\n\t\t# Determine tag path and read LastComm tag for each edge gateway\n\t\tif self.view.params.value.remoteGateway \u003d\u003d \"JSOQUVBMBSRV01\":\n\t\t\tlastcommPath \u003d \u0027[System]Gateway/Gateway Network/_0:2:\u0027+\u0027JSOQUVBMBSRV01\u0027+\u0027/LastComm\u0027\n\t\telif self.view.params.value.remoteGateway \u003d\u003d \"jso-quv-sl-ems-edge-01\":\n\t\t\tlastcommPath \u003d \u0027[System]Gateway/Gateway Network/_0:0:Ignition-\u0027+\u0027jso-quv-sl-ems-edge-01\u0027+\u0027/LastComm\u0027\n\t\telse: \n\t\t\tlastcommPath \u003d \u0027[System]Gateway/Gateway Network/_0:0:\u0027+value+\u0027/LastComm\u0027\n\t\t\n\t\tlastcommValue \u003d system.tag.readBlocking(lastcommPath)[0].value\n\t\tlastcomm \u003d str(lastcommValue)\n\n\t# Return blank if there is not a remote gateway backup\n\telse:\n\t\tlastcomm \u003d \"\"\n\t\n\treturn lastcomm",
+                              "type": "script"
+                            }
+                          ],
+                          "type": "property"
+                        }
+                      }
+                    },
+                    "props": {
+                      "style": {
+                        "borderLeftColor": "--neutral-30",
+                        "borderLeftStyle": "solid",
+                        "borderLeftWidth": "1px",
+                        "classes": "Diagnostics/device-diagnostics/font",
+                        "fontSize": "11px",
+                        "fontWeight": "normal",
+                        "paddingLeft": "5px"
+                      }
+                    },
+                    "type": "ia.display.label"
+                  }
+                ],
+                "meta": {
+                  "name": "LastComm"
+                },
+                "position": {
+                  "basis": "200px"
+                },
+                "props": {
+                  "style": {
+                    "overflow": "hidden"
+                  }
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "meta": {
+              "name": "Gateway"
+            },
+            "position": {
+              "basis": "77px"
+            },
+            "props": {
+              "direction": "column",
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "classes": "Diagnostics/device-diagnostics/section"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Content"
+        },
+        "position": {
+          "basis": ""
+        },
+        "props": {
+          "direction": "column",
+          "style": {
+            "backgroundColor": "#FFFFFF"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "backgroundColor": "#FFFFFF"
+      },
+      "wrap": "wrap"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,299 @@
+/* Direct stylesheet authoring is an advanced feature. Knowledge of CSS required.*/
+
+.ia_treeComponent__node:hover:not(.ia_treeComponent__node--selected) {
+    background-color: #D3D3D3;
+    cursor: pointer;
+}
+
+.ia_treeComponent__node:not(.ia_treeComponent__node--selected) {
+    background-color: #ebebeb;
+}
+
+.ia_treeComponent__node--expanded {
+	font-weight: bold;
+}
+
+.ia_treeComponent__node--selected {
+	background-color: #00D9FF;
+	color: #000000;
+}
+
+.tree .tree-item-label .label-wrapper.label-wrapper-text div.text-truncate {
+    width: 80px;
+}
+
+.tree .node-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    pointer-events: unset;
+}
+
+.tree {
+	overflow-x: hidden;
+}
+
+.tree .tree-alignment.terminal-alignment {
+    visibility: hidden;
+}
+
+@media screen and (min-width: 361px){
+	::-webkit-scrollbar {
+	  width: 10px;
+	  height: 10px;
+	}
+
+	::-webkit-scrollbar-thumb {
+	  background: #bfbdbd; 
+	  border-radius: 10px;
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+ 	 background: grey; 
+	}
+}
+
+/*.ia_componentModal {
+	width: 350px;
+}*/
+
+.ia_button--primary {
+	background-color: #000000
+}
+
+.ia_button--primary--disabled {
+	background-color: var(--neutral-50)
+}
+.ia_button--primary {
+	background-color: #000000;
+}
+
+.ia_button--primary--disabled {
+	background-color: #A1A1A1;
+}
+
+.power-chart-component .chart-container .icon-box svg {
+	fill: #FFFFFF;
+	background-color: #000000;
+}
+
+.t .th-container .th .header .thc {
+	background-color: #000000;
+}
+
+.ia.table {
+	color: #000000;
+}
+
+.ia_powerChartComponent__dateTimeSelection {
+	color: #000000;
+}
+
+.ia_powerChartComponent__yAxis__values {
+	fill: #000000;
+}
+
+.ia_table__head {
+	color: #FFFFFF;
+	font-weight: 600;
+}
+
+.ia_realtimeOrHistoricalRange__tabContainer__tab--active {
+	border-bottom: 3px solid #000000;
+}
+
+
+ .ia_dateRangePicker__calendar__dayTile--node{
+	border: 2px solid #000000;
+}
+
+.ia_dateRangeTimePicker__clearRange {
+	color: #000000;
+}
+
+.ia_powerChartComponent__settings__tab__addLink {
+	color: #000000;
+}
+
+.ia_powerChartComponent__penDataDisplay .ia_powerChartComponent__penDataDisplay--mobile .pagination {
+	background-color: #000000;
+}
+
+.ia_powerChartComponent__penDataDisplay__table__icon {
+	color: #FFFFFF;
+}
+
+.ia_powerChartComponent__tagBrowserContainer__icon{
+	color: #000000;
+}
+
+.ia_powerChartComponent__tagBrowserContainer__title {
+	color:#000000;
+}
+
+.ia_treeComponent__node {
+	color:#000000;
+}
+
+.ia_treeComponent__node__icon {
+	fill: #000000;
+}
+
+.ia_treeComponent__expandIcon, .ia_treeComponent__terminalExpandIcon, .ia_treeComponent__node__icon--expanded {
+	fill: #000000;
+}
+
+.ia_powerChartComponent__penDataDisplay .ia_powerChartComponent__penDataDisplay--mobile .pagination svg {
+	fill: #FFFFFF;
+}
+
+.ia_powerChartComponent__settings__header__link {
+	color: #000000;
+}
+
+.ia_checkbox .ia_checkbox__checkedIcon, .ia_checkbox .ia_checkbox__indeterminateIcon {
+	color: #000000;
+}
+
+.ia_powerChartComponent__penDataDisplay .pen-data-table-container .ia_powerChartComponent__penDataDisplay__table__bodyCell .pen-name-cell svg {
+	fill: #000000;
+}
+
+.ia_treeComponent__alignmentGuide--selected {
+	color: #000000;
+}
+
+.ia_powerChartComponent__chartOptionBar.mobile {
+	justify-content: left;
+}
+
+.power-chart-component .ia_powerChartComponent__chartOptionBar.mobile .more-menu-icon {
+	right: 10px;
+}
+
+.ia_treeComponent__alignmentGuide {
+	color: #000000;
+}
+
+.ia_powerChartComponent__penLegend__navArrow {
+	background-color: #000000;
+}
+
+.ia_powerChartComponent__penLegendContainer .pen-legend {
+	background-color: #000000;
+}
+
+.ia_powerChartComponent__penLegendContainer .pen-legend .pen-nav-container {
+	background-color: #FFFFFF;
+}
+
+.bar-reveal.bar-reveal-visible {
+	margin-right: 127px;
+	margin-bottom: -8px;
+}
+
+.bar-reveal .show-icon {
+	margin-bottom: -7px;
+}
+
+.ia_powerChartComponent__penDataDisplay__table__icon {
+	color: #FFFFFF;
+}
+
+.ia_powerChartComponent__tagBrowserContainer__icon{
+	color: #000000;
+}
+
+.ia_powerChartComponent__tagBrowserContainer__title {
+	color:#000000;
+}
+
+.ia_pager {
+	background-color: #000000;
+}
+
+.jump-to {
+	color: #767676;
+}
+
+.ia_pager__page {
+	color: #FFFFFF;
+}
+
+.ia_pager__page--active {
+	color: #000000;
+	background-color: #00D9FF;
+}
+
+.ia_pager__jumpFirstLast {
+	color: #FFFFFF;
+}
+
+.ia_pager__jumpFirstLast--disabled {
+    color: var(--label--disabled);
+}
+
+
+.ia_pager__prevNext {
+    color: #FFFFFF;
+}
+
+.ia_pager__prevNext--disabled {
+    color: var(--label--disabled);
+}
+
+.alarmTable .alarmTableToolbar .alarmPreFiltersFilter .alarmPreFiltersPillsCCC .alarmPreFiltersPillsContainer .alarmPreFiltersPills {
+    align-items: stretch;
+    height: calc(100% - 10px);
+    margin: 5px;
+}
+
+.realtimeOrHistoricalRangeSelector .realtimeOrHistoricalRangeSelectorToggle {
+    height: 100%;
+}
+
+.toolbarTabContainer {
+    background-color: #000000;
+}
+
+.controlsContainerToggleContainer {
+    background-color: #000000;
+}
+
+.ia_realtimeOrHistoricalRangeSelector__calendarIcon {
+    color: #FFFFFF;
+}
+
+.ia_realtimeOrHistoricalRangeSelector__message {
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.ia_alarmTableComponent__toolbar__controlIcon, .ia_alarmTableComponent__toolbar__tab__icon--active {
+    color: #FFFFFF;
+}
+
+.alarmPreFiltersFilter .alarmPreFilterCount {
+    background-color: #000000;
+    color: #FFFFFF;
+}
+
+.alarmPreFiltersRemoveAll {
+    background-color: #000000;
+}
+
+.ia_alarmTableComponent__toolbar__tab--active {
+    color: #FFFFFF;
+}
+
+@keyframes spinner {
+    0% {transform: rotate(0deg);}
+    100% {transform: rotate(360deg); }
+}
+
+.ia_alarmTableComponent__filter__searchPlaceholder, .ia_alarmTableComponent__filter__closeToggle {
+    background-color: #000000;
+}
+
+}
+}

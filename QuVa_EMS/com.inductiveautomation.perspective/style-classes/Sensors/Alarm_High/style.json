@@ -1,0 +1,26 @@
+{
+  "base": {
+    "animation": {
+      "duration": "1.5s",
+      "keyframes": {
+        "0%": {
+          "borderStyle": "none",
+          "borderTopLeftRadius": "1vh",
+          "borderTopRightRadius": "1vh",
+          "borderBottomLeftRadius": "1vh",
+          "borderBottomRightRadius": "1vh",
+          "boxShadow": "2px 2px 0px rgba(0,0,0,0.3)",
+          "color": "#77080D"
+        },
+        "100%": {
+          "backgroundColor": "#EA2019",
+          "borderStyle": "none",
+          "borderTopLeftRadius": "1vh",
+          "borderTopRightRadius": "1vh",
+          "borderBottomLeftRadius": "1vh",
+          "borderBottomRightRadius": "1vh"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "G",
+  "documentation": "Used as a system control mechanic.\nIf your system does not have a Start/Stop functionality, you will not use this Banner.\n\nWill open SDSFaceplate. This relies on the system tag provider. See Perspective session parameters.",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "view.json",
+    "thumbnail.png"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "QVNBNB01",
+      "timestamp": "2024-08-27T16:28:29Z"
+    },
+    "lastModificationSignature": "083dbbbf6b0724add34fe3ab7b0903a14204286337244932291b2c97457b8b61"
+  }
+}

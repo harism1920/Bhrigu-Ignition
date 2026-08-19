@@ -1,0 +1,453 @@
+{
+  "custom": {},
+  "params": {
+    "PLCName": null,
+    "pointName": "RM126_REF0002_T_01"
+  },
+  "propConfig": {
+    "params.PLCName": {
+      "binding": {
+        "config": {
+          "expression": ""
+        },
+        "transforms": [
+          {
+            "code": "\tPLCS \u003d [\"[EMSGRV01]\", \"[EMSGRV02]\"]\n\t\t\t\t\n\tresultsPLC1 \u003d system.tag.browse(PLCS[0])\n\t\n\tfor i in resultsPLC1.getResults():\n\t\tstringPath \u003d str(i[\u0027fullPath\u0027])\n\t\t#print stringPath\n\t\tif system.tag.exists(stringPath +  \"/\" + self.params.pointName):\n\t\t\tvalue \u003d stringPath+\"/\"\n\t\t\treturn value\n\tresultsPLC2 \u003d system.tag.browse(PLCS[1])\n\t\n\tfor i in resultsPLC2.getResults():\n\t\tstringPath \u003d str(i[\u0027fullPath\u0027])\n\t\t#print stringPath\n\t\tif system.tag.exists(stringPath + \"/\" + self.params.pointName):\n\t\t\tvalue \u003d stringPath+\"/\"\n\t\t\treturn value",
+            "type": "script"
+          }
+        ],
+        "type": "expr"
+      },
+      "paramDirection": "inout",
+      "persistent": true
+    },
+    "params.pointName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 300,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "LedDisplay"
+        },
+        "position": {
+          "height": 0.1067,
+          "width": 0.4267,
+          "x": 0.1943,
+          "y": 0.81
+        },
+        "propConfig": {
+          "props.value": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "indirect",
+                "references": {
+                  "1": "{view.params.PLCName}",
+                  "2": "{view.params.pointName}"
+                },
+                "tagPath": "{1}{2}/Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "numberFormat": "#,#0.0"
+        },
+        "type": "ia.display.led-display"
+      },
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 0.1054,
+          "width": 0.7415,
+          "x": 0.132,
+          "y": 0.0195
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.pointName"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "classes": "Page/Labels"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Large portable chiller"
+        },
+        "position": {
+          "height": 0.6667,
+          "width": 0.8333,
+          "x": 0.0833,
+          "y": 0.1233
+        },
+        "props": {
+          "elements": [
+            {
+              "elements": [
+                {
+                  "d": "M0,112.499h79.954l23.085-13.175v-1.915l-23.085,13.176H0V112.499z",
+                  "fill": {
+                    "paint": "#4D4D4D"
+                  },
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "name": "Group_Bottom_Support",
+              "type": "group"
+            },
+            {
+              "elements": [
+                {
+                  "d": "M0,110.585V30.631h79.954v79.954H0z",
+                  "fill": {
+                    "paint": {
+                      "gradientUnits": "userSpaceOnUse",
+                      "stops": [
+                        {
+                          "offset": "0",
+                          "style": {
+                            "stopColor": "#E5E5CC"
+                          }
+                        },
+                        {
+                          "offset": "0.35",
+                          "style": {
+                            "stopColor": "#E7E7D0"
+                          }
+                        },
+                        {
+                          "offset": "0.6",
+                          "style": {
+                            "stopColor": "#F7F7F0"
+                          }
+                        },
+                        {
+                          "offset": "1",
+                          "style": {
+                            "stopColor": "#F7F7F0"
+                          }
+                        }
+                      ],
+                      "type": "linear",
+                      "x1": "67.2822",
+                      "x2": "12.6724",
+                      "y1": "117.9014",
+                      "y2": "23.3143"
+                    }
+                  },
+                  "name": "path",
+                  "type": "path"
+                },
+                {
+                  "d": "M8.108,7.433l14.978-7.432h79.954L88.063,7.433H8.108z",
+                  "fill": {
+                    "paint": "#FCFCFA"
+                  },
+                  "name": "path",
+                  "stroke": {
+                    "paint": "#4C4C4C",
+                    "width": "0.25"
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "M86.823,8.672l-5.63,21.283l-1.239,0.676v79.954l23.085-13.176V0.001   L88.063,7.433v0.676L86.823,8.672z",
+                  "fill": {
+                    "paint": "#E5E5CC"
+                  },
+                  "name": "path",
+                  "stroke": {
+                    "paint": "#4C4C4C",
+                    "width": "0.25"
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "M0,110.585V30.631h79.954v79.954H0",
+                  "fill": {
+                    "paint": "none"
+                  },
+                  "name": "path",
+                  "stroke": {
+                    "paint": "#4C4C4C",
+                    "width": "0.25"
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "M88.063,8.109v97.409",
+                  "fill": {
+                    "paint": "none"
+                  },
+                  "name": "path",
+                  "stroke": {
+                    "paint": "#7F7F66",
+                    "width": "0.25"
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "M95.607,3.717v98.084",
+                  "fill": {
+                    "paint": "none"
+                  },
+                  "name": "path",
+                  "stroke": {
+                    "paint": "#7F7F66",
+                    "width": "0.25"
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "M1.239,29.955l5.63-21.283l1.239-0.563V7.433h79.955v0.676   l-1.239,0.563l-5.63,21.283l-1.239,0.676H0L1.239,29.955z",
+                  "fill": {
+                    "paint": "#F7F7F0"
+                  },
+                  "name": "path",
+                  "stroke": {
+                    "paint": "#4C4C4C",
+                    "width": "0.25"
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "M6.869,8.672h79.954",
+                  "fill": {
+                    "paint": "none"
+                  },
+                  "name": "path",
+                  "stroke": {
+                    "paint": "#4C4C4C",
+                    "width": "0.25"
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "M8.108,8.109h79.955",
+                  "fill": {
+                    "paint": "none"
+                  },
+                  "name": "path",
+                  "stroke": {
+                    "paint": "#4C4C4C",
+                    "width": "0.25"
+                  },
+                  "type": "path"
+                },
+                {
+                  "d": "M1.239,29.955h79.955",
+                  "fill": {
+                    "paint": "none"
+                  },
+                  "name": "path",
+                  "stroke": {
+                    "paint": "#4C4C4C",
+                    "width": "0.25"
+                  },
+                  "type": "path"
+                }
+              ],
+              "name": "Group_Chiller",
+              "type": "group"
+            },
+            {
+              "elements": [
+                {
+                  "d": "M0,70.607V60.586h79.954v10.021H0z",
+                  "fill": {
+                    "paint": "#990000"
+                  },
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "name": "Group_Brown_Stripe",
+              "type": "group"
+            },
+            {
+              "elements": [
+                {
+                  "d": "M0,80.518v-9.91h79.954v9.91H0z",
+                  "fill": {
+                    "paint": "#FF0000"
+                  },
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "name": "Group_Red_Stripe",
+              "type": "group"
+            },
+            {
+              "elements": [
+                {
+                  "d": "M0,90.54V80.518h79.954V90.54H0z",
+                  "fill": {
+                    "paint": "#FFCC00"
+                  },
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "name": "Group_Yellow_Stripe",
+              "type": "group"
+            },
+            {
+              "elements": [
+                {
+                  "d": "M81.756,30.631v4.955l4.392-2.478v-4.955L81.756,30.631z",
+                  "fill": {
+                    "paint": "#FFFFB2"
+                  },
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "name": "Group_Yellow_Label",
+              "type": "group"
+            },
+            {
+              "elements": [
+                {
+                  "d": "M26.126,95.607h27.589v2.478H26.126V95.607z",
+                  "fill": {
+                    "paint": "#4D4D4D"
+                  },
+                  "name": "path",
+                  "type": "path"
+                },
+                {
+                  "d": "M32.432,100.563h14.977v1.238H32.432V100.563z",
+                  "fill": {
+                    "paint": "#4D4D4D"
+                  },
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "name": "Group_Vent",
+              "type": "group"
+            },
+            {
+              "elements": [
+                {
+                  "cx": "39.864",
+                  "cy": "44.031",
+                  "fill": {
+                    "paint": "#4D4D4D"
+                  },
+                  "name": "ellipse",
+                  "rx": "19.933",
+                  "ry": "5.293",
+                  "type": "ellipse"
+                }
+              ],
+              "name": "Group_Oval_Display",
+              "type": "group"
+            },
+            {
+              "elements": [
+                {
+                  "d": "M27.477,27.478L31.869,12.5h25l-4.393,14.978H27.477z",
+                  "fill": {
+                    "paint": "#4D4D4D"
+                  },
+                  "name": "path",
+                  "type": "path"
+                },
+                {
+                  "d": "M30.63,24.888l2.815-9.91H53.49l-2.928,9.91H30.63z",
+                  "fill": {
+                    "paint": "#F2F2F2"
+                  },
+                  "name": "path",
+                  "type": "path"
+                },
+                {
+                  "d": "M32.432,23.874l2.252-7.882h9.797l-2.252,7.882H32.432z",
+                  "fill": {
+                    "paint": "#595959"
+                  },
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "name": "Group_Display",
+              "type": "group"
+            },
+            {
+              "elements": [
+                {
+                  "d": "M44.481,20.608l1.239-4.392h5.405l-1.239,4.392H44.481z",
+                  "fill": {
+                    "paint": "#FF7F7F"
+                  },
+                  "name": "path",
+                  "type": "path"
+                }
+              ],
+              "name": "Group_Pink_Display",
+              "type": "group"
+            }
+          ],
+          "viewBox": "0 0 103.039 112.5"
+        },
+        "type": "ia.shapes.svg"
+      },
+      {
+        "meta": {
+          "name": "Label_0"
+        },
+        "position": {
+          "height": 0.107,
+          "width": 0.2167,
+          "x": 0.6376,
+          "y": 0.8161
+        },
+        "props": {
+          "style": {
+            "classes": "Page/Text"
+          },
+          "text": "Celsius ",
+          "textStyle": {
+            "classes": "Page/Units"
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "classes": "Page/GreyBackground"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

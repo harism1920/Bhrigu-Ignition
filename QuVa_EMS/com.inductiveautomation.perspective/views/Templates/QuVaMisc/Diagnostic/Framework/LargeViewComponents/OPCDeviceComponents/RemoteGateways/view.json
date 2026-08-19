@@ -1,0 +1,507 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 391,
+      "width": 594
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Title"
+        },
+        "position": {
+          "basis": "32px"
+        },
+        "props": {
+          "style": {
+            "classes": "Text/MediumText",
+            "color": "#808080",
+            "textAlign": "center"
+          },
+          "text": "Remote Gateways"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Table"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "propConfig": {
+          "props.data": {
+            "binding": {
+              "config": {
+                "queryPath": "Diagnostic Queries/DeviceStatusTableQuery"
+              },
+              "transforms": [
+                {
+                  "code": "\t\n\t# Create a blank column data array equal to the number of the rows of data\n\trowCount \u003d value.getRowCount()\n\tcolumnData \u003d []\n\tfor i in range(rowCount):\n\t\tcolumnData.append(\u0027\u0027)\n\t\n\t# Add a column for the overall status that will pull in information from the subview\n\t\n\tOPCDevicesData \u003d system.dataset.addColumn(value,columnData,\u0027gateStatus\u0027, str)\n\tOPCDevicesData \u003d system.dataset.addColumn(OPCDevicesData,columnData,\u0027gateStatusBackup\u0027, str)\n\t\n\toutputData \u003d []\n\t\n\t# 7/23/2024: Added remote gateways list to ensure duplicate remote Gateway rows are not present in the table with the addition of EMS/Chart Recorders that have multiple PLCs for a remote gateway instead of being 1 to quality\n\tremoteGateway_List \u003d []\n\t\n\t# Update the data to array format with value (all columns) and style (for backgroundColor)\n\tfor row in range(OPCDevicesData.getRowCount()):\n\t\trow_object\u003d{}\n\t\trow_value\u003d{}\n\t\trow_style\u003d{}\n\t\t\n\t\t\n\t\tfor col in range(OPCDevicesData.getColumnCount()):\n\t\t\trow_value[OPCDevicesData.getColumnName(col)]\u003dOPCDevicesData.getValueAt(row,col)\n\t\t\trow_object[\u0027value\u0027] \u003d row_value\n\t\t\trow_object[\u0027style\u0027] \u003d row_style\n\t\t\t\n\t\t\t\n\t\t# Get the remote gateway name\t\n\t\tremoteGateway \u003d row_value[\u0027remoteGateway\u0027]\n\t\tremoteGatewayBackup \u003d row_value[\u0027remoteGatewayBackup\u0027]\n\t\tif remoteGateway \u003d\u003d \"Ignition-ubuntu\":\n\t\t\tremoteGatewayProvider \u003d \"ignition_ubuntu\" \n\t\telse:\n\t\t\tremoteGatewayProvider \u003d remoteGateway\n\t\t\t\n\t\t# Get Remote Gateway Status: Determine tag path and read the IsAvailable tag for each edge gateway\n\t\tif remoteGateway \u003d\u003d \u0027jso-quv-sl-ems-edge-01\u0027:\n\t\t\tgateStatusPath \u003d \u0027[System]Gateway/Gateway Network/_0:1:Ignition-\u0027+str(remoteGateway)+\u0027/IsAvailable\u0027\n\t\telse:\n\t\t\tgateStatusPath \u003d \u0027[System]Gateway/Gateway Network/_0:0:\u0027+str(remoteGateway)+\u0027/IsAvailable\u0027\n\t\tgateStatus \u003d system.tag.readBlocking(gateStatusPath)[0].value\n\t\t\n\t\t# Update the remote gateway status column\n\t\tif gateStatus \u003d\u003d 1:\n\t\t\trow_value[\u0027gateStatus\u0027]\u003d \"Active\"\n\t\telse:\n\t\t\trow_value[\u0027gateStatus\u0027]\u003d \"Error\"\n\t\t\n\t\t# Determine the state of the backup remote gateway if there is a backup remote gateway\n\t\tif remoteGatewayBackup is not None and remoteGatewayBackup !\u003d \"NULL\":\n\t\t\t\n\t\t\t# Read the redundancy IsConnected tag on the remote gateway to determine if redundancy is connected\n\t\t\tgatebackupIsConnectedPath \u003d \u0027[\u0027+str(remoteGatewayProvider)+\u0027_System]Gateway/Redundancy/Connection/IsConnected\u0027\n\t\t\tgatebackupIsConnected \u003d system.tag.readBlocking(gatebackupIsConnectedPath)[0].value\n\t\t\t\n\t\t\t# Read the IsMaster tag on the remote gateway to determine if the primary is in control or the backup is in control\n\t\t\tgateIsMasterPath \u003d \u0027[\u0027+str(remoteGatewayProvider)+\u0027_System]Gateway/Redundancy/IsMaster\u0027\n\t\t\tgateIsMaster \u003d system.tag.readBlocking(gateIsMasterPath)[0].value\n\t\t\t\n\t\t\t# Update the backup remote gateway status column\n\t\t\tif gatebackupIsConnected \u003d\u003d 1 and gateIsMaster \u003d\u003d 1:\n\t\t\t\trow_value[\u0027gateStatusBackup\u0027]\u003d \"On Standby\"\n\t\t\telif gatebackupIsConnected \u003d\u003d 1 and gateIsMaster \u003d\u003d 0:\n\t\t\t\trow_value[\u0027gateStatusBackup\u0027]\u003d \"Active\"\n\t\t\telse: \n\t\t\t\trow_value[\u0027gateStatusBackup\u0027]\u003d \"Error\"\n\t\t\n\t\t# Update the backup remote gateway status column if there is not a remote backup gateway\n\t\telse:\n\t\t\trow_value[\u0027gateStatusBackup\u0027]\u003d \"N/A\"\n\t\t\n\t\t# Add data that needs to be passed to the subview outside of the value object\n\t\tsubViewParams \u003d [0,1,2,3,4,5,6,7,8]\n\t\tfor x in subViewParams:\n\t\t\trow_object[OPCDevicesData.getColumnName(x)]\u003drow_value[OPCDevicesData.getColumnName(x)]\n\t\t\n\t\t# Output data to OPC Devices table\t\n\t\t# 7/23/2024: Added if statement and remote gateways list to ensure duplicate remote Gateway rows are not present in the table with the addition of EMS/Chart Recorders that have multiple PLCs for a remote gateway instead of being 1 to quality\n\t\tif remoteGateway not in remoteGateway_List:\n\t\t\toutputData.append(row_object)\n\t\t\tremoteGateway_List.append(remoteGateway)\n\t\t\n\t\t# Update row color to indicate an issue if gateway status is not Active\n\t\tif (row_value[\u0027gateStatus\u0027] \u003d\u003d \"Active\"):\n\t\t\trow_style[\u0027backgroundColor\u0027] \u003d \u0027\u0027\n\t\telse:\n\t\t\trow_style[\u0027backgroundColor\u0027] \u003d \u0027#FFC9BB\u0027\n\t\t\n\t\n\t# Send a message of the current date and time when the data binding is updated\n\tcurrentTimePath \u003d \u0027[System]Gateway/CurrentDateTime\u0027\n\tcurrentTime \u003d system.tag.readBlocking(currentTimePath)[0].value\n\tcurrentTimeFormatted \u003d system.date.format(currentTime, \u0027ddMMMyyy HH:mm:ss\u0027)\n\ttimezonePath \u003d \u0027[System]Gateway/Timezone\u0027\n\ttimezone \u003d system.tag.readBlocking(timezonePath)[0].value\n\tmessageTime \u003d \u0027Updated: \u0027+str(currentTimeFormatted)+\u0027 \u0027+str(timezone)\n\tsystem.perspective.sendMessage(\u0027refreshTime\u0027,messageTime)\n\t\n\treturn outputData\n",
+                  "type": "script"
+                }
+              ],
+              "type": "query"
+            }
+          }
+        },
+        "props": {
+          "bodyStyle": {
+            "backgroundColor": "#FFFFFF"
+          },
+          "columns": [
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "remoteGateway",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Remote Gateway"
+              },
+              "justify": "auto",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "siteName",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Site"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "gateStatus",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Remote Gateway Status"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            },
+            {
+              "align": "center",
+              "boolean": "checkbox",
+              "dateFormat": "MM/DD/YYYY",
+              "editable": false,
+              "field": "gateStatusBackup",
+              "filter": {
+                "boolean": {
+                  "condition": ""
+                },
+                "date": {
+                  "condition": "",
+                  "value": ""
+                },
+                "enabled": false,
+                "number": {
+                  "condition": "",
+                  "value": ""
+                },
+                "string": {
+                  "condition": "",
+                  "value": ""
+                },
+                "visible": "on-hover"
+              },
+              "footer": {
+                "align": "center",
+                "justify": "left",
+                "style": {
+                  "classes": ""
+                },
+                "title": ""
+              },
+              "header": {
+                "align": "center",
+                "justify": "center",
+                "style": {
+                  "classes": ""
+                },
+                "title": "Backup Gateway Status"
+              },
+              "justify": "center",
+              "nullFormat": {
+                "includeNullStrings": false,
+                "nullFormatValue": "",
+                "strict": false
+              },
+              "number": "value",
+              "numberFormat": "0,0.##",
+              "progressBar": {
+                "bar": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "max": 100,
+                "min": 0,
+                "track": {
+                  "color": "",
+                  "style": {
+                    "classes": ""
+                  }
+                },
+                "value": {
+                  "enabled": true,
+                  "format": "0,0.##",
+                  "justify": "center",
+                  "style": {
+                    "classes": ""
+                  }
+                }
+              },
+              "render": "auto",
+              "resizable": true,
+              "sort": "none",
+              "sortable": true,
+              "strictWidth": false,
+              "style": {
+                "classes": ""
+              },
+              "toggleSwitch": {
+                "color": {
+                  "selected": "",
+                  "unselected": ""
+                }
+              },
+              "viewParams": {},
+              "viewPath": "",
+              "visible": true,
+              "width": ""
+            }
+          ],
+          "dragOrderable": false,
+          "filter": {
+            "enabled": true
+          },
+          "footerStyle": {
+            "backgroundColor": "#D3D3D3CC"
+          },
+          "headerStyle": {
+            "backgroundColor": "#D3D3D3CC",
+            "fontWeight": "bold",
+            "paddingBottom": "5px"
+          },
+          "pager": {
+            "bottom": false,
+            "style": {
+              "key": "value"
+            }
+          },
+          "rows": {
+            "striped": {
+              "color": {
+                "even": "#FFFFFF",
+                "odd": "#F2F2F2"
+              }
+            },
+            "subview": {
+              "enabled": true,
+              "viewParams": {
+                "rowIndex": "",
+                "value": {
+                  "controllerModel": "",
+                  "controllerName": "",
+                  "devStatus": "",
+                  "deviceStatus": "",
+                  "driverName": "",
+                  "gateStatus": "",
+                  "gateStatusBackup": "",
+                  "remoteGateway": "",
+                  "remoteGatewayBackup": ""
+                }
+              },
+              "viewPath": "QuVaMisc/Diagnostic/Framework/LargeViewComponents/OPCDeviceComponents/RemoteGatewayDetails"
+            },
+            "subviewExpansionMode": "single"
+          },
+          "selection": {
+            "enableRowSelection": false
+          },
+          "style": {
+            "color": "#000000"
+          }
+        },
+        "scripts": {
+          "customMethods": [],
+          "extensionFunctions": null,
+          "messageHandlers": [
+            {
+              "messageType": "refreshDeviceTable",
+              "pageScope": true,
+              "script": "\t\n\t# Refresh the data binding when message to refresh the Devices table is received\n\tself.refreshBinding(\u0027props.data\u0027)\n\t\n\t# Close open subviews when message to refresh the Devices table is received\n\tself.collapseSubviews()",
+              "sessionScope": false,
+              "viewScope": false
+            }
+          ]
+        },
+        "type": "ia.display.table"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column",
+      "style": {
+        "opacity": "1",
+        "overflow": "hidden",
+        "whiteSpace": "normal"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

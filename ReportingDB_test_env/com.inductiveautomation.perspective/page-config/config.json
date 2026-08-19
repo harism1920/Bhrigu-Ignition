@@ -1,0 +1,211 @@
+{
+  "pages": {
+    "/": {
+      "title": "",
+      "viewPath": "QuVa/Title Page"
+    },
+    "/Alarms": {
+      "docks": {
+        "right": [
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "cover",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "EditNotificationGroup",
+            "modal": false,
+            "resizable": true,
+            "show": "onDemand",
+            "size": 1500,
+            "viewParams": {
+              "groupName": "WAP ENG",
+              "id": 2
+            },
+            "viewPath": "QuVa/Templates/Alarm Assignments/Framework/Alarm Notification Group Edit"
+          },
+          {
+            "anchor": "fixed",
+            "autoBreakpoint": 480,
+            "content": "cover",
+            "handle": "hide",
+            "iconUrl": "",
+            "id": "EditUserAlarms",
+            "modal": false,
+            "resizable": false,
+            "show": "onDemand",
+            "size": 1000,
+            "viewParams": {
+              "firstName": "value",
+              "id": 1,
+              "lastName": "value"
+            },
+            "viewPath": "QuVa/Templates/Alarm Assignments/Framework/User Ad Hoc Alarms"
+          }
+        ]
+      },
+      "title": "",
+      "viewPath": "QuVa/Alarm Journal"
+    },
+    "/EMS/Floor_Layout/:Building": {
+      "title": "",
+      "viewPath": "QuVa/BMB/EMS/Floor Layout"
+    },
+    "/EMS/Zone/:Building/:Zone": {
+      "title": "",
+      "viewPath": "QuVa/BMB/EMS/Zone"
+    },
+    "/Layout-PHX": {
+      "title": "Layout",
+      "viewPath": "QuVa/PHX/Zoom Floor Layout"
+    },
+    "/OverviewScreen/Building1": {
+      "title": "",
+      "viewPath": "QuVa/BMB/EMS/Building 1 Overview Layout"
+    },
+    "/OverviewScreen/Building2": {
+      "title": "",
+      "viewPath": "QuVa/BMB/EMS/Building 2 Overview Layout"
+    },
+    "/Production-Alarms": {
+      "title": "",
+      "viewPath": "QuVa/BMB/Production Alarms Report"
+    },
+    "/Reports": {
+      "title": "",
+      "viewPath": "Misc/Reports/ReportSelection"
+    },
+    "/RoomReport": {
+      "title": "",
+      "viewPath": "QuVa/BMB/EMS/Clean Room Report"
+    },
+    "/SFM": {
+      "title": "",
+      "viewPath": "QuVa/BMB/SFM Batch Report"
+    },
+    "/SFM-Downtime": {
+      "title": "",
+      "viewPath": "QuVa/BMB/SFM Downtime and parts"
+    },
+    "/SFM-parts": {
+      "title": "",
+      "viewPath": "QuVa/BMB/SFM Downtime and parts"
+    },
+    "/SL/WAP/3PL": {
+      "title": "",
+      "viewPath": "QuVa/SL/WAP/Zone A/Zone A"
+    },
+    "/SL/WAP/FullSite": {
+      "title": "",
+      "viewPath": "QuVa/SL/WAP/Full Site/Site Overview"
+    },
+    "/Summary-PHX": {
+      "title": "Monitoring Summary",
+      "viewPath": "QuVa/PHX/Summary"
+    },
+    "/Summary-SL": {
+      "title": "",
+      "viewPath": "QuVa/SL/Summary v2"
+    },
+    "/Syringe-BMB1": {
+      "title": "Syringe Filler 1",
+      "viewPath": "QuVa/BMB/Syringe Filler Display 1"
+    },
+    "/Syringe-BMB2": {
+      "title": "Syringe Filler 2",
+      "viewPath": "QuVa/BMB/Syringe Filler Display 2"
+    },
+    "/Syringe-BMB3": {
+      "title": "Syringe Filler 3",
+      "viewPath": "QuVa/BMB/Syringe Filler Display 3"
+    },
+    "/layout-test": {
+      "title": "",
+      "viewPath": "QuVa/PHX/Layout Flex Test"
+    },
+    "/network-diagnostics": {
+      "title": "",
+      "viewPath": "Templates/QuVaMisc/Diagnostic/Framework/DiagnosticsLargeView"
+    },
+    "/newreport": {
+      "title": "",
+      "viewPath": "Misc/Reports/ReportSelection"
+    },
+    "/plumat-report": {
+      "title": "",
+      "viewPath": "QuVa/BMB/EMS/Filler Reports"
+    },
+    "/plumats": {
+      "title": "",
+      "viewPath": "QuVa/BMB/Plumat DashBoard"
+    },
+    "/prodkpi": {
+      "title": "",
+      "viewPath": "QuVa/BMB/EMS/test"
+    },
+    "/prodkpiplumat": {
+      "title": "",
+      "viewPath": "QuVa/BMB/EMS/Production KPI Plumat"
+    },
+    "/prodkpisfm": {
+      "title": "",
+      "viewPath": "QuVa/BMB/EMS/Production KPI SFM"
+    },
+    "/reptest": {
+      "title": "",
+      "viewPath": "Misc/Reports/ReportSelection_Test"
+    },
+    "/syringe-filler": {
+      "title": "",
+      "viewPath": "QuVa/BMB/Syringe Filler"
+    },
+    "/tag-audit": {
+      "title": "",
+      "viewPath": "QuVa/Tag Audit Screen/Tag Audit Screen"
+    },
+    "/trends": {
+      "title": "",
+      "viewPath": "Trends/test trend"
+    }
+  },
+  "sharedDocks": {
+    "cornerPriority": "top-bottom",
+    "left": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 768,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "menu",
+        "modal": false,
+        "resizable": false,
+        "show": "auto",
+        "size": 210,
+        "viewParams": {},
+        "viewPath": "Docks/Menu"
+      }
+    ],
+    "top": [
+      {
+        "anchor": "fixed",
+        "autoBreakpoint": 480,
+        "content": "push",
+        "handle": "hide",
+        "iconUrl": "",
+        "id": "",
+        "modal": false,
+        "resizable": false,
+        "show": "visible",
+        "size": 58,
+        "viewParams": {
+          "breakpointLarge": "768",
+          "breakpointMedium": "500",
+          "params": {},
+          "path": "Header/Header"
+        },
+        "viewPath": "Framework/Breakpoint"
+      }
+    ]
+  }
+}

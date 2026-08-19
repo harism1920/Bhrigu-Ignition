@@ -1,0 +1,1151 @@
+{
+  "custom": {},
+  "params": {
+    "deviceName": "",
+    "syringeName": "",
+    "syringeNumber": "",
+    "tagPrecursor": ""
+  },
+  "propConfig": {
+    "params.deviceName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.syringeName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.syringeNumber": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagPrecursor": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 120,
+      "width": 1390
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Rejects"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/HeaderLabel"
+                  },
+                  "text": "REJECTS"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Syringe Fill"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  },
+                  "text": "SYRINGE FILL"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Cap Torque"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  },
+                  "text": "CAP TORQUE"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Vision"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  },
+                  "text": "VISION"
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Labels"
+            },
+            "position": {
+              "basis": "50%",
+              "grow": 1
+            },
+            "props": {
+              "direction": "column",
+              "justify": "space-between",
+              "style": {
+                "paddingBottom": "5px",
+                "paddingLeft": "25pt"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Quantity"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/HeaderLabel"
+                  },
+                  "text": "QTY"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Syringe Fill"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_SyringeFill_CNT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Cap Torque"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_CapTorque_CNT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Vision"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_Vision_CNT"
+                      },
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Quantity_Values"
+            },
+            "position": {
+              "basis": "20%",
+              "grow": 1
+            },
+            "props": {
+              "alignItems": "flex-end",
+              "direction": "column",
+              "justify": "space-between",
+              "style": {
+                "paddingBottom": "5px",
+                "paddingRight": "25pt"
+              }
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Percent"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/HeaderLabel"
+                  },
+                  "text": "%"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Syringe Fill"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_SyringeFill_PCT"
+                      },
+                      "transforms": [
+                        {
+                          "formatType": "numeric",
+                          "formatValue": "#0",
+                          "type": "format"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Cap Torque"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_CapTorque_PCT"
+                      },
+                      "transforms": [
+                        {
+                          "formatType": "numeric",
+                          "formatValue": "#0",
+                          "type": "format"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  }
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "Vision"
+                },
+                "position": {
+                  "basis": "25%"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_Rejects_Vision_PCT"
+                      },
+                      "transforms": [
+                        {
+                          "formatType": "numeric",
+                          "formatValue": "#0",
+                          "type": "format"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "Percent_Values"
+            },
+            "position": {
+              "basis": "20%",
+              "grow": 1
+            },
+            "props": {
+              "alignItems": "flex-start",
+              "direction": "column",
+              "justify": "space-between",
+              "style": {
+                "paddingBottom": "5px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Data Table"
+        },
+        "position": {
+          "basis": "35%"
+        },
+        "props": {
+          "justify": "flex-end"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "PPM_Label"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "props": {
+                  "style": {
+                    "fontSize": "15pt",
+                    "fontWeight": "bold",
+                    "paddingLeft": 5
+                  },
+                  "text": "PPM"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "meta": {
+                  "name": "PPM_Value"
+                },
+                "position": {
+                  "basis": "32px"
+                },
+                "propConfig": {
+                  "props.text": {
+                    "binding": {
+                      "config": {
+                        "fallbackDelay": 2.5,
+                        "mode": "indirect",
+                        "references": {
+                          "deviceName": "{view.params.deviceName}",
+                          "syringeName": "{view.params.syringeName}",
+                          "tagPrecursor": "{view.params.tagPrecursor}"
+                        },
+                        "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_AutoScreen_PPM"
+                      },
+                      "transforms": [
+                        {
+                          "formatType": "numeric",
+                          "formatValue": "#0.0",
+                          "type": "format"
+                        }
+                      ],
+                      "type": "tag"
+                    }
+                  }
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/Label SyringeFiller/TagLabel",
+                    "fontSize": "15pt",
+                    "fontWeight": "bold"
+                  }
+                },
+                "type": "ia.display.label"
+              }
+            ],
+            "meta": {
+              "name": "FlexContainer"
+            },
+            "position": {
+              "basis": "200px",
+              "grow": 1
+            },
+            "props": {
+              "alignItems": "center",
+              "direction": "column"
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "PPM"
+        },
+        "position": {
+          "basis": "30%",
+          "grow": 1
+        },
+        "props": {
+          "alignItems": "center",
+          "direction": "column"
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "meta": {
+                  "name": "Environmental Conditions"
+                },
+                "position": {
+                  "basis": "27px"
+                },
+                "props": {
+                  "style": {
+                    "classes": "SyringeFiller/HeaderLabel",
+                    "textAlign": "center"
+                  },
+                  "text": "ENVIRONMENTAL CONDITIONS"
+                },
+                "type": "ia.display.label"
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "HEPA 1"
+                        },
+                        "position": {
+                          "basis": "33%"
+                        },
+                        "propConfig": {
+                          "props.style.color": {
+                            "binding": {
+                              "config": {
+                                "path": "...../Environmental Conditions.custom.hepa1Alarm"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "#000000",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "#FF0000"
+                                    },
+                                    {
+                                      "input": false,
+                                      "output": "#000000"
+                                    }
+                                  ],
+                                  "outputType": "color",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "SyringeFiller/Label"
+                          },
+                          "text": "HEPA 1 PRESSURE"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HEPA 2"
+                        },
+                        "position": {
+                          "basis": "33%"
+                        },
+                        "propConfig": {
+                          "props.style.color": {
+                            "binding": {
+                              "config": {
+                                "path": "...../Environmental Conditions.custom.hepa2Alarm"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "#000000",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "#FF0000"
+                                    },
+                                    {
+                                      "input": false,
+                                      "output": null
+                                    }
+                                  ],
+                                  "outputType": "color",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "SyringeFiller/Label"
+                          },
+                          "text": "HEPA 2 PRESSURE"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Particulate Count"
+                        },
+                        "position": {
+                          "basis": "33%"
+                        },
+                        "propConfig": {
+                          "props.style.color": {
+                            "binding": {
+                              "config": {
+                                "path": "...../Environmental Conditions.custom.particulateAlarm"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "#000000",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "#FF0000"
+                                    },
+                                    {
+                                      "input": false,
+                                      "output": "#000000"
+                                    }
+                                  ],
+                                  "outputType": "color",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "SyringeFiller/Label"
+                          },
+                          "text": "PARTICULATE COUNTER"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Labels"
+                    },
+                    "position": {
+                      "basis": "70%",
+                      "grow": 1
+                    },
+                    "props": {
+                      "alignItems": "flex-start",
+                      "direction": "column",
+                      "justify": "space-between",
+                      "style": {
+                        "paddingLeft": "15pt"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "HEPA 1"
+                        },
+                        "position": {
+                          "basis": "33%"
+                        },
+                        "propConfig": {
+                          "props.style.color": {
+                            "binding": {
+                              "config": {
+                                "path": "...../Environmental Conditions.custom.hepa1Alarm"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "#000000",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "#FF0000"
+                                    },
+                                    {
+                                      "input": false,
+                                      "output": "#000000"
+                                    }
+                                  ],
+                                  "outputType": "color",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "deviceName": "{view.params.deviceName}",
+                                  "syringeName": "{view.params.syringeName}",
+                                  "tagPrecursor": "{view.params.tagPrecursor}"
+                                },
+                                "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_EnvironmentScreen_HEPA1_Pressure"
+                              },
+                              "transforms": [
+                                {
+                                  "formatType": "numeric",
+                                  "formatValue": "#0.00",
+                                  "type": "format"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "SyringeFiller/Label"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HEPA 2"
+                        },
+                        "position": {
+                          "basis": "33%"
+                        },
+                        "propConfig": {
+                          "props.style.color": {
+                            "binding": {
+                              "config": {
+                                "path": "...../Environmental Conditions.custom.hepa2Alarm"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "#000000",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "#FF0000"
+                                    },
+                                    {
+                                      "input": false,
+                                      "output": "#000000"
+                                    }
+                                  ],
+                                  "outputType": "color",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "deviceName": "{view.params.deviceName}",
+                                  "syringeName": "{view.params.syringeName}",
+                                  "tagPrecursor": "{view.params.tagPrecursor}"
+                                },
+                                "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_EnvironmentScreen_HEPA2_Pressure"
+                              },
+                              "transforms": [
+                                {
+                                  "formatType": "numeric",
+                                  "formatValue": "#0.00",
+                                  "type": "format"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "SyringeFiller/Label"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Particulate Count"
+                        },
+                        "position": {
+                          "basis": "33%"
+                        },
+                        "propConfig": {
+                          "props.style.color": {
+                            "binding": {
+                              "config": {
+                                "path": "...../Environmental Conditions.custom.particulateAlarm"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "#000000",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "#FF0000"
+                                    },
+                                    {
+                                      "input": false,
+                                      "output": "#000000"
+                                    }
+                                  ],
+                                  "outputType": "color",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          },
+                          "props.text": {
+                            "binding": {
+                              "config": {
+                                "fallbackDelay": 2.5,
+                                "mode": "indirect",
+                                "references": {
+                                  "deviceName": "{view.params.deviceName}",
+                                  "syringeName": "{view.params.syringeName}",
+                                  "tagPrecursor": "{view.params.tagPrecursor}"
+                                },
+                                "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_EnvironmentScreen_ParticulateCounter"
+                              },
+                              "transforms": [
+                                {
+                                  "formatType": "numeric",
+                                  "formatValue": "#0.00",
+                                  "type": "format"
+                                }
+                              ],
+                              "type": "tag"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "SyringeFiller/Label"
+                          }
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Quantity_Values"
+                    },
+                    "position": {
+                      "basis": "15%",
+                      "grow": 1
+                    },
+                    "props": {
+                      "alignItems": "center",
+                      "direction": "column",
+                      "justify": "space-between",
+                      "style": {
+                        "paddingRight": "10pt"
+                      }
+                    },
+                    "type": "ia.container.flex"
+                  },
+                  {
+                    "children": [
+                      {
+                        "meta": {
+                          "name": "HEPA 1"
+                        },
+                        "position": {
+                          "basis": "33%"
+                        },
+                        "propConfig": {
+                          "props.style.color": {
+                            "binding": {
+                              "config": {
+                                "path": "...../Environmental Conditions.custom.hepa1Alarm"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "#000000",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "#FF0000"
+                                    },
+                                    {
+                                      "input": false,
+                                      "output": "#000000"
+                                    }
+                                  ],
+                                  "outputType": "color",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "SyringeFiller/Label"
+                          },
+                          "text": "IWC"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "HEPA 2"
+                        },
+                        "position": {
+                          "basis": "33%"
+                        },
+                        "propConfig": {
+                          "props.style.color": {
+                            "binding": {
+                              "config": {
+                                "path": "...../Environmental Conditions.custom.hepa2Alarm"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "#000000",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "#FF0000"
+                                    },
+                                    {
+                                      "input": false,
+                                      "output": "#000000"
+                                    }
+                                  ],
+                                  "outputType": "color",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "SyringeFiller/Label"
+                          },
+                          "text": "IWC"
+                        },
+                        "type": "ia.display.label"
+                      },
+                      {
+                        "meta": {
+                          "name": "Particulate Count"
+                        },
+                        "position": {
+                          "basis": "33%"
+                        },
+                        "propConfig": {
+                          "props.style.color": {
+                            "binding": {
+                              "config": {
+                                "path": "...../Environmental Conditions.custom.particulateAlarm"
+                              },
+                              "transforms": [
+                                {
+                                  "fallback": "#000000",
+                                  "inputType": "scalar",
+                                  "mappings": [
+                                    {
+                                      "input": true,
+                                      "output": "#FF0000"
+                                    },
+                                    {
+                                      "input": false,
+                                      "output": "#000000"
+                                    }
+                                  ],
+                                  "outputType": "color",
+                                  "type": "map"
+                                }
+                              ],
+                              "type": "property"
+                            }
+                          }
+                        },
+                        "props": {
+                          "style": {
+                            "classes": "SyringeFiller/Label"
+                          },
+                          "text": "ppm"
+                        },
+                        "type": "ia.display.label"
+                      }
+                    ],
+                    "meta": {
+                      "name": "Units"
+                    },
+                    "position": {
+                      "basis": "15%",
+                      "grow": 1
+                    },
+                    "props": {
+                      "alignItems": "flex-start",
+                      "direction": "column",
+                      "justify": "space-between"
+                    },
+                    "type": "ia.container.flex"
+                  }
+                ],
+                "meta": {
+                  "name": "Environmental Values"
+                },
+                "position": {
+                  "basis": "100%",
+                  "grow": 1
+                },
+                "type": "ia.container.flex"
+              }
+            ],
+            "custom": {
+              "hepa1Alarm": null,
+              "hepa2Alarm": null
+            },
+            "meta": {
+              "name": "Environmental Conditions"
+            },
+            "position": {
+              "basis": "340px"
+            },
+            "propConfig": {
+              "custom.particulateAlarm": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "deviceName": "{view.params.deviceName}",
+                      "syringeName": "{view.params.syringeName}",
+                      "tagPrecursor": "{view.params.tagPrecursor}"
+                    },
+                    "tagPath": "[{deviceName}]Syringe Filler {syringeName}/{tagPrecursor}_PV_EnvironmentScreen_Alarm_Severity_PB5"
+                  },
+                  "type": "tag"
+                }
+              },
+              "props.style.borderColor": {
+                "binding": {
+                  "config": {
+                    "expression": "{this.custom.particulateAlarm}\u0026\u0026{this.custom.hepa1Alarm}\u0026\u0026{this.custom.hepa2Alarm}"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#D5D5D5",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": false,
+                          "output": "#008000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              },
+              "props.style.classes": {
+                "binding": {
+                  "config": {
+                    "expression": "{this.custom.particulateAlarm}||{this.custom.hepa1Alarm}||{this.custom.hepa2Alarm}"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": true,
+                          "output": "SyringeFiller/BlinkingAlarm"
+                        },
+                        {
+                          "input": false,
+                          "output": ""
+                        }
+                      ],
+                      "outputType": "style-list",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "direction": "column",
+              "justify": "space-around",
+              "style": {
+                "borderRadius": "20px",
+                "borderStyle": "solid",
+                "borderWidth": "3px"
+              }
+            },
+            "type": "ia.container.flex"
+          }
+        ],
+        "meta": {
+          "name": "Environmental"
+        },
+        "position": {
+          "basis": "35%"
+        },
+        "props": {
+          "justify": "flex-end",
+          "style": {
+            "paddingBottom": "3pt",
+            "paddingRight": "50pt",
+            "paddingTop": "3pt"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "justify": "space-between",
+      "style": {
+        "backgroundColor": "#FFFFFF"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

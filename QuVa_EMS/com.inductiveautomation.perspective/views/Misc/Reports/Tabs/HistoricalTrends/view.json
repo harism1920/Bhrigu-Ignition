@@ -1,0 +1,3503 @@
+{
+  "custom": {
+    "CSV_Export": false,
+    "ShowReport": false,
+    "instCounts": {}
+  },
+  "params": {
+    "endDate": {
+      "$": [
+        "ts",
+        192,
+        1778226045121
+      ],
+      "$ts": 1776058422000
+    },
+    "startDate": {
+      "$": [
+        "ts",
+        192,
+        1778226028342
+      ],
+      "$ts": 1776054822000
+    }
+  },
+  "propConfig": {
+    "custom.CSV_Export": {
+      "persistent": true
+    },
+    "custom.ShowReport": {
+      "persistent": true
+    },
+    "custom.instCounts": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 645,
+      "width": 740
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Text Search"
+            },
+            "position": {
+              "basis": "60px"
+            },
+            "props": {
+              "style": {
+                "margin": 10
+              },
+              "text": "Search",
+              "textStyle": {
+                "classes": "Text/TinyText",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "TextField_Search"
+            },
+            "position": {
+              "grow": 1
+            },
+            "props": {
+              "placeholder": "Enter search word",
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText",
+                "margin": 10
+              }
+            },
+            "type": "ia.input.text-field"
+          },
+          {
+            "meta": {
+              "name": "Site"
+            },
+            "position": {
+              "basis": "60px",
+              "grow": ""
+            },
+            "props": {
+              "style": {
+                "margin": "",
+                "marginRight": ""
+              },
+              "text": "Site",
+              "textStyle": {
+                "classes": "Text/TinyText",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_Site"
+            },
+            "position": {
+              "basis": "120px",
+              "grow": 1
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "ALL",
+                  "value": ""
+                },
+                {
+                  "label": "Bloomsbury",
+                  "value": "BMB"
+                },
+                {
+                  "label": "Phoenix",
+                  "value": "PHX"
+                },
+                {
+                  "label": "Sugarland",
+                  "value": "SL"
+                }
+              ],
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText",
+                "margin": 10
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "Instrument"
+            },
+            "position": {
+              "basis": "70px",
+              "grow": 1
+            },
+            "props": {
+              "style": {
+                "margin": 10,
+                "marginRight": 0
+              },
+              "text": "Instrument",
+              "textStyle": {
+                "classes": "Text/TinyText",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_Instrument"
+            },
+            "position": {
+              "basis": "80px",
+              "grow": 1
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "ALL",
+                  "value": ""
+                },
+                {
+                  "label": "Temp",
+                  "value": [
+                    "_T_",
+                    "TEMP"
+                  ]
+                },
+                {
+                  "label": "Humidity",
+                  "value": [
+                    "_H_",
+                    "HUM",
+                    "_RH"
+                  ],
+                  "value2": "HUM",
+                  "value3": "_RH"
+                },
+                {
+                  "label": "Pressure",
+                  "value": [
+                    "_DP_",
+                    "_DP"
+                  ]
+                }
+              ],
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText",
+                "margin": 10
+              }
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "Filters"
+        },
+        "position": {
+          "basis": "15%",
+          "grow": 1
+        },
+        "props": {
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "availableTags"
+            },
+            "position": {
+              "basis": "375px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "instrument": "{.../Filters/Dropdown_Instrument.props.value}",
+                      "refresh": "now(5000)",
+                      "site": "{.../Filters/Dropdown_Site.props.value}",
+                      "text": "{.../Filters/TextField_Search.props.text}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "enabled": false,
+                  "transforms": [
+                    {
+                      "code": "\n\tif not value[\"text\"]:\n\t\treturn historyTrendReport_Functions.getAvailableTags([None,value[\"instrument\"], value[\"site\"]])\n\t\t\n\telse:\n\t\treturn historyTrendReport_Functions.getAvailableTags([value[\"text\"],value[\"instrument\"], value[\"site\"]])",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "tagName",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Available Tags"
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "tagPath",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "deviceType",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 135
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "inst",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                }
+              ],
+              "data": {
+                "$": [
+                  "ds",
+                  192,
+                  1786946565429
+                ],
+                "$columns": [
+                  {
+                    "data": [
+                      "B1_147_FRZ0003_T_01",
+                      "B1_130_FRZ0001_T_01",
+                      "B1_121_FRZ0005_T_01",
+                      "B1_147_FRZ0011_T_01",
+                      "B1_147_FRZ0010_T_01",
+                      "B2_1418_DP_01",
+                      "B2_1415_1403_DP_01",
+                      "B2_1403_CORR_DP_01",
+                      "B2_1418_1423_DP_01",
+                      "B2_1422_DP_01",
+                      "B2_1308_DP_01",
+                      "B2_1413_1407_DP_01",
+                      "B2_1303_CORR_DP_01",
+                      "B2_1413_DP_01",
+                      "BL_BLDG1_CR_3_ILP_DP",
+                      "BL_BLDG1_PAL4_403_DP",
+                      "B2_1422_CORR_DP_01",
+                      "B2_1417_DP_01",
+                      "B2_1407_DP_01",
+                      "B2_1306_DP_01",
+                      "BL_BLDG1_GARB170A_C100G_DP",
+                      "B2_1317_1312_DP_01",
+                      "B2_1419_DP_01",
+                      "BL_BLDG1_PAL3_2_PAL3_1_DP",
+                      "B2_1416_DP_01",
+                      "BL_BLDG1_ML_CR_ML_AR_DP",
+                      "BL_BLDG1_CR_1_AR_1_DP",
+                      "BL_BLDG1_PAL2_2_PAL2_1_DP",
+                      "B2_1414_1404_DP_01",
+                      "B2_1412_1413_DP_01",
+                      "BL_BLDG1_MAL3_1_C100G_DP",
+                      "B2_1405_1406_DP_01",
+                      "B2_1316_DP_01",
+                      "B2_1419_1424_DP_01",
+                      "BL_BLDG1_MAL5_403_DP",
+                      "B2_1416_1421_DP_01",
+                      "BL_BLDG1_CR_4_ILP_DP",
+                      "B2_1309_DP_01",
+                      "B2_1404_CORR_DP_01",
+                      "B2_1425_CORR_DP_01",
+                      "BL_BLDG1_CR_1_GOWN172_DP",
+                      "B2_1421_CORR_DP_01",
+                      "B2_1420_DP_01",
+                      "B2_1426_DP_02",
+                      "B2_1415_DP_01",
+                      "B2_1404_DP_01",
+                      "B2_1413_1406_DP_01",
+                      "BL_BLDG1_CR_2_ILP_DP",
+                      "B2_1426_DP_01",
+                      "B2_1417_1422_DP_01",
+                      "BL_BLDG1_CR_5_PAL_5_DP",
+                      "BL_BLDG1_PAL3_1_C100G_DP",
+                      "BL_BLDG1_C170_GARB170A_DP",
+                      "BL_BLDG1_MAL3_2_MAL3_1_DP",
+                      "BL_BLDG1_ML_CR_ML_LAB_DP",
+                      "B2_1421_DP_01",
+                      "BL_BLDG1_GOWN172_C170_DP",
+                      "BL_BLDG1_CR_4_PAL_4_DP",
+                      "BL_BLDG1_CR_2_PAL2_2_DP",
+                      "BL_BLDG1_CR_3_PAL3_2_DP",
+                      "B2_1303_1304_DP_01",
+                      "B2_1312_CORR_DP_01",
+                      "BL_BLDG1_ML_AR_ML_LAB_DP",
+                      "B2_1424_DP_01",
+                      "B2_1423_CORR_DP_01",
+                      "BL_BLDG1_PAL5_403_DP",
+                      "BL_BLDG1_CR_5_MAL_5_DP",
+                      "B2_1414_DP_01",
+                      "B2_1304_1302_DP_01",
+                      "B2_1407_CORR_DP_01",
+                      "B2_1403_DP_01",
+                      "BL_BLDG1_PAL2_2_CORR_DP",
+                      "BL_BLDG1_MAL2_2_MAL2_1_DP",
+                      "B2_1420_1425_DP_01",
+                      "BL_BLDG1_MAL2_1_CORR_DP",
+                      "BL_BLDG1_MAL4_403_DP",
+                      "BL_BLDG1_CR_5_IPL_5_DP",
+                      "B2_1305_CORR_DP_01",
+                      "B2_1304_DP_01",
+                      "BL_BLDG1_CR_3_MAL3_2_DP",
+                      "B2_1423_DP_01",
+                      "B2_1425_DP_01",
+                      "B2_1405_CORR_DP_01",
+                      "BL_BLDG1_403_C100E_DP",
+                      "B2_1316_1306_DP_01",
+                      "BL_BLDG1_CR_4_MAL_4_DP",
+                      "BL_BLDG1_CR_2_MAL2_2_DP",
+                      "B2_1424_CORR_DP_01",
+                      "B2_1420_RA_T_01",
+                      "B2_1312_RA_T_01",
+                      "B2_1316_RA_T_01",
+                      "B2_1102_RM_T_01",
+                      "B1_138_REF0004_T_01",
+                      "B1_147_RM_T_01",
+                      "B1_132_RM_T_01",
+                      "BL_BLDG1_MLCR_TEMP",
+                      "B1_124B_REF0005_T_01",
+                      "B1_404_RM_T_01",
+                      "BL_BLDG1_MLAR_TEMP",
+                      "BL_BLDG1_PAL_5_TEMP",
+                      "B2_WIP_VAULT_T_01",
+                      "B2_1306_RA_T_01",
+                      "B2_1304_RA_T_01",
+                      "B2_1408_RA_T_01",
+                      "B2_1418_RA_T_01",
+                      "BL_BLDG1_MAL_3_TEMP",
+                      "B2_1406_RA_T_01",
+                      "B2_1426_RA_T_01",
+                      "B1_169_WHS_T_01",
+                      "B2_3000_T_03_HI",
+                      "B2_1409_RA_T_01",
+                      "B1_127B_RM_T_01",
+                      "B2_3000_T_04_HI",
+                      "BL_BLDG1_PAL_4_TEMP",
+                      "B1_135_RM_T_01",
+                      "B2_1422_RA_T_01",
+                      "B2_1421_RA_T_01",
+                      "B2_WIP_VAULT_T_02",
+                      "B1_131_RA_T_01",
+                      "B1_133_RM_T_01",
+                      "B2_1801_RA_T_01",
+                      "B2_1419_RA_T_01",
+                      "B1_100F_RM_T_01",
+                      "BL_BLDG1_PAL_2_TEMP",
+                      "B1_174_WHS_T_01",
+                      "BL_BLDG1_RM173C_TEMP",
+                      "B2_1303_RA_T_01",
+                      "B2_3000_T_03_LO",
+                      "B2_1403_RA_T_01",
+                      "B2_3000_T_01_LO",
+                      "B2_1410_RA_T_01",
+                      "B2_1417_RA_T_01",
+                      "B2_1600_RM_T_01",
+                      "B1_127_RM_T_01",
+                      "BL_BLDG1_CR_4_TEMP",
+                      "BL_BLDG1_MAL_5_TEMP",
+                      "B2_1308_RA_T_01",
+                      "B2_1425_RA_T_01",
+                      "B2_3000_T_01_HI",
+                      "B2_1415_RA_T_01",
+                      "BL_BLDG1_RM170_TEMP",
+                      "B2_3000_T_02_LO",
+                      "B2_1603_RM_T_01",
+                      "BL_BLDG1_RM173A_TEMP",
+                      "BL_BLDG1_RM175_TEMP",
+                      "B2_QAQ_T_01",
+                      "B2_1424_RA_T_01",
+                      "B1_133B_RM_T_01",
+                      "B2_1405_RA_T_01",
+                      "BL_BLDG1_AR_1_TEMP",
+                      "B2_3000_T_02_HI",
+                      "B2_3000_T_04_LO",
+                      "BL_BLDG1_CR_2_TEMP",
+                      "B1_WHS_T_01",
+                      "B2_1104_RM_T_01",
+                      "B2_1305_RA_T_01",
+                      "BL_BLDG1_CR_5_TEMP",
+                      "B2_1423_RA_T_01",
+                      "B2_1103_RM_T_01",
+                      "B1_121_RM_T_01",
+                      "BL_BLDG1_CR_3_TEMP",
+                      "BL_BLDG1_CR_1_TEMP",
+                      "B1_103_WHS_T_01",
+                      "B2_1601_RA_T_01",
+                      "B2_1203_RA_T_01",
+                      "B2_1404_RA_T_01",
+                      "B2_1108_RA_T_01",
+                      "BL_BLDG1_RM173B_TEMP",
+                      "B1_169_WHS_RM_T_01",
+                      "B2_1414_RA_T_01",
+                      "B1_168_WHS_T_01",
+                      "B1_133A_RM_T_01",
+                      "B1_180_RM_T_01",
+                      "BL_BLDG1_PAL_3_TEMP",
+                      "B2_1601_RM_T_01",
+                      "BL_BLDG1_MAL_2_TEMP",
+                      "B2_1413_RA_T_01",
+                      "B2_1503_RM_T_01",
+                      "B2_1601_STC_T_01",
+                      "B1_128_RM_T_01",
+                      "B2_1407_RA_T_01",
+                      "B2_1416_RA_T_01",
+                      "B2_1602_RA_T_01",
+                      "BL_BLDG1_MAL_4_TEMP",
+                      "BL_BLDG1_CR_4_RH",
+                      "B2_1416_RA_H_01",
+                      "BL_BLDG1_RM170_RH",
+                      "BL_BLDG1_CR_1_RH",
+                      "BL_BLDG1_CR_5_RH",
+                      "B2_1503_RM_H_01",
+                      "BL_BLDG1_RM173B_RH",
+                      "BL_BLDG1_RM173A_RH",
+                      "B2_1418_RA_H_01",
+                      "B1_180_RM_H_01",
+                      "B2_WIP_VAULT_H_01",
+                      "B2_1104_VAULT_H_01",
+                      "B2_1601_VAULT_H_01",
+                      "B2_1414_RA_H_01",
+                      "B2_1417_RA_H_01",
+                      "BL_BLDG1_CR_3_RH",
+                      "BL_BLDG1_RM175_RH",
+                      "B2_1601_RM_H_01",
+                      "B2_1409_RA_H_01",
+                      "B2_1419_RA_H_01",
+                      "B2_1413_RA_H_01",
+                      "B1_131_RA_H_01",
+                      "B2_1415_RA_H_01",
+                      "BL_BLDG1_MLCR_RH",
+                      "BL_BLDG1_MLAR_RH",
+                      "B2_1420_RA_H_01",
+                      "BL_BLDG1_CR_2_RH",
+                      "B2_1410_RA_H_01",
+                      "B2_1601_STC_H_01",
+                      "B2_1600_RM_H_01",
+                      "BL_BLDG1_RM173C_RH",
+                      "B1_124B_REF0005_T_01",
+                      "B1_130_REF0002_T_01",
+                      "B1_129_REF0025_T_01",
+                      "B1_130_REF0001_T_01",
+                      "B1_132_REF0027_T_01",
+                      "B1_127B_REF0003_T_01",
+                      "B1_132_REF0024_T_01",
+                      "B1_132_REF0007_T_01",
+                      "B1_131_REF0016_T_01",
+                      "B1_145A_REF145A_T_01",
+                      "B1_130_REF0022_T_01",
+                      "B1_138_REF0004_T_01",
+                      "B1_132_REF0021_T_01",
+                      "B1_132_REF0026_T_01",
+                      "B1_145A_REF0008_T_01",
+                      "B1_121_REF0023_T_01",
+                      "B1_129A_INC0038_T_01",
+                      "B2_1500_INC0033_T_01",
+                      "B1_146_INC0008_T_01",
+                      "B1_175_INC0028_T_01",
+                      "B2_1500_INC0034_T_01",
+                      "B2_1500_INC0015_T_01",
+                      "B1_146_INC0006_T_01",
+                      "B2_1203_INC0020_T_01",
+                      "B1_129A_INC0036_T_01",
+                      "B1_146_INC0009_T_01",
+                      "B1_146_INC0023_T_01",
+                      "B1_146_INC0025_T_01",
+                      "B1_121_INC0029_T_01",
+                      "B1_146_INC0024_T_01",
+                      "B1_146_INC0017_T_01",
+                      "B1_146_INC0018_T_01",
+                      "B1_121_INC0030_T_01",
+                      "B1_131_INC0013_T_01",
+                      "B1_129A_INC0037_T_01",
+                      "B1_131_INC0012_T_01",
+                      "B1_146_INC0026_T_01",
+                      "B1_121_INC0031_T_01",
+                      "B2_1203_INC0021_T_01",
+                      "B1_175_INC0011_T_01",
+                      "B2_1500_INC0014_T_01",
+                      "B2_1500_INC0016_T_01",
+                      "B2_1500_INC0019_T_01",
+                      "B1_146_INC0007_T_01",
+                      "EAST_STOR_H_02",
+                      "WEST_STOR_H_02",
+                      "EAST_STOR_H_01",
+                      "WEST_STOR_H_01",
+                      "DEA_VAULT_T_02",
+                      "WEST_STOR_T_01",
+                      "EAST_STOR_T_01",
+                      "EAST_STOR_T_02",
+                      "WEST_STOR_T_02",
+                      "DEA_VAULT_T_01",
+                      "PHX_REF_0003",
+                      "WI_COOLER_T_02",
+                      "WEST_COOLER_DT820PD_T_01",
+                      "WI_COOLER_T_01",
+                      "PHX_REF_0004",
+                      "SL_WAP_176Q_AMB_TEMP01",
+                      "SL_WAP_130_AMB_TEMP02",
+                      "SL_WAP_176R_AMB_TEMP01",
+                      "SL_WAP_130_AMB_TEMP01",
+                      "SL_WAP_176P_AMB_TEMP01",
+                      "SL_WAP_130_AMB_HUM02",
+                      "SL_WAP_176Q_AMB_HUM01",
+                      "SL_WAP_176R_AMB_HUM01",
+                      "SL_WAP_176P_AMB_HUM01",
+                      "SL_WAP_130_AMB_HUM01",
+                      "SL_WAP_176_REF01_TEMP01",
+                      "SL_WAP_130_REF03_TEMP01",
+                      "SL_WAP_176_REF02_TEMP01",
+                      "SL_WAP_130_REF07_TEMP01",
+                      "SL_WAP_130_REF05_TEMP01",
+                      "SL_WAP_130_REF04_TEMP01",
+                      "NJ-SFM-0001-HEPA-1",
+                      "NJ-SFM-0001-HEPA-2",
+                      "NJ-SFM-0002-HEPA-2",
+                      "NJ-SFM-0002-HEPA-1",
+                      "NJ-SFM-0003-HEPA-2",
+                      "NJ-SFM-0003-HEPA-1"
+                    ],
+                    "name": "tagName",
+                    "type": "String"
+                  },
+                  {
+                    "data": [
+                      "[JSOQUVBMBSRV01]FRZ/B1_147_FRZ0003_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]FRZ/B1_130_FRZ0001_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]FRZ/B1_121_FRZ0005_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]FRZ/B1_147_FRZ0011_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]FRZ/B1_147_FRZ0010_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1418_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1415_1403_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1403_CORR_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1418_1423_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1422_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1308_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1413_1407_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1303_CORR_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1413_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_3_ILP_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_PAL4_403_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1422_CORR_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1417_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1407_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1306_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_GARB170A_C100G_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1317_1312_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1419_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_PAL3_2_PAL3_1_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1416_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_ML_CR_ML_AR_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_1_AR_1_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_PAL2_2_PAL2_1_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1414_1404_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1412_1413_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_MAL3_1_C100G_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1405_1406_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1316_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1419_1424_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_MAL5_403_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1416_1421_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_4_ILP_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1309_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1404_CORR_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1425_CORR_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_1_GOWN172_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1421_CORR_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1420_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1426_DP_02/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1415_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1404_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1413_1406_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_2_ILP_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1426_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1417_1422_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_5_PAL_5_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_PAL3_1_C100G_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_C170_GARB170A_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_MAL3_2_MAL3_1_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_ML_CR_ML_LAB_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1421_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_GOWN172_C170_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_4_PAL_4_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_2_PAL2_2_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_3_PAL3_2_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1303_1304_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1312_CORR_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_ML_AR_ML_LAB_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1424_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1423_CORR_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_PAL5_403_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_5_MAL_5_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1414_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1304_1302_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1407_CORR_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1403_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_PAL2_2_CORR_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_MAL2_2_MAL2_1_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1420_1425_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_MAL2_1_CORR_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_MAL4_403_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_5_IPL_5_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1305_CORR_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1304_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_3_MAL3_2_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1423_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1425_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1405_CORR_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_403_C100E_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1316_1306_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_4_MAL_4_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/BL_BLDG1_CR_2_MAL2_2_DP/Present_Value",
+                      "[JSOQUVBMBSRV01]DP/B2_1424_CORR_DP_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1420_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1312_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1316_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1102_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_138_REF0004_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_147_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_132_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_MLCR_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_124B_REF0005_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_404_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_MLAR_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_PAL_5_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_WIP_VAULT_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1306_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1304_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1408_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1418_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_MAL_3_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1406_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1426_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_169_WHS_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_3000_T_03_HI/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1409_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_127B_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_3000_T_04_HI/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_PAL_4_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_135_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1422_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1421_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_WIP_VAULT_T_02/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_131_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_133_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1801_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1419_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_100F_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_PAL_2_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_174_WHS_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_RM173C_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1303_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_3000_T_03_LO/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1403_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_3000_T_01_LO/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1410_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1417_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1600_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_127_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_CR_4_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_MAL_5_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1308_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1425_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_3000_T_01_HI/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1415_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_RM170_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_3000_T_02_LO/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1603_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_RM173A_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_RM175_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_QAQ_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1424_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_133B_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1405_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_AR_1_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_3000_T_02_HI/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_3000_T_04_LO/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_CR_2_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_WHS_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1104_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1305_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_CR_5_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1423_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1103_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_121_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_CR_3_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_CR_1_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_103_WHS_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1601_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1203_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1404_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1108_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_RM173B_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_169_WHS_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1414_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_168_WHS_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_133A_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_180_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_PAL_3_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1601_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_MAL_2_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1413_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1503_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1601_STC_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B1_128_RM_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1407_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1416_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/B2_1602_RA_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM TEMP/BL_BLDG1_MAL_4_TEMP/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/BL_BLDG1_CR_4_RH/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1416_RA_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/BL_BLDG1_RM170_RH/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/BL_BLDG1_CR_1_RH/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/BL_BLDG1_CR_5_RH/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1503_RM_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/BL_BLDG1_RM173B_RH/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/BL_BLDG1_RM173A_RH/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1418_RA_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B1_180_RM_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_WIP_VAULT_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1104_VAULT_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1601_VAULT_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1414_RA_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1417_RA_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/BL_BLDG1_CR_3_RH/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/BL_BLDG1_RM175_RH/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1601_RM_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1409_RA_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1419_RA_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1413_RA_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B1_131_RA_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1415_RA_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/BL_BLDG1_MLCR_RH/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/BL_BLDG1_MLAR_RH/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1420_RA_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/BL_BLDG1_CR_2_RH/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1410_RA_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1601_STC_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/B2_1600_RM_H_01/Present_Value",
+                      "[JSOQUVBMBSRV01]RM HUM/BL_BLDG1_RM173C_RH/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_124B_REF0005_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_130_REF0002_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_129_REF0025_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_130_REF0001_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_132_REF0027_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_127B_REF0003_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_132_REF0024_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_132_REF0007_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_131_REF0016_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_145A_REF145A_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_130_REF0022_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_138_REF0004_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_132_REF0021_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_132_REF0026_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_145A_REF0008_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]REF/B1_121_REF0023_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_129A_INC0038_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B2_1500_INC0033_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_146_INC0008_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_175_INC0028_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B2_1500_INC0034_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B2_1500_INC0015_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_146_INC0006_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B2_1203_INC0020_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_129A_INC0036_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_146_INC0009_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_146_INC0023_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_146_INC0025_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_121_INC0029_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_146_INC0024_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_146_INC0017_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_146_INC0018_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_121_INC0030_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_131_INC0013_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_129A_INC0037_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_131_INC0012_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_146_INC0026_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_121_INC0031_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B2_1203_INC0021_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_175_INC0011_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B2_1500_INC0014_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B2_1500_INC0016_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B2_1500_INC0019_T_01/Present_Value",
+                      "[JSOQUVBMBSRV01]INC/B1_146_INC0007_T_01/Present_Value",
+                      "[Ignition_ubuntu_edge]RM HUM/EAST_STOR_H_02/Present_Value",
+                      "[Ignition_ubuntu_edge]RM HUM/WEST_STOR_H_02/Present_Value",
+                      "[Ignition_ubuntu_edge]RM HUM/EAST_STOR_H_01/Present_Value",
+                      "[Ignition_ubuntu_edge]RM HUM/WEST_STOR_H_01/Present_Value",
+                      "[Ignition_ubuntu_edge]RM TEMP/DEA_VAULT_T_02/Present_Value",
+                      "[Ignition_ubuntu_edge]RM TEMP/WEST_STOR_T_01/Present_Value",
+                      "[Ignition_ubuntu_edge]RM TEMP/EAST_STOR_T_01/Present_Value",
+                      "[Ignition_ubuntu_edge]RM TEMP/EAST_STOR_T_02/Present_Value",
+                      "[Ignition_ubuntu_edge]RM TEMP/WEST_STOR_T_02/Present_Value",
+                      "[Ignition_ubuntu_edge]RM TEMP/DEA_VAULT_T_01/Present_Value",
+                      "[Ignition_ubuntu_edge]Coolers/PHX_REF_0003/Present_Value",
+                      "[Ignition_ubuntu_edge]Coolers/WI_COOLER_T_02/Present_Value",
+                      "[Ignition_ubuntu_edge]Coolers/WEST_COOLER_DT820PD_T_01/Present_Value",
+                      "[Ignition_ubuntu_edge]Coolers/WI_COOLER_T_01/Present_Value",
+                      "[Ignition_ubuntu_edge]Coolers/PHX_REF_0004/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]RM TEMP/SL_WAP_176Q_AMB_TEMP01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]RM TEMP/SL_WAP_130_AMB_TEMP02/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]RM TEMP/SL_WAP_176R_AMB_TEMP01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]RM TEMP/SL_WAP_130_AMB_TEMP01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]RM TEMP/SL_WAP_176P_AMB_TEMP01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]RM HUM/SL_WAP_130_AMB_HUM02/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]RM HUM/SL_WAP_176Q_AMB_HUM01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]RM HUM/SL_WAP_176R_AMB_HUM01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]RM HUM/SL_WAP_176P_AMB_HUM01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]RM HUM/SL_WAP_130_AMB_HUM01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]REF/SL_WAP_176_REF01_TEMP01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]REF/SL_WAP_130_REF03_TEMP01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]REF/SL_WAP_176_REF02_TEMP01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]REF/SL_WAP_130_REF07_TEMP01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]REF/SL_WAP_130_REF05_TEMP01/Present_Value",
+                      "[jso-quv-sl-ems-edge-01]REF/SL_WAP_130_REF04_TEMP01/Present_Value",
+                      "[USBMBEDGE01]HEPA/NJ-SFM-0001-HEPA-1/Present_Value",
+                      "[USBMBEDGE01]HEPA/NJ-SFM-0001-HEPA-2/Present_Value",
+                      "[USBMBEDGE02]HEPA/NJ-SFM-0002-HEPA-2/Present_Value",
+                      "[USBMBEDGE02]HEPA/NJ-SFM-0002-HEPA-1/Present_Value",
+                      "[USBMBEDGE03]HEPA/NJ-SFM-0003-HEPA-2/Present_Value",
+                      "[USBMBEDGE03]HEPA/NJ-SFM-0003-HEPA-1/Present_Value"
+                    ],
+                    "name": "tagPath",
+                    "type": "String"
+                  },
+                  {
+                    "data": [
+                      "FRZ",
+                      "FRZ",
+                      "FRZ",
+                      "FRZ",
+                      "FRZ",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "INC",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "Coolers",
+                      "Coolers",
+                      "Coolers",
+                      "Coolers",
+                      "Coolers",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM TEMP",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "RM HUM",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "REF",
+                      "HEPA",
+                      "HEPA",
+                      "HEPA",
+                      "HEPA",
+                      "HEPA",
+                      "HEPA"
+                    ],
+                    "name": "deviceType",
+                    "type": "String"
+                  },
+                  {
+                    "data": [
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Hum",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "Temp",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP",
+                      "DP"
+                    ],
+                    "name": "inst",
+                    "type": "String"
+                  }
+                ]
+              },
+              "emptyMessage": {
+                "noData": {
+                  "text": "No Tags Found"
+                }
+              },
+              "pager": {
+                "bottom": false
+              },
+              "selection": {
+                "mode": "multiple interval"
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 1
+              }
+            },
+            "type": "ia.display.table"
+          },
+          {
+            "children": [
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tdata_to_add \u003d self.parent.parent.getChild(\"availableTags\").props.selection.data\n\tselectedTags \u003d [row[\"tagName\"] for row in data_to_add]\n\tdata_existing \u003d self.parent.parent.getChild(\"selectedTags\").props.data\n\texistingTags \u003d [row[\"tagName\"] for row in system.dataset.toPyDataSet(data_existing)]\n\ttags_to_add \u003d [tag for tag in selectedTags if tag not in existingTags]\n\tnewRows \u003d [[row[\"tagName\"], row[\"tagPath\"], row[\"deviceType\"], row[\"inst\"] ]for row in data_to_add if str(row[\"tagName\"]) in tags_to_add]\n\t\n\tself.parent.parent.getChild(\"selectedTags\").props.data \u003d system.dataset.addRows(data_existing, newRows)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "add"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "props": {
+                  "path": "material/chevron_right"
+                },
+                "type": "ia.display.icon"
+              },
+              {
+                "events": {
+                  "dom": {
+                    "onClick": {
+                      "config": {
+                        "script": "\tdataset\u003d self.parent.parent.getChild(\"selectedTags\").props.data\n\tselection \u003d self.parent.parent.getChild(\"selectedTags\").props.selection.data\n\tselectedTags \u003d [item[\u0027tagName\u0027] for item in selection]\n\trows \u003d [i for i, row in enumerate(system.dataset.toPyDataSet(dataset)) if str(row[\u0027tagName\u0027]) in selectedTags]\n\n\tself.parent.parent.getChild(\"selectedTags\").props.data \u003d system.dataset.deleteRows(dataset, rows)"
+                      },
+                      "scope": "G",
+                      "type": "script"
+                    }
+                  }
+                },
+                "meta": {
+                  "name": "remove"
+                },
+                "position": {
+                  "basis": "30px"
+                },
+                "props": {
+                  "path": "material/chevron_left"
+                },
+                "type": "ia.display.icon"
+              }
+            ],
+            "meta": {
+              "name": "buttons"
+            },
+            "position": {
+              "basis": "40px",
+              "shrink": 0
+            },
+            "props": {
+              "direction": "column",
+              "justify": "center"
+            },
+            "type": "ia.container.flex"
+          },
+          {
+            "meta": {
+              "name": "selectedTags"
+            },
+            "position": {
+              "basis": "375px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.data": {
+                "onChange": {
+                  "enabled": null,
+                  "script": "\tfrom collections import Counter\n\tdata \u003d system.dataset.toPyDataSet(self.props.data)\n\tinstCounts \u003d Counter(row[\"inst\"] for row in data)\n\tinstCountOverTen \u003d (inst for inst, count in instCounts.items() if count \u003e 10)\n\tif instCountOverTen:\n\t\tfor inst in instCountOverTen:\n\t\t\tif instCounts[inst] \u003e 10:\n\t\t\t\trowToRemove \u003d instCounts[inst] - 10\n\t\t\t\tidx \u003d [i for i, row in enumerate(data) if row[\"inst\"] \u003d\u003d inst][-rowToRemove:]\n\t\t\t\tdata \u003d system.dataset.deleteRows(data, idx)\n\t\t\t\tdata \u003d system.dataset.toPyDataSet(data)\n\n\tself.props.data \u003d data\n\tinstCounts \u003d Counter(row[\"inst\"] for row in data)\n\tself.view.custom.instCounts \u003d instCounts"
+                }
+              }
+            },
+            "props": {
+              "columns": [
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "tagName",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": "Selected Tags"
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "tagPath",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "deviceType",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "center",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "center",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": true,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": true,
+                  "width": 135
+                },
+                {
+                  "align": "center",
+                  "boolean": "checkbox",
+                  "dateFormat": "MM/DD/YYYY",
+                  "editable": false,
+                  "field": "inst",
+                  "filter": {
+                    "boolean": {
+                      "condition": ""
+                    },
+                    "date": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "enabled": false,
+                    "number": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "string": {
+                      "condition": "",
+                      "value": ""
+                    },
+                    "visible": "on-hover"
+                  },
+                  "footer": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "header": {
+                    "align": "center",
+                    "justify": "left",
+                    "style": {
+                      "classes": ""
+                    },
+                    "title": ""
+                  },
+                  "justify": "auto",
+                  "nullFormat": {
+                    "includeNullStrings": false,
+                    "nullFormatValue": "",
+                    "strict": false
+                  },
+                  "number": "value",
+                  "numberFormat": "0,0.##",
+                  "progressBar": {
+                    "bar": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "max": 100,
+                    "min": 0,
+                    "track": {
+                      "color": "",
+                      "style": {
+                        "classes": ""
+                      }
+                    },
+                    "value": {
+                      "enabled": true,
+                      "format": "0,0.##",
+                      "justify": "center",
+                      "style": {
+                        "classes": ""
+                      }
+                    }
+                  },
+                  "render": "auto",
+                  "resizable": true,
+                  "sort": "none",
+                  "sortable": true,
+                  "strictWidth": false,
+                  "style": {
+                    "classes": ""
+                  },
+                  "toggleSwitch": {
+                    "color": {
+                      "selected": "",
+                      "unselected": ""
+                    }
+                  },
+                  "viewParams": {},
+                  "viewPath": "",
+                  "visible": false,
+                  "width": ""
+                }
+              ],
+              "data": {
+                "$": [
+                  "ds",
+                  192,
+                  1781003761380
+                ],
+                "$columns": [
+                  {
+                    "data": [],
+                    "name": "tagName",
+                    "type": "String"
+                  },
+                  {
+                    "data": [],
+                    "name": "tagPath",
+                    "type": "String"
+                  },
+                  {
+                    "data": [],
+                    "name": "deviceType",
+                    "type": "String"
+                  },
+                  {
+                    "data": [],
+                    "name": "inst",
+                    "type": "String"
+                  }
+                ]
+              },
+              "pager": {
+                "bottom": false
+              },
+              "selection": {
+                "mode": "multiple interval"
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "margin": 5,
+                "padding": 1
+              }
+            },
+            "type": "ia.display.table"
+          }
+        ],
+        "meta": {
+          "name": "TagSelection"
+        },
+        "position": {
+          "basis": "80%",
+          "grow": 1
+        },
+        "props": {
+          "alignContent": "space-between",
+          "justify": "center",
+          "style": {
+            "marginLeft": 20,
+            "marginRight": 20
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "meta": {
+          "name": "Label_Message"
+        },
+        "position": {
+          "basis": "5%"
+        },
+        "props": {
+          "style": {
+            "classes": "Text/TinyText"
+          },
+          "text": "Up to 10 tags per instrument type. Excess selections will be truncated.",
+          "textStyle": {
+            "fontFamily": "Roboto",
+            "fontSize": 12,
+            "fontStyle": "italic",
+            "fontWeight": "normal",
+            "textAlign": "center"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_RangeType"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Range Type"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "RadioGroup"
+            },
+            "position": {
+              "basis": "300px",
+              "grow": 1
+            },
+            "props": {
+              "radios": [
+                {
+                  "selected": true,
+                  "text": "Most Recent",
+                  "value": 0
+                },
+                {
+                  "selected": false,
+                  "text": "Fixed Date",
+                  "value": 1
+                }
+              ],
+              "style": {
+                "classes": "Text/TeenyText",
+                "marginBottom": 10,
+                "marginTop": 10,
+                "paddingBottom": 5,
+                "paddingTop": 5
+              },
+              "value": 0
+            },
+            "type": "ia.input.radio-group"
+          }
+        ],
+        "meta": {
+          "name": "RangeType"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_Interval"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Last"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "NumericEntryField_TimeAmount"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.inputBounds.maximum": {
+                "binding": {
+                  "config": {
+                    "path": "../Dropdown_Range_Unit.props.value"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\tif value \u003d\u003d \"days\":\n\t\treturn 31\n\telif value \u003d\u003d \"weeks\":\n\t\treturn 52\n\telse:\n\t\treturn 59",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "inputBounds": {
+                "minimum": 1
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText"
+              },
+              "value": 30
+            },
+            "type": "ia.input.numeric-entry-field"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_Range_Unit"
+            },
+            "position": {
+              "basis": "110px"
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "minutes",
+                  "value": "minutes"
+                },
+                {
+                  "label": "hours",
+                  "value": "hours"
+                },
+                {
+                  "label": "days",
+                  "value": "days"
+                },
+                {
+                  "label": "weeks",
+                  "value": "weeks"
+                }
+              ],
+              "placeholder": {
+                "text": ""
+              },
+              "search": {
+                "enabled": false
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText",
+                "margin": 10,
+                "marginBottom": 15,
+                "marginTop": 15
+              },
+              "value": "minutes"
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "MostRecent"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{../RangeType/RadioGroup.props.value}\u003d0"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "center",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_Temp"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TeenyText"
+              },
+              "text": "Temp",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_Count_Temp"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.instCounts"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn str(value.get(\"Temp\",0)) + \"/10\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderColor": "#AAAAAA",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "borderWidth": 1,
+                "marginBottom": 5,
+                "marginTop": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5
+              },
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "spacer"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_Hum"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TeenyText"
+              },
+              "text": "Hum",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_Count_Hum"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.instCounts"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn str(value.get(\"Hum\",0)) + \"/10\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderColor": "#AAAAAA",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "borderWidth": 1,
+                "marginBottom": 5,
+                "marginTop": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5
+              },
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "spacer_0"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_PDT"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TeenyText"
+              },
+              "text": "DP",
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Label_Count_PDT"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "path": "view.custom.instCounts"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn str(value.get(\"DP\",0)) + \"/10\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "backgroundColor": "#FFFFFF",
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderColor": "#AAAAAA",
+                "borderStyle": "solid",
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "borderWidth": 1,
+                "marginBottom": 5,
+                "marginTop": 5,
+                "paddingLeft": 5,
+                "paddingRight": 5
+              },
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontSize": 16,
+                "fontWeight": "bold",
+                "textAlign": "center"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "spacer_1"
+            },
+            "position": {
+              "basis": "50px",
+              "grow": 1
+            },
+            "props": {
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "fontWeight": "bold"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Counts"
+        },
+        "position": {
+          "basis": "8%",
+          "grow": 1
+        },
+        "props": {
+          "justify": "space-evenly",
+          "style": {
+            "marginLeft": 25,
+            "marginRight": 25,
+            "paddingLeft": 25,
+            "paddingRight": 25
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "StartDate"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Start Date"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.params.startDate \u003d self.props.value"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "DateTimeInput_StartDate"
+            },
+            "position": {
+              "basis": "235px",
+              "grow": 1
+            },
+            "props": {
+              "dismissOnSelect": false,
+              "format": "YYYY-MM-DD HH:mm:ss",
+              "formattedValue": "2026-08-16 10:00:00",
+              "inputProps": {
+                "style": {
+                  "borderRadius": 5,
+                  "fontSize": 20,
+                  "textAlign": "start"
+                }
+              },
+              "placeholder": "",
+              "style": {
+                "classes": "Text/TinyText"
+              },
+              "value": {
+                "$": [
+                  "ts",
+                  192,
+                  1786946609181
+                ],
+                "$ts": 1786874400000
+              }
+            },
+            "type": "ia.input.date-time-input"
+          },
+          {
+            "meta": {
+              "name": "spacer"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/SmallText",
+                "marginLeft": 25,
+                "textAlign": "left"
+              }
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "EndDate"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 25,
+                "textAlign": "left"
+              },
+              "text": "End Date"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tself.view.params.endDate \u003d self.props.value"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "DateTimeInput_EndDate"
+            },
+            "position": {
+              "basis": "232px",
+              "grow": 1
+            },
+            "props": {
+              "dismissOnSelect": false,
+              "format": "YYYY-MM-DD HH:mm:ss",
+              "formattedValue": "2026-08-17 10:00:00",
+              "inputProps": {
+                "style": {
+                  "borderRadius": 5,
+                  "fontSize": 20,
+                  "textAlign": "start"
+                }
+              },
+              "placeholder": "",
+              "style": {
+                "classes": "Text/TinyText",
+                "marginRight": 25
+              },
+              "value": {
+                "$": [
+                  "ts",
+                  192,
+                  1786946609191
+                ],
+                "$ts": 1786960800000
+              }
+            },
+            "type": "ia.input.date-time-input"
+          }
+        ],
+        "meta": {
+          "name": "TimeFrame"
+        },
+        "position": {
+          "basis": "10%",
+          "grow": 1
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "expression": "{../RangeType/RadioGroup.props.value}"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Label_Interval"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Interval"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "NumericEntryField_Interval"
+            },
+            "position": {
+              "basis": "50px"
+            },
+            "props": {
+              "inputBounds": {
+                "maximum": 59,
+                "minimum": 1
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText"
+              },
+              "value": 30
+            },
+            "type": "ia.input.numeric-entry-field"
+          },
+          {
+            "meta": {
+              "name": "Dropdown_Interval_Unit"
+            },
+            "position": {
+              "basis": "80px"
+            },
+            "props": {
+              "options": [
+                {
+                  "label": "sec",
+                  "value": "sec"
+                },
+                {
+                  "label": "min",
+                  "value": "min"
+                }
+              ],
+              "placeholder": {
+                "text": ""
+              },
+              "search": {
+                "enabled": false
+              },
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "classes": "Text/TeenyText",
+                "margin": 10,
+                "marginBottom": 15,
+                "marginTop": 15
+              },
+              "value": "sec"
+            },
+            "type": "ia.input.dropdown"
+          }
+        ],
+        "meta": {
+          "name": "Interval"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "props": {
+          "alignContent": "center",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Quality_flag label"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "Quality Flag"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "bq_switch"
+            },
+            "position": {
+              "basis": "520px"
+            },
+            "props": {
+              "label": {
+                "text": "Select to show bad quality point"
+              }
+            },
+            "type": "ia.input.toggle-switch"
+          }
+        ],
+        "meta": {
+          "name": "Quality_flag"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "props": {
+          "alignContent": "center",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "StartDate"
+            },
+            "position": {
+              "basis": "95px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginLeft": 10,
+                "textAlign": "left"
+              },
+              "text": "E-Mail"
+            },
+            "type": "ia.display.label"
+          },
+          {
+            "meta": {
+              "name": "Checkbox"
+            },
+            "position": {
+              "basis": "30px"
+            },
+            "props": {
+              "style": {
+                "classes": "Text/SmallText"
+              },
+              "text": "",
+              "textPosition": "left"
+            },
+            "type": "ia.input.checkbox"
+          },
+          {
+            "meta": {
+              "name": "Dropdown"
+            },
+            "position": {
+              "basis": "256px"
+            },
+            "propConfig": {
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "expression": "{../Checkbox.props.selected}"
+                  },
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "multiSelect": true,
+              "style": {
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "marginLeft": 10
+              }
+            },
+            "type": "ia.input.dropdown"
+          },
+          {
+            "meta": {
+              "name": "Label_Duration"
+            },
+            "position": {
+              "basis": "100px",
+              "grow": 1
+            },
+            "propConfig": {
+              "props.text": {
+                "binding": {
+                  "config": {
+                    "expression": "now(500)"
+                  },
+                  "transforms": [
+                    {
+                      "code": "\trangeType \u003d self.parent.parent.getChild(\"RangeType\").getChild(\"RadioGroup\").props.value\n\tif rangeType \u003d\u003d 0:\n\t\ttimeAmount \u003d self.parent.parent.getChild(\"MostRecent\").getChild(\"NumericEntryField_TimeAmount\").props.value\n\t\ttimeUnit \u003d self.parent.parent.getChild(\"MostRecent\").getChild(\"Dropdown_Range_Unit\").props.value\n\t\tstartDate, endDate \u003d utilFunctions.calcReportDates(timeAmount, timeUnit)\n\telse:\n\t\tstartDate \u003d self.parent.parent.getChild(\"TimeFrame\").getChild(\"DateTimeInput_StartDate\").props.value\n\t\tendDate \u003d self.parent.parent.getChild(\"TimeFrame\").getChild(\"DateTimeInput_EndDate\").props.value\n\t\t\n\tseconds \u003d system.date.secondsBetween(startDate, endDate)\n\treturn \"Report Span: \" + utilFunctions.convert_seconds(seconds) + \" (hh:mm:ss)\"",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "marginRight": 10,
+                "textAlign": "left"
+              },
+              "textStyle": {
+                "fontFamily": "Roboto",
+                "textAlign": "right"
+              }
+            },
+            "type": "ia.display.label"
+          }
+        ],
+        "meta": {
+          "name": "Email",
+          "visible": false
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "props": {
+          "alignContent": "flex-start",
+          "alignItems": "center",
+          "style": {
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderColor": "#AAAAAA",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderWidth": 1,
+            "margin": 5,
+            "overflow": "hidden"
+          }
+        },
+        "type": "ia.container.flex"
+      },
+      {
+        "children": [
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tselectedTags \u003d self.parent.parent.getChild(\"TagSelection\").getChild(\"selectedTags\").props.data\n\treportName \u003d \"Historical Trends Report_N\"  #\"Test/Historical Trends Report ReportingDB\"  \"Historical Trends Report_N\"\n\tself.view.custom.ShowReport \u003d True\n\tself.view.custom.CSV_Export \u003d True\n\trangeType \u003d self.parent.parent.getChild(\"RangeType\").getChild(\"RadioGroup\").props.value\n\t#timeZone \u003d self.session.props.timeZoneId\n\tbq_flag \u003d self.parent.parent.getChild(\"Quality_flag\").getChild(\"bq_switch\").props.selected\n\tif rangeType \u003d\u003d 0:\n\t\ttimeAmount \u003d self.parent.parent.getChild(\"MostRecent\").getChild(\"NumericEntryField_TimeAmount\").props.value\n\t\ttimeUnit \u003d self.parent.parent.getChild(\"MostRecent\").getChild(\"Dropdown_Range_Unit\").props.value\n\t\tstartDate, endDate \u003d utilFunctions.calcReportDates(timeAmount, timeUnit)\n\telse:\n\t\tstartDate \u003d self.parent.parent.getChild(\"TimeFrame\").getChild(\"DateTimeInput_StartDate\").props.value\n\t\tendDate \u003d self.parent.parent.getChild(\"TimeFrame\").getChild(\"DateTimeInput_EndDate\").props.value\n\t\t\n\tinterval \u003d self.parent.parent.getChild(\"Interval\").getChild(\"NumericEntryField_Interval\").props.value\n\tinterval_unit \u003d self.parent.parent.getChild(\"Interval\").getChild(\"Dropdown_Interval_Unit\").props.value\n\n\tpayload \u003d {\n\t\t\t\t\t\"selectedTags\" : selectedTags,\n\t\t\t\t\t\"reportName\" : reportName,\n\t\t\t\t\t\"startDate\" : startDate,\n\t\t\t\t\t\"endDate\" : endDate,\n\t\t\t\t\t\"interval\" : interval,\n\t\t\t\t\t\"interval_unit\" : interval_unit,\n\t\t\t\t\t\"QualityFlag\": bq_flag\n\t\t\t\t}\n\n\tsystem.perspective.sendMessage(\"historicalTrend\", payload)\n\t#email_selected \u003d self.parent.parent.getChild(\"EMail\").getChild(\"Checkbox\").props.selected\n\t#if email_selected:\n\t#\tpayload[\"userName\"] \u003d self.session.props.auth.user.userName\n\t#\tpayload[\"TimeZoneId\"] \u003d self.session.props.timeZoneId\n\t#\temails \u003d self.parent.parent.getChild(\"EMail\").getChild(\"Dropdown\").props.value\n\t#\temail_smtpServerName \u003d \"TBD\"\n\t#\temail_from \u003d \"TBD\"\n\t#\temail_subject \u003d \"TBD\"\n\t#\tactionSettings \u003d {\"to\":emails, \"smtpServerName\":email_smtpServerName, \"from\":email_from, \"subject\":email_subject}\n\n\t\t# Executes and distributes the report to an email address.\n\t#\tsystem.report.executeAndDistribute(path \u003d reportName, project \u003d \"ImmPACT\", action \u003d \"email\", parameters \u003d payload, actionSettings \u003d actionSettings)"
+                  },
+                  "permissions": {
+                    "securityLevels": [],
+                    "type": "AnyOf"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "Generate"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "authenticated": "{session.props.auth.authenticated}",
+                      "selectedTags": "{.../TagSelection/selectedTags.props.data}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn  value[\"authenticated\"] and value[\"selectedTags\"].getRowCount() \u003e 0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "fontWeight": "500",
+                "margin": 5
+              },
+              "text": "Generate"
+            },
+            "type": "ia.input.button"
+          },
+          {
+            "events": {
+              "component": {
+                "onActionPerformed": {
+                  "config": {
+                    "script": "\tselectedTags  \u003d self.parent.parent.getChild(\"TagSelection\").getChild(\"selectedTags\").props.data\n\treportName    \u003d \"Historical Trends Report\"\n\tself.view.custom.ShowReport \u003d True\n\trangeType     \u003d self.parent.parent.getChild(\"RangeType\").getChild(\"RadioGroup\").props.value\n\ttimeZone      \u003d self.session.props.timeZoneId\n\t\n\tif rangeType \u003d\u003d 0:\n\t    timeAmount \u003d self.parent.parent.getChild(\"MostRecent\").getChild(\"NumericEntryField_TimeAmount\").props.value\n\t    timeUnit   \u003d self.parent.parent.getChild(\"MostRecent\").getChild(\"Dropdown_Range_Unit\").props.value\n\t    startDate, endDate \u003d utilFunctions.calcReportDates(timeAmount, timeUnit)\n\telse:\n\t    startDate \u003d self.parent.parent.getChild(\"TimeFrame\").getChild(\"DateTimeInput_StartDate\").props.value\n\t    endDate   \u003d self.parent.parent.getChild(\"TimeFrame\").getChild(\"DateTimeInput_EndDate\").props.value\n\t\n\tinterval      \u003d self.parent.parent.getChild(\"Interval\").getChild(\"NumericEntryField_Interval\").props.value\n\tinterval_unit \u003d self.parent.parent.getChild(\"Interval\").getChild(\"Dropdown_Interval_Unit\").props.value\n\t\n\tpaths    \u003d [row[\"tagPath\"] for row in selectedTags]\n\tinterval \u003d interval if interval_unit \u003d\u003d \"sec\" else interval * 60\n\t\n\t# Query Tag History\n\tdataset \u003d system.tag.queryTagHistory(\n\t    paths            \u003d paths,\n\t    startDate        \u003d startDate,\n\t    endDate          \u003d endDate,\n\t    intervalSeconds  \u003d interval,\n\t    ignoreBadQuality \u003d True,\n\t    timeout          \u003d 900000\n\t)\n\t\n\tpyData  \u003d system.dataset.toPyDataSet(dataset)\n\theaders \u003d list(pyData.getColumnNames())\n\tnewRows \u003d []\n\t\n\t# Compute offset per-row (cheap - just a lookup), but only recompute the\n\t# formatted abbreviation when the offset actually changes (i.e. at a DST\n\t# transition), since that\u0027s the expensive part (SimpleDateFormat.format).\n\tfrom java.util import TimeZone as JTimeZone\n\ttz \u003d JTimeZone.getTimeZone(timeZone)\n\t\n\tlastOffsetMs   \u003d None\n\tlastAbbrev     \u003d None\n\tabbrevsSeen    \u003d set()\n\t\n\tfor row in pyData:\n\t    rowList \u003d list(row)\n\t    ts \u003d rowList[0]\n\t    if ts is not None:\n\t        offsetMs \u003d tz.getOffset(ts.getTime())\n\t\n\t        if offsetMs !\u003d lastOffsetMs:\n\t            # Offset changed (or first row) - recompute abbreviation\n\t            _, lastAbbrev \u003d utilFunctions.get_offset_and_abbreviation(ts, timeZone)\n\t            lastOffsetMs \u003d offsetMs\n\t\n\t        abbrevsSeen.add(lastAbbrev)\n\t        offsetHours \u003d int(offsetMs / 3600000)\n\t        rowList[0] \u003d system.date.addHours(ts, offsetHours)\n\t\n\t    newRows.append(rowList)\n\t\n\t# If the range crosses a DST boundary, fall back to the zone id instead of\n\t# a single (now ambiguous) abbreviation.\n\tif len(abbrevsSeen) \u003d\u003d 1:\n\t    tzLabel \u003d list(abbrevsSeen)[0]\n\telse:\n\t    tzLabel \u003d timeZone\n\t\n\theaders[0] \u003d \"Timestamp ({})\".format(tzLabel)\n\tdataset \u003d system.dataset.toDataSet(headers, newRows)\n\t\n\t# Convert dataset to CSV\n\tcsvData \u003d system.dataset.toCSV(dataset)\n\t\n\t# Download in Perspective\n\tsystem.perspective.download(reportName + \".csv\", csvData)\n\t\n\tself.view.custom.CSV_Export \u003d False\n\t\t\t\n\t\t\t"
+                  },
+                  "permissions": {
+                    "securityLevels": [],
+                    "type": "AnyOf"
+                  },
+                  "scope": "G",
+                  "type": "script"
+                }
+              }
+            },
+            "meta": {
+              "name": "CSV_Export"
+            },
+            "position": {
+              "basis": "100px"
+            },
+            "propConfig": {
+              "props.enabled": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "CSV_Export": "{view.custom.CSV_Export}",
+                      "authenticated": "{session.props.auth.authenticated}",
+                      "selectedTags": "{.../TagSelection/selectedTags.props.data}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\treturn  value[\"authenticated\"] and value[\u0027CSV_Export\u0027] and value[\"selectedTags\"].getRowCount() \u003e 0",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              }
+            },
+            "props": {
+              "style": {
+                "classes": "Text/TinyText",
+                "fontWeight": "500",
+                "margin": 5
+              },
+              "text": "CSV Export"
+            },
+            "type": "ia.input.button"
+          }
+        ],
+        "meta": {
+          "name": "Execution"
+        },
+        "position": {
+          "basis": "10%"
+        },
+        "props": {
+          "alignContent": "space-between",
+          "justify": "center",
+          "style": {
+            "marginBottom": 5,
+            "marginTop": 5,
+            "overflow": "visible"
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "events": {
+      "system": {
+        "onStartup": {
+          "config": {
+            "script": "\t# Get today\u0027s date with time set to midnight\n\ttoday \u003d system.date.midnight(system.date.now())\n\t\n\t# Set \"morning\" to a specific hour, e.g. 6:00 AM\n\tmorningHour \u003d 10\n\tstartDate \u003d system.date.addDays(system.date.setTime(today, morningHour, 0, 0), -1)  # yesterday at 6 AM\n\tendDate \u003d system.date.setTime(today, morningHour, 0, 0)  # today at 6 AM\n\t\n\tself.getChild(\"TimeFrame\").getChild(\"DateTimeInput_StartDate\").props.value \u003d startDate\n\tself.getChild(\"TimeFrame\").getChild(\"DateTimeInput_EndDate\").props.value \u003d endDate\n\t"
+          },
+          "scope": "G",
+          "type": "script"
+        }
+      }
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "direction": "column"
+    },
+    "type": "ia.container.flex"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 900,
+      "width": 1700
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 0.0356,
+          "width": 0.1906,
+          "x": 0.4047,
+          "y": 0.0634
+        },
+        "props": {
+          "text": "Network Diagnostics",
+          "textStyle": {
+            "classes": "Title/LargeTitle"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "height": 0.3556,
+          "width": 0.1882,
+          "x": 0.2,
+          "y": 0.25
+        },
+        "props": {
+          "params": {
+            "PLCName": "EMSGRV01"
+          },
+          "path": "Equipment/PLC"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView_0"
+        },
+        "position": {
+          "height": 0.3556,
+          "width": 0.1882,
+          "x": 0.6362,
+          "y": 0.2456
+        },
+        "props": {
+          "params": {
+            "PLCName": "EMSGRV02"
+          },
+          "path": "Equipment/PLC"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "classes": "Page/Background"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

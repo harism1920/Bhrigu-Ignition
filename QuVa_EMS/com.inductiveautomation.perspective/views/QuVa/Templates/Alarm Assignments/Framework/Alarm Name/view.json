@@ -1,0 +1,100 @@
+{
+  "custom": {},
+  "params": {
+    "adHoc": 0,
+    "alarmName": "HIHI",
+    "id": 1,
+    "tagName": "SL_WAP_176_AMB_TEMP01"
+  },
+  "propConfig": {
+    "params.adHoc": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.alarmName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.id": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 45,
+      "width": 300
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "basis": "50px",
+          "grow": 1
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "path": "view.params.alarmName"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tconfirmMessage \u003d \"Do you want to add the {} {} alarm?\".format(self.view.params.tagName, self.view.params.alarmName)\n\talarmInfo \u003d {\"tagName\": self.view.params.tagName, \"alarmName\": self.view.params.alarmName}\n\tif self.view.params.adHoc \u003d\u003d 0:\n\t\tsystem.perspective.openPopup(self.view.params.id, \"QuVa/Templates/Alarm Assignments/Framework/Confirm Update\", {\"confirmType\": \"addGroupAlarm\", \"confirmMessage\": confirmMessage, \"id\": self.view.params.id, \"optionalParameters\": alarmInfo}, showCloseIcon \u003d False)\n\telif self.view.params.adHoc \u003d\u003d 1:\n\t\tsystem.perspective.openPopup(self.view.params.id, \"QuVa/Templates/Alarm Assignments/Framework/Confirm Update\", {\"confirmType\": \"addUserAlarm\", \"confirmMessage\": confirmMessage, \"id\": self.view.params.id, \"optionalParameters\": alarmInfo}, showCloseIcon \u003d False)"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Icon"
+        },
+        "position": {
+          "basis": "30px"
+        },
+        "props": {
+          "color": "#666666",
+          "path": "material/add_circle",
+          "style": {
+            "borderStyle": "none",
+            "classes": "Hover",
+            "marginRight": "3px"
+          }
+        },
+        "type": "ia.display.icon"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "borderColor": "grey",
+        "borderRadius": "2px",
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "classes": "Text/TinyText",
+        "margin": "2px"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

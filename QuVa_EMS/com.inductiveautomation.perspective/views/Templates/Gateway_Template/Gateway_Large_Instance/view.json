@@ -1,0 +1,251 @@
+{
+  "custom": {
+    "enabledPV": false
+  },
+  "params": {
+    "activeAlarmPriority": "value",
+    "alarmEvalEnabled": false,
+    "alarmMessaging": false,
+    "invertDisplay": false,
+    "tagFolder": "GW",
+    "tagName": "JSO-SL-EG-01",
+    "tagProvider": "jso-quv-sl-ems-edge-01"
+  },
+  "propConfig": {
+    "custom.enabledPV": {
+      "binding": {
+        "config": {
+          "path": "session.custom.visibleDisplays"
+        },
+        "transforms": [
+          {
+            "code": "\tif \"PV\" in value:\n\t\treturn True\n\telse:\n\t\treturn False",
+            "type": "script"
+          }
+        ],
+        "type": "property"
+      },
+      "persistent": true
+    },
+    "params.activeAlarmPriority": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.alarmEvalEnabled": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.alarmMessaging": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.invertDisplay": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagFolder": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagName": {
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.tagProvider": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50,
+      "width": 200
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "grow": 0.25
+            },
+            "propConfig": {
+              "position.basis": {
+                "binding": {
+                  "config": {
+                    "expression": "//If the PV is enabled, the flex container will take up 25% of the root container. Otherwise, it will take up 60%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u002725%\u0027,\u002760%\u0027)"
+                  },
+                  "type": "expr"
+                }
+              },
+              "position.display": {
+                "binding": {
+                  "config": {
+                    "struct": {
+                      "tagFolder": "{view.params.tagFolder}"
+                    },
+                    "waitOnAll": true
+                  },
+                  "transforms": [
+                    {
+                      "code": "\n\tif (\"GW\" in value[\u0027tagFolder\u0027]):\n\t\treturn True\n\t\n\treturn False",
+                      "type": "script"
+                    }
+                  ],
+                  "type": "expr-struct"
+                }
+              },
+              "props.color": {
+                "binding": {
+                  "config": {
+                    "fallbackDelay": 2.5,
+                    "mode": "indirect",
+                    "references": {
+                      "1": "{view.params.tagProvider}",
+                      "2": "{view.params.tagFolder}",
+                      "3": "{view.params.tagName}"
+                    },
+                    "tagPath": "[{1}]{2}/{3}/Status"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "#FFFFFF",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": true,
+                          "output": "#000000"
+                        }
+                      ],
+                      "outputType": "color",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "tag"
+                }
+              }
+            },
+            "props": {
+              "path": "material/router"
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "meta": {
+          "name": "Dynamic Sizing Container"
+        },
+        "position": {
+          "basis": "100%"
+        },
+        "propConfig": {
+          "position.basis": {
+            "binding": {
+              "config": {
+                "expression": "//If the PV is enabled, the flex container will take up 100% of the root container. Otherwise, it will take up 30%. Ensures icons always take up the same amount of space.\r\nif({view.custom.enabledPV}, \u0027100%\u0027,\u002740%\u0027)"
+              },
+              "enabled": false,
+              "type": "expr"
+            }
+          },
+          "props.direction": {
+            "binding": {
+              "config": {
+                "path": "view.params.invertDisplay"
+              },
+              "transforms": [
+                {
+                  "fallback": "row",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": false,
+                      "output": "row"
+                    },
+                    {
+                      "input": true,
+                      "output": "row-reverse"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          },
+          "props.style.classes": {
+            "binding": {
+              "config": {
+                "path": "view.params.activeAlarmPriority"
+              },
+              "enabled": false,
+              "transforms": [
+                {
+                  "fallback": "Hover TemplateStyles/EMS/DeviceTemplate",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 0,
+                      "output": "Hover TemplateStyles/EMS/DeviceTemplate"
+                    },
+                    {
+                      "input": 1,
+                      "output": "Hover TemplateStyles/EMS/DeviceTemplate"
+                    },
+                    {
+                      "input": 2,
+                      "output": "Hover TemplateStyles/EMS/DeviceTemplate"
+                    },
+                    {
+                      "input": 3,
+                      "output": "Hover TemplateStyles/EMS/DeviceTemplate"
+                    },
+                    {
+                      "input": 4,
+                      "output": "Hover TemplateStyles/EMS/DeviceTemplate"
+                    }
+                  ],
+                  "outputType": "style-list",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "justify": "space-evenly"
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "meta": {
+      "name": "root",
+      "tooltip": {
+        "location": "center-right",
+        "text": "tag name | folder"
+      }
+    },
+    "propConfig": {
+      "meta.tooltip.text": {
+        "binding": {
+          "config": {
+            "expression": "{view.params.tagName} + \" | \" + {view.params.tagFolder}\t\t//Determines tooltip based on the tag currently shown and the tag folder, or device type."
+          },
+          "enabled": false,
+          "type": "expr"
+        }
+      }
+    },
+    "props": {
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

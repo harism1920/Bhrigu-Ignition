@@ -1,0 +1,277 @@
+{
+  "custom": {},
+  "params": {
+    "EMSBannerTags": [
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "B2_1203_RA_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "INC",
+        "tagName": "B2_1203_INC0020_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "INC",
+        "tagName": "B2_1203_INC0021_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      }
+    ],
+    "alarmTags": [],
+    "syncViewTags": false,
+    "viewTags": [
+      "B2_1203_RA_T_01",
+      "B2_1203_INC0020_T_01",
+      "B2_1203_INC0021_T_01"
+    ]
+  },
+  "propConfig": {
+    "params.EMSBannerTags": {
+      "paramDirection": "output"
+    },
+    "params.alarmTags": {
+      "paramDirection": "output"
+    },
+    "params.syncViewTags": {
+      "onChange": {
+        "enabled": null,
+        "script": "\tif currentValue.value:\n\t\tself.view.params.viewTags, self.view.params.alarmTags\u003d View_Functions.syncViewTags(self.view)\n\t\tself.view.params.EMSBannerTags \u003d View_Functions.syncEMSBanner(self.view)\n\t\tself.params.syncViewTags \u003d False\t"
+      },
+      "paramDirection": "input",
+      "persistent": true
+    },
+    "params.viewTags": {
+      "paramDirection": "output"
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 1082,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Floorplan"
+        },
+        "position": {
+          "height": 1,
+          "width": 0.8281,
+          "x": 0.172
+        },
+        "props": {
+          "fit": {
+            "mode": "fill"
+          },
+          "source": "/system/images/EMS/BMB/Floorplan/BMB_B2_Z2.svg"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "B2-1203"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.7863,
+          "y": 0.3304
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B2_1203_RA_T_01",
+            "invertDisplay": false,
+            "tagFolder": [
+              "RM TEMP"
+            ],
+            "tagName": [
+              "B2_1203_RA_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Tiles"
+        },
+        "position": {
+          "height": 1,
+          "width": 0.2078
+        },
+        "propConfig": {
+          "props.params.bannerTags": {
+            "binding": {
+              "config": {
+                "path": "view.params.EMSBannerTags"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": false,
+            "manufacturingSystem": "EMS",
+            "refresh": 5000,
+            "tagProvider": ""
+          },
+          "path": "Templates/Sensor Summary Template/Sensor Summary Banner"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Settings banner"
+        },
+        "position": {
+          "height": 0.1056,
+          "rotate": {
+            "anchor": "193% 50%"
+          },
+          "width": 0.7943,
+          "x": 0.2068,
+          "y": 0.8952
+        },
+        "props": {
+          "params": {
+            "refresh": 5000
+          },
+          "path": "Layout Template/Page/Settings Banner/Settings Repeater"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM1203"
+        },
+        "position": {
+          "height": 0.0917,
+          "width": 0.0969,
+          "x": 0.7844,
+          "y": 0.4305
+        },
+        "props": {
+          "params": {
+            "roomLabel": 1203
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM1222"
+        },
+        "position": {
+          "height": 0.1389,
+          "width": 0.1036,
+          "x": 0.2233,
+          "y": 0.5075
+        },
+        "props": {
+          "params": {
+            "roomLabel": 1222
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "INC0020"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.7345,
+          "y": 0.3915
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B2_1203_INC0020_T_01",
+            "invertDisplay": true,
+            "tagFolder": [
+              "INC"
+            ],
+            "tagName": [
+              "B2_1203_INC0020_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "INC0021"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.8354,
+          "y": 0.3915
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B2_1203_INC0021_T_01",
+            "invertDisplay": false,
+            "tagFolder": [
+              "INC"
+            ],
+            "tagName": [
+              "B2_1203_INC0021_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM1204"
+        },
+        "position": {
+          "height": 0.0944,
+          "width": 0.0958,
+          "x": 0.785,
+          "y": 0.2151
+        },
+        "props": {
+          "params": {
+            "roomLabel": 1204
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "aspectRatio": "1920:1080",
+      "mode": "percent",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

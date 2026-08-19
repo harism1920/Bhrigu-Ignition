@@ -1,0 +1,17 @@
+{
+  "base": {
+    "animation": {
+      "duration": "1.5s",
+      "keyframes": {
+        "0%": {
+          "backgroundColor": "#b3b300",
+          "color": "black"
+        },
+        "100%": {
+          "backgroundColor": "#FDF50E",
+          "color": "black"
+        }
+      }
+    }
+  }
+}

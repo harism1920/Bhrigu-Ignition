@@ -1,0 +1,969 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "width": 1600
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "MFG Layout"
+        },
+        "position": {
+          "height": 1,
+          "width": 0.9224,
+          "x": 0.0418
+        },
+        "props": {
+          "fit": {
+            "mode": "percent"
+          },
+          "source": "/system/images/Builtin/Large Images/MFG Layout.png"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "page": "/MFG-ISO-8-Kitting-Room-132"
+              },
+              "scope": "C",
+              "type": "nav"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"Page/Alarm/Hover\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Kitting_Navi"
+        },
+        "position": {
+          "height": 0.1713,
+          "width": 0.1638,
+          "x": 0.5917,
+          "y": 0.7764
+        },
+        "props": {
+          "textstyle": {
+            "classes": ""
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "page": "/MFG-CRF-Room-131"
+              },
+              "scope": "C",
+              "type": "nav"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"Page/Alarm/Hover\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "CRF_NAV"
+        },
+        "position": {
+          "height": 0.1588,
+          "width": 0.1462,
+          "x": 0.3386,
+          "y": 0.7814
+        },
+        "props": {
+          "textstyle": {
+            "classes": ""
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "page": "/MFG-ISO-7-Suite-2-Room-127"
+              },
+              "scope": "C",
+              "type": "nav"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"Page/Alarm/Hover\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "MFGSuite2_Navi"
+        },
+        "position": {
+          "height": 0.4825,
+          "width": 0.1337,
+          "x": 0.268,
+          "y": 0.1763
+        },
+        "props": {
+          "textstyle": {
+            "classes": ""
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "page": "/MFG-ISO-7-Suite-1-Room-128"
+              },
+              "scope": "C",
+              "type": "nav"
+            },
+            "onMouseOut": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\tbackground \u003d {\"classes\": \"Page/Alarm/Hover\"}\n\tself.props.style \u003d background"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "MFGSuite1_Navi"
+        },
+        "position": {
+          "height": 0.4825,
+          "width": 0.1337,
+          "x": 0.5542,
+          "y": 0.1788
+        },
+        "props": {
+          "textstyle": {
+            "classes": ""
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "RM127_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0612,
+          "x": 0.4066,
+          "y": 0.4688
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM127_TI0004_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM127_PDT_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0606,
+          "x": 0.4072,
+          "y": 0.4425
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM127_PI0004_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM127_HUM_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0612,
+          "x": 0.4066,
+          "y": 0.4163
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM127_RH0002_HUM_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM128_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.06,
+          "x": 0.4892,
+          "y": 0.4688
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM128_TI0001_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM128_PDT_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.06,
+          "x": 0.4892,
+          "y": 0.4425
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM128_PI0001_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM128_HUM_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.06,
+          "x": 0.4892,
+          "y": 0.4163
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM128_RH0001_HUM_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM139_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0569,
+          "x": 0.2079,
+          "y": 0.6529
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM139_TI0007_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM139_PDT_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0563,
+          "x": 0.2079,
+          "y": 0.6295
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM139_PI0007_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM141_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0575,
+          "x": 0.2073,
+          "y": 0.2167
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM141_TI0008_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM141_PDT_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0575,
+          "x": 0.2071,
+          "y": 0.1918
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM141_PI0008_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM148_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0563,
+          "x": 0.6673,
+          "y": 0.1482
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM148_TI0009_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM148_PDT_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0569,
+          "x": 0.6673,
+          "y": 0.1235
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM148_PI0009_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM129_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0462,
+          "x": 0.8085,
+          "y": 0.1907
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM129_TI0014_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM129_PDT_1"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0462,
+          "x": 0.8085,
+          "y": 0.1628
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM129_PI0014_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM152_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.055,
+          "x": 0.6904,
+          "y": 0.6356
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM152_TI0013_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM152_PDT_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0563,
+          "x": 0.6904,
+          "y": 0.6078
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM152_PI0013_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM146_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0613,
+          "x": 0.6217,
+          "y": 0.6993
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM146_TI0010_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM146_PDT_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0606,
+          "x": 0.6222,
+          "y": 0.6702
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM146_PI0010_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM132_FRZ0002_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0587,
+          "x": 0.6584,
+          "y": 0.7719
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM132_FRZ0002_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM132_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0569,
+          "x": 0.5934,
+          "y": 0.7997
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM132_TI0012_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM132_PDT_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0563,
+          "x": 0.5933,
+          "y": 0.7731
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM132_PI0012_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM131_CYS0001_T_02"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0644,
+          "x": 0.4228,
+          "y": 0.8023
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM131_CYS0001_T_02"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM131_CYS0002_T_02"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0644,
+          "x": 0.4228,
+          "y": 0.8746
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM131_CYS0002_T_02"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM144_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0556,
+          "x": 0.4074,
+          "y": 0.6393
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM144_TI0005_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM144_PDT_1"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.055,
+          "x": 0.4074,
+          "y": 0.6102
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM144_PI0005_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM145_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0544,
+          "x": 0.4923,
+          "y": 0.6393
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM145_TI0002_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM145_PDT_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.055,
+          "x": 0.4916,
+          "y": 0.6102
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM145_PI0002_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM143_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0581,
+          "x": 0.4985,
+          "y": 0.2828
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM143_TI0003_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM143_PDT_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0581,
+          "x": 0.4991,
+          "y": 0.3074
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM143_PI0003_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM142_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0575,
+          "x": 0.4063,
+          "y": 0.3078
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM142_TI0006_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM142_PDT_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0569,
+          "x": 0.4063,
+          "y": 0.2838
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM142_PI0006_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM127_INC0003_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0644,
+          "x": 0.2678,
+          "y": 0.1796
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM127_INC0003_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM127_INC0004_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0644,
+          "x": 0.2677,
+          "y": 0.6413
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM127_INC0004_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM128_INC0002_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0644,
+          "x": 0.6208,
+          "y": 0.6412
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM128_INC0002_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM128_INC0001_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0644,
+          "x": 0.6221,
+          "y": 0.1796
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM128_INC0001_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM135_CYS0001_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0644,
+          "x": 0.423,
+          "y": 0.7798
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM131_CYS0001_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM135_CYS0002_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0644,
+          "x": 0.423,
+          "y": 0.8499
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM131_CYS0002_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM147_PDT_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0556,
+          "x": 0.4895,
+          "y": 0.9006
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM147_PI0011_PDT_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM147_T_01"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0556,
+          "x": 0.4897,
+          "y": 0.9231
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM147_TI0011_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM132_REF0002_T_1"
+        },
+        "position": {
+          "height": 0.0238,
+          "width": 0.0587,
+          "x": 0.7034,
+          "y": 0.793
+        },
+        "props": {
+          "params": {
+            "PLCName": null,
+            "pointName": "RM132_REF0002_T_01"
+          },
+          "path": "Page/Embedded/Sensor"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": 0.0347,
+      "y": -0.0678
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

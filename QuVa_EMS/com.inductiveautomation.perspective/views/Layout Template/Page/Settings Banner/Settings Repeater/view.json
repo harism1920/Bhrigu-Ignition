@@ -1,0 +1,286 @@
+{
+  "custom": {},
+  "params": {
+    "refresh": 5000
+  },
+  "propConfig": {
+    "params.refresh": {
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 50,
+      "width": 1397
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "FlexRepeater"
+        },
+        "position": {
+          "basis": "1671px"
+        },
+        "propConfig": {
+          "position.display": {
+            "binding": {
+              "config": {
+                "struct": {
+                  "expanded": "{parent.custom.expanded}"
+                },
+                "waitOnAll": true
+              },
+              "transforms": [
+                {
+                  "code": "\tif value[\u0027expanded\u0027]:\n\t\treturn True\n\telse:\n\t\treturn False",
+                  "type": "script"
+                }
+              ],
+              "type": "expr-struct"
+            }
+          },
+          "props.instances": {
+            "persistent": true
+          }
+        },
+        "props": {
+          "elementPosition": {
+            "basis": "auto"
+          },
+          "elementStyle": {
+            "marginLeft": 5,
+            "paddingLeft": 10,
+            "paddingRight": 10
+          },
+          "instances": [
+            {
+              "code": "PV",
+              "instancePosition": {
+                "basis": "auto",
+                "grow": 0,
+                "shrink": 1
+              },
+              "instanceStyle": {
+                "classes": ""
+              },
+              "setting": "Present Values"
+            },
+            {
+              "code": "Room Numbers",
+              "instancePosition": {
+                "basis": "auto",
+                "grow": 0,
+                "shrink": 1
+              },
+              "instanceStyle": {
+                "classes": ""
+              },
+              "setting": "Room Numbers"
+            },
+            {
+              "code": "DP",
+              "instancePosition": {},
+              "instanceStyle": {
+                "basis": "auto",
+                "classes": ""
+              },
+              "setting": "RM Pressures"
+            },
+            {
+              "code": "RM HUM",
+              "instancePosition": {},
+              "instanceStyle": {
+                "basis": "auto",
+                "classes": ""
+              },
+              "setting": "RM Humidities"
+            },
+            {
+              "code": "RM TEMP",
+              "instancePosition": {},
+              "instanceStyle": {
+                "basis": "auto",
+                "classes": ""
+              },
+              "setting": "RM Temperatures"
+            },
+            {
+              "code": "Equipment",
+              "instancePosition": {},
+              "instanceStyle": {
+                "basis": "auto",
+                "classes": ""
+              },
+              "setting": "Equipment"
+            }
+          ],
+          "path": "Layout Template/Page/Settings Banner/Framework/Setting Option",
+          "style": {
+            "backgroundColor": "#00000090",
+            "borderBottomLeftRadius": 20,
+            "borderBottomRightRadius": 20,
+            "borderTopLeftRadius": 20,
+            "borderTopRightRadius": 20,
+            "color": "#FFFFFF",
+            "marginBottom": 10,
+            "marginLeft": 10,
+            "marginRight": 10,
+            "marginTop": 10,
+            "overflow": "hidden",
+            "paddingBottom": 10,
+            "paddingRight": 10,
+            "paddingTop": 10
+          },
+          "useDefaultViewWidth": false
+        },
+        "type": "ia.display.flex-repeater"
+      },
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Icon"
+            },
+            "position": {
+              "basis": "20px",
+              "shrink": 0
+            },
+            "propConfig": {
+              "props.path": {
+                "binding": {
+                  "config": {
+                    "path": "/root.custom.expanded"
+                  },
+                  "transforms": [
+                    {
+                      "fallback": "material/expand_more",
+                      "inputType": "scalar",
+                      "mappings": [
+                        {
+                          "input": 1,
+                          "output": "material/expand_more"
+                        },
+                        {
+                          "input": 0,
+                          "output": "material/expand_less"
+                        }
+                      ],
+                      "outputType": "scalar",
+                      "type": "map"
+                    }
+                  ],
+                  "type": "property"
+                }
+              }
+            },
+            "props": {
+              "color": "var(--neutral-40)",
+              "style": {
+                "marginRight": 5
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Icon_0"
+            },
+            "position": {
+              "basis": "30px",
+              "shrink": 0
+            },
+            "props": {
+              "path": "material/settings"
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tif self.parent.custom.expanded \u003d\u003d 1:\n\t\tself.parent.custom.expanded \u003d 0\n\telse:\n\t\tself.parent.custom.expanded \u003d 1"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "FlexContainer",
+          "tooltip": {
+            "enabled": true,
+            "location": "center-left"
+          }
+        },
+        "position": {
+          "basis": "59px",
+          "shrink": 0
+        },
+        "propConfig": {
+          "meta.tooltip.text": {
+            "binding": {
+              "config": {
+                "path": "parent.custom.expanded"
+              },
+              "transforms": [
+                {
+                  "fallback": "Button is Faulted",
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 0,
+                      "output": "Click to Show Display Settings"
+                    },
+                    {
+                      "input": 1,
+                      "output": "Click to Hide Display Settings"
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "justify": "center",
+          "style": {
+            "backgroundColor": "#000000",
+            "classes": "LayoutTemplateStyles/page/general-button_dark",
+            "marginBottom": 10,
+            "marginLeft": 10,
+            "marginRight": 10,
+            "marginTop": 10,
+            "overflow": "visible",
+            "paddingBottom": 3,
+            "paddingTop": 3
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "custom": {
+      "expanded": 1
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-end",
+      "alignItems": "center",
+      "justify": "flex-end",
+      "style": {
+        "overflow": "visible",
+        "overflowX": "visible",
+        "overflowY": "visible"
+      }
+    },
+    "type": "ia.container.flex"
+  }
+}

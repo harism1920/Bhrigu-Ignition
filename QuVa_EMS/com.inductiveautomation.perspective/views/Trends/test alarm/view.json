@@ -1,0 +1,72 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "AlarmJournalTable"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "dateRange": {
+            "historical": {
+              "endDate": {
+                "$": [
+                  "ts",
+                  0,
+                  1747780897283
+                ],
+                "$ts": 1747780766243
+              },
+              "startDate": {
+                "$": [
+                  "ts",
+                  0,
+                  1747780897279
+                ],
+                "$ts": 1747751966243
+              }
+            },
+            "realtime": {
+              "interval": 10,
+              "unit": "days"
+            }
+          },
+          "filter": {
+            "events": {
+              "acked": false,
+              "active": false,
+              "cleared": false
+            },
+            "priorities": {
+              "critical": false,
+              "high": false,
+              "low": false,
+              "medium": false
+            }
+          },
+          "name": "Alarm_Journal",
+          "refreshRate": 1000
+        },
+        "type": "ia.display.alarmjournaltable"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

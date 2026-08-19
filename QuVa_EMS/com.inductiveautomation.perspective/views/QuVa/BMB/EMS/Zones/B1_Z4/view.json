@@ -1,0 +1,219 @@
+{
+  "custom": {},
+  "params": {
+    "EMSBannerTags": [],
+    "alarmTags": [],
+    "syncViewTags": false,
+    "viewTags": []
+  },
+  "propConfig": {
+    "params.syncViewTags": {
+      "onChange": {
+        "enabled": null,
+        "script": "\tif currentValue.value:\n\t\tself.view.params.viewTags, self.view.params.alarmTags\u003d View_Functions.syncViewTags(self.view)\n\t\tself.view.params.EMSBannerTags \u003d View_Functions.syncEMSBanner(self.view)\n\t\tself.params.syncViewTags \u003d False"
+      },
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 674,
+      "width": 631
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Floorplan"
+        },
+        "position": {
+          "height": 1,
+          "width": ".82",
+          "x": ".18"
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "/system/images/EMS/BMB/Floorplan/BMB_B1_Z4.svg"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "Tiles",
+          "visible": false
+        },
+        "position": {
+          "height": 1,
+          "width": ".18"
+        },
+        "propConfig": {
+          "props.params.bannerTags": {
+            "binding": {
+              "config": {
+                "path": "view.params.EMSBannerTags"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": false,
+            "manufacturingSystem": "EMS",
+            "refresh": 5000,
+            "tagProvider": ""
+          },
+          "path": "Templates/Sensor Summary Template/Sensor Summary Banner"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM190"
+        },
+        "position": {
+          "height": 0.1352,
+          "width": 0.13,
+          "x": 0.4667,
+          "y": 0.1933
+        },
+        "props": {
+          "params": {
+            "roomLabel": 190
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM192"
+        },
+        "position": {
+          "height": 0.1324,
+          "width": 0.1331,
+          "x": 0.6497,
+          "y": 0.1239
+        },
+        "props": {
+          "params": {
+            "roomLabel": 192
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM192A"
+        },
+        "position": {
+          "height": 0.1662,
+          "width": 0.168,
+          "x": 0.6117,
+          "y": 0.2648
+        },
+        "props": {
+          "params": {
+            "roomLabel": "192A"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "193"
+        },
+        "position": {
+          "height": 0.1577,
+          "width": 0.1363,
+          "x": 0.6323,
+          "y": 0.5404
+        },
+        "props": {
+          "params": {
+            "roomLabel": 193
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "100L"
+        },
+        "position": {
+          "height": ".15",
+          "rotate": {
+            "angle": 270
+          },
+          "width": ".2",
+          "x": 0.4802,
+          "y": 0.4872
+        },
+        "props": {
+          "params": {
+            "roomLabel": "100L"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM191"
+        },
+        "position": {
+          "height": ".12",
+          "rotate": {
+            "angle": 270
+          },
+          "width": ".1",
+          "x": 0.3788,
+          "y": 0.1858
+        },
+        "props": {
+          "params": {
+            "roomLabel": 191
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Settings Banner"
+        },
+        "position": {
+          "height": ".1",
+          "width": ".82",
+          "x": ".18",
+          "y": ".9"
+        },
+        "props": {
+          "params": {
+            "refresh": 5000
+          },
+          "path": "Layout Template/Page/Settings Banner/Settings Repeater"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "aspectRatio": "1920:1080",
+      "mode": "percent",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

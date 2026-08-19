@@ -1,0 +1,1254 @@
+{
+  "custom": {},
+  "params": {
+    "EMSBannerTags": [
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "B1_100F_RM_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "INC",
+        "tagName": "B1_175_INC0011_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "INC",
+        "tagName": "B1_175_INC0028_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "BL_BLDG1_CR_1_TEMP",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "DP",
+        "tagName": "BL_BLDG1_CR_1_GOWN172_DP",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM HUM",
+        "tagName": "BL_BLDG1_CR_1_RH",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "DP",
+        "tagName": "BL_BLDG1_GOWN172_C170_DP",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "BL_BLDG1_AR_1_TEMP",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "DP",
+        "tagName": "BL_BLDG1_C170_GARB170A_DP",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "DP",
+        "tagName": "BL_BLDG1_GARB170A_C100G_DP",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM HUM",
+        "tagName": "BL_BLDG1_RM170_RH",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "BL_BLDG1_RM170_TEMP",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM HUM",
+        "tagName": "BL_BLDG1_RM175_RH",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "BL_BLDG1_RM175_TEMP",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "BL_BLDG1_RM173A_TEMP",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM HUM",
+        "tagName": "BL_BLDG1_RM173A_RH",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "BL_BLDG1_RM173B_TEMP",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM HUM",
+        "tagName": "BL_BLDG1_RM173B_RH",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM HUM",
+        "tagName": "BL_BLDG1_RM173C_RH",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "RM TEMP",
+        "tagName": "BL_BLDG1_RM173C_TEMP",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "INC",
+        "tagName": "B1_175_INC0011_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      },
+      {
+        "tagFolder": "INC",
+        "tagName": "B1_175_INC0028_T_01",
+        "tagProvider": "JSOQUVBMBSRV01"
+      }
+    ],
+    "alarmTags": [],
+    "syncViewTags": false,
+    "viewTags": [
+      "B1_100F_RM_T_01",
+      "B1_175_INC0011_T_01",
+      "B1_175_INC0028_T_01",
+      "BL_BLDG1_CR_1_TEMP",
+      "BL_BLDG1_CR_1_GOWN172_DP",
+      "BL_BLDG1_CR_1_RH",
+      "BL_BLDG1_GOWN172_C170_DP",
+      "BL_BLDG1_AR_1_TEMP",
+      "BL_BLDG1_C170_GARB170A_DP",
+      "BL_BLDG1_GARB170A_C100G_DP",
+      "BL_BLDG1_RM170_RH",
+      "BL_BLDG1_RM170_TEMP",
+      "BL_BLDG1_RM175_RH",
+      "BL_BLDG1_RM175_TEMP",
+      "BL_BLDG1_RM173A_TEMP",
+      "BL_BLDG1_RM173A_RH",
+      "BL_BLDG1_RM173B_TEMP",
+      "BL_BLDG1_RM173B_RH",
+      "BL_BLDG1_RM173C_RH",
+      "BL_BLDG1_RM173C_TEMP",
+      "B1_175_INC0011_T_01",
+      "B1_175_INC0028_T_01"
+    ]
+  },
+  "propConfig": {
+    "params.syncViewTags": {
+      "onChange": {
+        "enabled": null,
+        "script": "\tif currentValue.value:\n\t\tself.view.params.viewTags, self.view.params.alarmTags\u003d View_Functions.syncViewTags(self.view)\n\t\tself.view.params.EMSBannerTags \u003d View_Functions.syncEMSBanner(self.view)\n\t\tself.params.syncViewTags \u003d False\t"
+      },
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 596,
+      "width": 908
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Floorplan"
+        },
+        "position": {
+          "height": 1,
+          "width": ".82",
+          "x": ".18"
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "/system/images/EMS/BMB/Floorplan/BMB_B1_Z9.svg"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "Tiles"
+        },
+        "position": {
+          "height": 1,
+          "width": 0.2599
+        },
+        "propConfig": {
+          "props.params.bannerTags": {
+            "binding": {
+              "config": {
+                "path": "view.params.EMSBannerTags"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": false,
+            "manufacturingSystem": "EMS",
+            "refresh": 5000,
+            "tagProvider": ""
+          },
+          "path": "Templates/Sensor Summary Template/Sensor Summary Banner"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM139"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": ".1",
+          "x": 0.337,
+          "y": 0.0939
+        },
+        "props": {
+          "params": {
+            "roomLabel": 139
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM140A"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.1079,
+          "x": 0.4505,
+          "y": 0.1446
+        },
+        "props": {
+          "params": {
+            "roomLabel": "140A"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM140B"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.109,
+          "x": 0.6156,
+          "y": 0.1446
+        },
+        "props": {
+          "params": {
+            "roomLabel": "140B"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM141"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": ".08",
+          "x": 0.75,
+          "y": 0.1446
+        },
+        "props": {
+          "params": {
+            "roomLabel": 141
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM170"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": ".08",
+          "x": 0.5914,
+          "y": 0.5242
+        },
+        "props": {
+          "params": {
+            "roomLabel": 170
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM170A"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%",
+            "angle": "90deg"
+          },
+          "width": 0.109,
+          "x": 0.7984,
+          "y": 0.5096
+        },
+        "props": {
+          "params": {
+            "roomLabel": "170A"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM171"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": ".08",
+          "x": 0.4559,
+          "y": 0.4146
+        },
+        "props": {
+          "params": {
+            "roomLabel": 171
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM171A"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0903,
+          "x": 0.4256,
+          "y": 0.3113
+        },
+        "props": {
+          "params": {
+            "roomLabel": "171A"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM171B"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.1068,
+          "x": 0.3626,
+          "y": 0.6735
+        },
+        "props": {
+          "params": {
+            "roomLabel": "171B"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM171C"
+        },
+        "position": {
+          "height": 0.0802,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.1211,
+          "x": 0.3491,
+          "y": 0.4572
+        },
+        "props": {
+          "params": {
+            "roomLabel": "171C"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM171E"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%",
+            "angle": 270
+          },
+          "width": ".1",
+          "x": 0.3337,
+          "y": 0.3399
+        },
+        "props": {
+          "params": {
+            "roomLabel": "171E"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM172"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": ".08",
+          "x": 0.5187,
+          "y": 0.3634
+        },
+        "props": {
+          "params": {
+            "roomLabel": 172
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM173"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": ".08",
+          "x": 0.663,
+          "y": 0.3654
+        },
+        "props": {
+          "params": {
+            "roomLabel": 173
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM173A"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%",
+            "angle": 270
+          },
+          "width": 0.1002,
+          "x": 0.4945,
+          "y": 0.7695
+        },
+        "props": {
+          "params": {
+            "roomLabel": "173A"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM173B"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%",
+            "angle": 270
+          },
+          "width": 0.1046,
+          "x": 0.5705,
+          "y": 0.7706
+        },
+        "props": {
+          "params": {
+            "roomLabel": "173B"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM173C"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%",
+            "angle": 270
+          },
+          "width": 0.109,
+          "x": 0.6476,
+          "y": 0.7734
+        },
+        "props": {
+          "params": {
+            "roomLabel": "173C"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM175"
+        },
+        "position": {
+          "height": ".08",
+          "rotate": {
+            "anchor": "25% 0%",
+            "angle": "00"
+          },
+          "width": ".08",
+          "x": 0.7401,
+          "y": 0.6763
+        },
+        "props": {
+          "params": {
+            "roomLabel": 175
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "B1-171E_RM_T_01"
+        },
+        "position": {
+          "height": ".0385",
+          "rotate": {
+            "anchor": "15% 40%"
+          },
+          "width": 0.0963,
+          "x": 0.3226,
+          "y": 0.1934
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B1_100F_RM_T_01",
+            "invertDisplay": true,
+            "tagFolder": [
+              "RM TEMP"
+            ],
+            "tagName": [
+              "B1_100F_RM_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "B1-175_INC0011_T_01",
+          "visible": false
+        },
+        "position": {
+          "height": 0.0385,
+          "rotate": {
+            "anchor": "15% 40%"
+          },
+          "width": 0.0963,
+          "x": 0.8061,
+          "y": 0.671
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B1_175_INC0011_T_01",
+            "invertDisplay": false,
+            "tagFolder": [
+              "INC"
+            ],
+            "tagName": [
+              "B1_175_INC0011_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "B1-175_INC0028_T_01",
+          "visible": false
+        },
+        "position": {
+          "height": 0.0385,
+          "rotate": {
+            "anchor": "15% 40%"
+          },
+          "width": 0.0963,
+          "x": 0.8061,
+          "y": 0.7284
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B1_175_INC0028_T_01",
+            "invertDisplay": false,
+            "tagFolder": [
+              "INC"
+            ],
+            "tagName": [
+              "B1_175_INC0028_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Settings Banner"
+        },
+        "position": {
+          "height": ".1",
+          "width": ".82",
+          "x": ".18",
+          "y": ".9"
+        },
+        "props": {
+          "params": {
+            "refresh": 5000
+          },
+          "path": "Layout Template/Page/Settings Banner/Settings Repeater"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_CR_1_TEMP"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.7357,
+          "y": 0.3603
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_CR_1_TEMP",
+            "invertDisplay": true,
+            "tagFolder": [
+              "RM TEMP"
+            ],
+            "tagName": [
+              "BL_BLDG1_CR_1_TEMP"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_CR_1_AR_1_DP"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.5705,
+          "y": 0.4407
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_CR_1_GOWN172_DP",
+            "invertDisplay": false,
+            "tagFolder": [
+              "DP"
+            ],
+            "tagName": [
+              "BL_BLDG1_CR_1_GOWN172_DP"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_CR_1_RH"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.7357,
+          "y": 0.3085
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_CR_1_RH",
+            "invertDisplay": true,
+            "tagFolder": [
+              "RM HUM"
+            ],
+            "tagName": [
+              "BL_BLDG1_CR_1_RH"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_AR_1_CORR_DP"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.5452,
+          "y": 0.4867
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_GOWN172_C170_DP",
+            "invertDisplay": false,
+            "tagFolder": [
+              "DP"
+            ],
+            "tagName": [
+              "BL_BLDG1_GOWN172_C170_DP"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_AR_1_TEMP"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.4835,
+          "y": 0.309
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_AR_1_TEMP",
+            "invertDisplay": true,
+            "tagFolder": [
+              "RM TEMP"
+            ],
+            "tagName": [
+              "BL_BLDG1_AR_1_TEMP"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_CORR_GARB_DP"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.6874,
+          "y": 0.5393
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_C170_GARB170A_DP",
+            "invertDisplay": true,
+            "tagFolder": [
+              "DP"
+            ],
+            "tagName": [
+              "BL_BLDG1_C170_GARB170A_DP"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_GARB_MAIN_CORR_DP"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.8249,
+          "y": 0.5383
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_GARB170A_C100G_DP",
+            "invertDisplay": false,
+            "tagFolder": [
+              "DP"
+            ],
+            "tagName": [
+              "BL_BLDG1_GARB170A_C100G_DP"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_RM170_RH"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.4424,
+          "y": 0.5196
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_RM170_RH",
+            "invertDisplay": true,
+            "tagFolder": [
+              "RM HUM"
+            ],
+            "tagName": [
+              "BL_BLDG1_RM170_RH"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_RM170_TEMP"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.4435,
+          "y": 0.5639
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_RM170_TEMP",
+            "invertDisplay": true,
+            "tagFolder": [
+              "RM TEMP"
+            ],
+            "tagName": [
+              "BL_BLDG1_RM170_TEMP"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_RM175_RH"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.7681,
+          "y": 0.6394
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_RM175_RH",
+            "invertDisplay": false,
+            "tagFolder": [
+              "RM HUM"
+            ],
+            "tagName": [
+              "BL_BLDG1_RM175_RH"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_RM175_TEMP"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.7695,
+          "y": 0.7518
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_RM175_TEMP",
+            "invertDisplay": false,
+            "tagFolder": [
+              "RM TEMP"
+            ],
+            "tagName": [
+              "BL_BLDG1_RM175_TEMP"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_RM173A_TEMP"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.4421,
+          "y": 0.6211
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_RM173A_TEMP",
+            "invertDisplay": true,
+            "tagFolder": [
+              "RM TEMP"
+            ],
+            "tagName": [
+              "BL_BLDG1_RM173A_TEMP"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_RM173A_RH"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.441,
+          "y": 0.7757
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_RM173A_RH",
+            "invertDisplay": true,
+            "tagFolder": [
+              "RM HUM"
+            ],
+            "tagName": [
+              "BL_BLDG1_RM173A_RH"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_RM173B_TEMP"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.5864,
+          "y": 0.6193
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_RM173B_TEMP",
+            "invertDisplay": false,
+            "tagFolder": [
+              "RM TEMP"
+            ],
+            "tagName": [
+              "BL_BLDG1_RM173B_TEMP"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_RM173B_RH"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.5864,
+          "y": 0.7771
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_RM173B_RH",
+            "invertDisplay": false,
+            "tagFolder": [
+              "RM HUM"
+            ],
+            "tagName": [
+              "BL_BLDG1_RM173B_RH"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_RM173C_RH"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.6603,
+          "y": 0.777
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_RM173C_RH",
+            "invertDisplay": false,
+            "tagFolder": [
+              "RM HUM"
+            ],
+            "tagName": [
+              "BL_BLDG1_RM173C_RH"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "BL_BLDG1_RM173C_TEMP"
+        },
+        "position": {
+          "height": ".0385",
+          "width": ".0963",
+          "x": 0.6614,
+          "y": 0.6248
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "BL_BLDG1_RM173C_TEMP",
+            "invertDisplay": false,
+            "tagFolder": [
+              "RM TEMP"
+            ],
+            "tagName": [
+              "BL_BLDG1_RM173C_TEMP"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "B1_175_INC0011_T_01"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.7373,
+          "y": 0.6821
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B1_175_INC0011_T_01",
+            "invertDisplay": false,
+            "tagFolder": [
+              "INC"
+            ],
+            "tagName": [
+              "B1_175_INC0011_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "B1_175_INC0028_T_1"
+        },
+        "position": {
+          "height": 0.0385,
+          "width": 0.0963,
+          "x": 0.7384,
+          "y": 0.7248
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": null,
+            "faceplateTitle": "B1_175_INC0028_T_01",
+            "invertDisplay": false,
+            "tagFolder": [
+              "INC"
+            ],
+            "tagName": [
+              "B1_175_INC0028_T_01"
+            ],
+            "tagProvider": [
+              "JSOQUVBMBSRV01"
+            ]
+          },
+          "path": "Templates/Sensor_Template/Sensor_Large"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": 0.0264,
+      "y": 0
+    },
+    "props": {
+      "aspectRatio": "1920:1080",
+      "mode": "percent",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

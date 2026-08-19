@@ -1,0 +1,18 @@
+{
+  "scope": "G",
+  "documentation": "Custom Property: OverlayColorPalette\nUsed to assign the Style folder for the colors of the zone overlay tiles.\n\nIndex of Styles:\n\n0 JSat\n1 JSat-Alt\n2 JSat-Light\n3 Primary-Lightest\n4 Primary-Light\n5 Primary\n6 Primary-Dark\n7 Primary-Darkest\n8 Blues\n9 Purples",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "view.json",
+    "thumbnail.png"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "QVNBNB01",
+      "timestamp": "2025-05-13T18:26:45Z"
+    },
+    "lastModificationSignature": "7e271a347acb0f91762e13d9852a098bd0beecc36dee45527c2843555fa1389f"
+  }
+}

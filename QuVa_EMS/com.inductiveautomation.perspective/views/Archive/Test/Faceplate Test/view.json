@@ -1,0 +1,31 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {},
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "height": 510,
+          "width": 545,
+          "x": 112,
+          "y": 94
+        },
+        "props": {
+          "params": {
+            "pointName": "RM001_PI_01"
+          },
+          "path": "Equipment/Point View"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}

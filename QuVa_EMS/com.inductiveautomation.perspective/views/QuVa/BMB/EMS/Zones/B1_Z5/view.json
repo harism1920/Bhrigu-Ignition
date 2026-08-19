@@ -1,0 +1,567 @@
+{
+  "custom": {},
+  "params": {
+    "EMSBannerTags": [],
+    "alarmTags": [],
+    "syncViewTags": false,
+    "viewTags": []
+  },
+  "propConfig": {
+    "params.syncViewTags": {
+      "onChange": {
+        "enabled": null,
+        "script": "\tif currentValue.value:\n\t\tself.view.params.viewTags, self.view.params.alarmTags\u003d View_Functions.syncViewTags(self.view)\n\t\tself.view.params.EMSBannerTags \u003d View_Functions.syncEMSBanner(self.view)\n\t\tself.params.syncViewTags \u003d False"
+      },
+      "paramDirection": "input",
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 675,
+      "width": 1201
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Floorplan"
+        },
+        "position": {
+          "height": 1,
+          "width": ".82",
+          "x": ".18"
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "/system/images/EMS/BMB/Floorplan/BMB_B1_Z5.svg"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "Tiles",
+          "visible": false
+        },
+        "position": {
+          "height": 1,
+          "width": 0.18
+        },
+        "propConfig": {
+          "props.params.bannerTags": {
+            "binding": {
+              "config": {
+                "path": "view.params.EMSBannerTags"
+              },
+              "type": "property"
+            }
+          }
+        },
+        "props": {
+          "params": {
+            "alarmMessaging": false,
+            "manufacturingSystem": "EMS",
+            "refresh": 5000,
+            "tagProvider": ""
+          },
+          "path": "Templates/Sensor Summary Template/Sensor Summary Banner"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106R"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.089,
+          "x": 0.4809,
+          "y": 0.0939
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106R"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106M"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.089,
+          "x": 0.4809,
+          "y": 0.2531
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106M"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106P"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.089,
+          "x": 0.4809,
+          "y": 0.178
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106P"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106L"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.4809,
+          "y": 0.3319
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106L"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106K"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.4809,
+          "y": 0.3956
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106K"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106J"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.4809,
+          "y": 0.48
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106J"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106H"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.4809,
+          "y": 0.5511
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106H"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106G"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.4809,
+          "y": 0.64
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106G"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106F"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.4809,
+          "y": 0.7304
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106F"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106E"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.4793,
+          "y": 0.873
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106E"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM108"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.5991,
+          "y": 0.082
+        },
+        "props": {
+          "params": {
+            "roomLabel": 108
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM107A"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.5991,
+          "y": 0.1413
+        },
+        "props": {
+          "params": {
+            "roomLabel": "107A"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM107B"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.5991,
+          "y": 0.2006
+        },
+        "props": {
+          "params": {
+            "roomLabel": "107B"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM107C"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.5991,
+          "y": 0.3155
+        },
+        "props": {
+          "params": {
+            "roomLabel": "107C"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM107D"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.6075,
+          "y": 0.3911
+        },
+        "props": {
+          "params": {
+            "roomLabel": "107D"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM107E"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.5991,
+          "y": 0.4771
+        },
+        "props": {
+          "params": {
+            "roomLabel": "107E"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM107G"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.5991,
+          "y": 0.5408
+        },
+        "props": {
+          "params": {
+            "roomLabel": "107G"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM107F"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.5991,
+          "y": 0.6178
+        },
+        "props": {
+          "params": {
+            "roomLabel": "107F"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM100A"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.605,
+          "y": 0.8074
+        },
+        "props": {
+          "params": {
+            "roomLabel": "100A"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106D"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.5368,
+          "y": 0.8456
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106D"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106A"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.5926,
+          "y": 0.8815
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106A"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "RM106B"
+        },
+        "position": {
+          "height": 0.08,
+          "rotate": {
+            "anchor": "25% 0%"
+          },
+          "width": 0.0892,
+          "x": 0.576,
+          "y": 0.6875
+        },
+        "props": {
+          "params": {
+            "roomLabel": "106B"
+          },
+          "path": "Templates/RoomLabel_Template/RoomLabel_TemplateLarge"
+        },
+        "type": "ia.display.view"
+      },
+      {
+        "meta": {
+          "name": "Settings Banner"
+        },
+        "position": {
+          "height": 0.1,
+          "width": 0.82,
+          "x": ".18",
+          "y": 0.9
+        },
+        "props": {
+          "params": {
+            "refresh": 5000
+          },
+          "path": "Layout Template/Page/Settings Banner/Settings Repeater"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "aspectRatio": "1920:1080",
+      "mode": "percent",
+      "style": {
+        "overflow": "hidden"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

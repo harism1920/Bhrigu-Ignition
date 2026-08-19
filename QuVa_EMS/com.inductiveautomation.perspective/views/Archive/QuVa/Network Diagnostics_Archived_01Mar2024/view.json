@@ -1,0 +1,64 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 900,
+      "width": 1700
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label"
+        },
+        "position": {
+          "height": 0.0356,
+          "width": 0.3176,
+          "x": 0.3418,
+          "y": 0.0689
+        },
+        "props": {
+          "text": "NETWORK DIAGNOSTICS",
+          "textStyle": {
+            "classes": "Title/LargeTitle",
+            "color": "Black",
+            "fontFamily": "Noto Sans"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "EmbeddedView"
+        },
+        "position": {
+          "height": 0.3556,
+          "width": 0.1882,
+          "x": 0.2,
+          "y": 0.25
+        },
+        "props": {
+          "params": {
+            "PLCName": "Ignition_ubuntu_edge",
+            "equipmentType": "OnLogic IGN800"
+          },
+          "path": "Equipment/RaspPI"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "backgroundColor": "White",
+        "classes": "Page/Background"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

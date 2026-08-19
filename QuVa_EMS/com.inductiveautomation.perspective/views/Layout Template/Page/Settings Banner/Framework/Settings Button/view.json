@@ -1,0 +1,120 @@
+{
+  "custom": {
+    "presentValuesOn": true
+  },
+  "params": {},
+  "propConfig": {
+    "custom.presentValuesOn": {
+      "persistent": true
+    }
+  },
+  "props": {
+    "defaultSize": {
+      "height": 41
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "meta": {
+              "name": "Lock",
+              "visible": false
+            },
+            "position": {
+              "basis": "20px",
+              "shrink": 0
+            },
+            "props": {
+              "color": "var(--neutral-40)",
+              "path": "material/stop",
+              "style": {
+                "marginRight": 5
+              }
+            },
+            "type": "ia.display.icon"
+          },
+          {
+            "meta": {
+              "name": "Power"
+            },
+            "position": {
+              "basis": "10px",
+              "grow": 1
+            },
+            "props": {
+              "path": "material/settings"
+            },
+            "type": "ia.display.icon"
+          }
+        ],
+        "events": {
+          "dom": {
+            "onClick": {
+              "config": {
+                "script": "\tsystem.perspective.openPopup(\"Display Settings\",\u0027Layout Template/Page/Settings Banner/Framework/SettingsFaceplate\u0027, params \u003d {\"presentValuesOn\": self.view.custom.presentValuesOn}, showCloseIcon \u003d True, resizable \u003d False, title \u003d \"Display Settings\")"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "FlexContainer",
+          "tooltip": {
+            "enabled": true,
+            "location": "center-left",
+            "text": "Icon Display Settings"
+          }
+        },
+        "position": {
+          "basis": "49px",
+          "shrink": 0
+        },
+        "props": {
+          "justify": "center",
+          "style": {
+            "backgroundColor": "#000000",
+            "classes": "LayoutTemplateStyles/page/general-button_dark",
+            "marginBottom": 5,
+            "marginLeft": 10,
+            "marginRight": 10,
+            "marginTop": 10,
+            "paddingBottom": 3,
+            "paddingTop": 3
+          }
+        },
+        "type": "ia.container.flex"
+      }
+    ],
+    "custom": {
+      "expanded": 1
+    },
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "alignContent": "flex-start",
+      "alignItems": "flex-end",
+      "justify": "flex-end",
+      "style": {
+        "overflow": "visible"
+      }
+    },
+    "scripts": {
+      "customMethods": [],
+      "extensionFunctions": null,
+      "messageHandlers": [
+        {
+          "messageType": "toggle-pv-response",
+          "pageScope": true,
+          "script": "\t# implement your handler here\n\tself.view.custom.presentValuesOn \u003d payload[\u0027toggle\u0027]",
+          "sessionScope": false,
+          "viewScope": false
+        }
+      ]
+    },
+    "type": "ia.container.flex"
+  }
+}

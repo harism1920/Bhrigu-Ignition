@@ -1,0 +1,40 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 668,
+      "width": 1608
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Syringe Filler Footer"
+        },
+        "position": {
+          "height": 1,
+          "width": 1
+        },
+        "props": {
+          "params": {
+            "deviceName": "USBMBEDGE03",
+            "syringeName": "NJ-SFM-0003",
+            "syringeNumber": 3,
+            "tagPrecursor": "NJ_SFM_0003"
+          },
+          "path": "QuVa/Templates/Syringe Filler Footer"
+        },
+        "type": "ia.display.view"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "mode": "percent"
+    },
+    "type": "ia.container.coord"
+  }
+}

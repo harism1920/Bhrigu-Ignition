@@ -1,0 +1,280 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 968,
+      "width": 1718
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Image"
+        },
+        "position": {
+          "height": 0.8697,
+          "width": 0.9271,
+          "x": 0.0383,
+          "y": 0.0554
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "/system/images/Builtin/Large Images/QuVa/QuVa Pharma Map rev3.png"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "Label",
+          "visible": false
+        },
+        "position": {
+          "height": 0.1921,
+          "width": 0.6473,
+          "x": 0.184,
+          "y": 0.0073
+        },
+        "props": {
+          "style": {
+            "classes": "Page/CoverPageText"
+          },
+          "text": "Environmental Monitoring System"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Image_0"
+        },
+        "position": {
+          "height": 0.1074,
+          "width": 0.0652,
+          "x": 0.9115,
+          "y": 0.874
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "/system/images/Builtin/Images/image.svg"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "meta": {
+          "name": "PhoenixBubble",
+          "visible": false
+        },
+        "position": {
+          "height": 0.2335,
+          "width": 0.1595,
+          "x": 0.2267,
+          "y": 0.2519
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "/system/images/Builtin/Images/Phoenix Bubble.png"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "events": {
+          "dom": {
+            "onMouseOut": {
+              "config": {
+                "script": "\tself.getSibling(\"PhoenixBubble\").meta.visible \u003d False"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\tself.getSibling(\"PhoenixBubble\").meta.visible \u003d True"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Phoenix_Hover"
+        },
+        "position": {
+          "height": 0.1029,
+          "width": 0.1163,
+          "x": 0.2454,
+          "y": 0.5248
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "TempleBubble",
+          "visible": false
+        },
+        "position": {
+          "height": 0.2335,
+          "width": 0.1595,
+          "x": 0.4015,
+          "y": 0.343
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "/system/images/Builtin/Images/Temple Bubble.png"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "events": {
+          "dom": {
+            "onMouseOut": {
+              "config": {
+                "script": "\tself.getSibling(\"TempleBubble\").meta.visible \u003d False"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\tself.getSibling(\"TempleBubble\").meta.visible \u003d True"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Temple_Hover"
+        },
+        "position": {
+          "height": 0.0945,
+          "width": 0.1069,
+          "x": 0.4077,
+          "y": 0.6112
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "BloomsburyBubble",
+          "visible": false
+        },
+        "position": {
+          "height": 0.2335,
+          "width": 0.1595,
+          "x": 0.6614,
+          "y": 0.0572
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "/system/images/Builtin/Images/Bloomsbury Bubble.png"
+        },
+        "type": "ia.display.image"
+      },
+      {
+        "events": {
+          "dom": {
+            "onMouseOut": {
+              "config": {
+                "script": "\tself.getSibling(\"BloomsburyBubble\").meta.visible \u003d False"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\tself.getSibling(\"BloomsburyBubble\").meta.visible \u003d True"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Bloomsbury_Hover"
+        },
+        "position": {
+          "height": 0.0987,
+          "width": 0.1445,
+          "x": 0.6789,
+          "y": 0.3077
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "dom": {
+            "onMouseOut": {
+              "config": {
+                "script": "\tself.getSibling(\"SugarLandBubble\").meta.visible \u003d False"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onMouseOver": {
+              "config": {
+                "script": "\tself.getSibling(\"SugarLandBubble\").meta.visible \u003d True"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "SugarLand_Hover"
+        },
+        "position": {
+          "height": 0.0987,
+          "width": 0.1445,
+          "x": 0.4777,
+          "y": 0.716
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "SugarLandBubble",
+          "visible": false
+        },
+        "position": {
+          "height": 0.2335,
+          "width": 0.1595,
+          "x": 0.4925,
+          "y": 0.4638
+        },
+        "props": {
+          "fit": {
+            "mode": "contain"
+          },
+          "source": "/system/images/Builtin/Large Images/QuVa/Sugar Land Bubble Transparent.png"
+        },
+        "type": "ia.display.image"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "position": {
+      "x": -0.0163,
+      "y": 0.0083
+    },
+    "props": {
+      "mode": "percent",
+      "style": {
+        "backgroundColor": "#24263B",
+        "classes": "Page/Layout/PageBorder"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}

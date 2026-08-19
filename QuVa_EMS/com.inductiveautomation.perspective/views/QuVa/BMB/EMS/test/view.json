@@ -1,0 +1,992 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 1080,
+      "width": 1920
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Top Card"
+        },
+        "position": {
+          "height": 296,
+          "width": 267,
+          "x": 138,
+          "y": 49
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#1a1a2e",
+            "borderBottomLeftRadius": "16px",
+            "borderBottomRightRadius": "16px",
+            "borderRadius": "16px",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": "16px",
+            "borderTopRightRadius": "16px",
+            "borderWidth": 4,
+            "boxShadow": "(0,0,0,0.9)"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Machine Name"
+        },
+        "position": {
+          "height": 30,
+          "width": 103,
+          "x": 159,
+          "y": 70
+        },
+        "props": {
+          "style": {
+            "color": "#ffffff",
+            "fontSize": "22px",
+            "fontWeight": "700",
+            "letterSpacing": "2px",
+            "textAlign": "left",
+            "textTransform": "uppercase"
+          },
+          "text": "SFM1"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Count Label"
+        },
+        "position": {
+          "height": 32,
+          "width": 142,
+          "x": 156,
+          "y": 106
+        },
+        "props": {
+          "style": {
+            "color": "#666688",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "letterSpacing": "1.5",
+            "textTransform": "uppercase"
+          },
+          "text": "Production Count"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Uptime Label"
+        },
+        "position": {
+          "height": 32,
+          "width": 71,
+          "x": 163,
+          "y": 203
+        },
+        "props": {
+          "style": {
+            "color": "#666688",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "letterSpacing": "1.5",
+            "textTransform": "uppercase"
+          },
+          "text": "% UPTIME"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Downtime Label"
+        },
+        "position": {
+          "height": 32,
+          "width": 86,
+          "x": 162.5,
+          "y": 277
+        },
+        "props": {
+          "style": {
+            "color": "#666688",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "letterSpacing": "1.5",
+            "textTransform": "uppercase"
+          },
+          "text": "% Downtime"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Count"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "anchor": "100% 50%"
+          },
+          "width": 99,
+          "x": 155.5,
+          "y": 138
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[USBMBEDGE01]PV_AutoScreen_GoodParts_CNT/NJ_SFM_0001_PV_AutoScreen_GoodParts_CNT/Present_Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#00e5ff",
+            "fontFamily": "monospace",
+            "fontSize": "36px",
+            "fontWeight": "700"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Progress Bar-Uptime"
+        },
+        "position": {
+          "height": "8px",
+          "width": 191,
+          "x": 162,
+          "y": 240
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#2e2e45",
+            "borderTopLeftRadius": "4px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Progress Bar Uptime%"
+        },
+        "position": {
+          "height": "8px",
+          "width": 122,
+          "x": 163.5,
+          "y": 240
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#00cc66",
+            "borderTopLeftRadius": "4px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Progress Bar-Downtime"
+        },
+        "position": {
+          "height": 8,
+          "width": 200,
+          "x": 165,
+          "y": 315
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#2e2e45",
+            "borderTopLeftRadius": "4px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Progress Bar-Downtime_%"
+        },
+        "position": {
+          "height": 8,
+          "width": 64,
+          "x": 165,
+          "y": 315
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#ff3355",
+            "borderTopLeftRadius": "4px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Uptime % Value"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "anchor": "75% 50%"
+          },
+          "width": 62,
+          "x": 307,
+          "y": 200
+        },
+        "props": {
+          "style": {
+            "color": "#00cc66",
+            "fontFamily": "monospace",
+            "fontSize": 28,
+            "fontWeight": "700"
+          },
+          "text": "69.0"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Downtime % Value_0"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "anchor": "75% 50%"
+          },
+          "width": 62,
+          "x": 310,
+          "y": 280
+        },
+        "props": {
+          "style": {
+            "color": "#ff3355",
+            "fontFamily": "monospace",
+            "fontSize": 28,
+            "fontWeight": "700"
+          },
+          "text": "31.0"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Gauge"
+        },
+        "position": {
+          "height": 79,
+          "width": 127,
+          "x": 271,
+          "y": 117.5
+        },
+        "props": {
+          "backgroundColor": "",
+          "innerAxis": {
+            "data": "secondaryValue",
+            "maxValue": 4005,
+            "needle": {
+              "origin": 100,
+              "reach": 4000
+            },
+            "percentRadius": 101,
+            "show": false,
+            "width": 1
+          },
+          "outerAxis": {
+            "data": "value",
+            "maxValue": 10,
+            "percentRadius": 101,
+            "ranges": [
+              {
+                "color": "#77B6D8",
+                "end": 2500,
+                "start": 0,
+                "width": 8
+              },
+              {
+                "color": "#6E94D7",
+                "end": 3500,
+                "start": 2500,
+                "width": 12
+              },
+              {
+                "color": "#7A6BD5",
+                "end": 4000,
+                "start": 3500,
+                "width": 16
+              }
+            ],
+            "show": true,
+            "width": 1
+          },
+          "value": 3950
+        },
+        "type": "ia.chart.gauge"
+      },
+      {
+        "meta": {
+          "name": "Top Card_0"
+        },
+        "position": {
+          "height": 291,
+          "width": 267,
+          "x": 474,
+          "y": 52
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#1a1a2e",
+            "borderBottomLeftRadius": "16px",
+            "borderBottomRightRadius": "16px",
+            "borderRadius": "16px",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": "16px",
+            "borderTopRightRadius": "16px",
+            "borderWidth": 4,
+            "boxShadow": "(0,0,0,0.9)"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Progress Bar-Downtime_0"
+        },
+        "position": {
+          "height": 8,
+          "width": 200,
+          "x": 501,
+          "y": 318
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#2e2e45",
+            "borderTopLeftRadius": "4px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Downtime % Value_1"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "anchor": "75% 50%"
+          },
+          "width": 62,
+          "x": 646,
+          "y": 283
+        },
+        "props": {
+          "style": {
+            "color": "#ff3355",
+            "fontFamily": "monospace",
+            "fontSize": 28,
+            "fontWeight": "700"
+          },
+          "text": "31.0"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Progress Bar-Uptime_0"
+        },
+        "position": {
+          "height": 0,
+          "width": 191,
+          "x": 498,
+          "y": 243
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#2e2e45",
+            "borderTopLeftRadius": "4px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Uptime % Value_0"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "anchor": "75% 50%"
+          },
+          "width": 62,
+          "x": 643,
+          "y": 203
+        },
+        "props": {
+          "style": {
+            "color": "#00cc66",
+            "fontFamily": "monospace",
+            "fontSize": 28,
+            "fontWeight": "700"
+          },
+          "text": "69.0"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Progress Bar Uptime%_0"
+        },
+        "position": {
+          "height": 0,
+          "width": 122,
+          "x": 499.5,
+          "y": 243
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#00cc66",
+            "borderTopLeftRadius": "4px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Gauge_0"
+        },
+        "position": {
+          "height": 79,
+          "width": 127,
+          "x": 603,
+          "y": 111.5
+        },
+        "props": {
+          "backgroundColor": "",
+          "innerAxis": {
+            "data": "secondaryValue",
+            "maxValue": 4005,
+            "needle": {
+              "origin": 100,
+              "reach": 4000
+            },
+            "percentRadius": 101,
+            "show": false,
+            "width": 1
+          },
+          "outerAxis": {
+            "data": "value",
+            "maxValue": 4005,
+            "percentRadius": 101,
+            "ranges": [
+              {
+                "color": "#77B6D8",
+                "end": 2500,
+                "start": 0,
+                "width": 8
+              },
+              {
+                "color": "#6E94D7",
+                "end": 3500,
+                "start": 2500,
+                "width": 12
+              },
+              {
+                "color": "#7A6BD5",
+                "end": 4000,
+                "start": 3500,
+                "width": 16
+              }
+            ],
+            "show": true,
+            "width": 1
+          },
+          "value": 3950
+        },
+        "type": "ia.chart.gauge"
+      },
+      {
+        "meta": {
+          "name": "Count Label_0"
+        },
+        "position": {
+          "height": 32,
+          "width": 142,
+          "x": 492,
+          "y": 109
+        },
+        "props": {
+          "style": {
+            "color": "#666688",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "letterSpacing": "1.5",
+            "textTransform": "uppercase"
+          },
+          "text": "Production Count"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Downtime Label_0"
+        },
+        "position": {
+          "height": 32,
+          "width": 86,
+          "x": 498.5,
+          "y": 280
+        },
+        "props": {
+          "style": {
+            "color": "#666688",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "letterSpacing": "1.5",
+            "textTransform": "uppercase"
+          },
+          "text": "% Downtime"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Count_0"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "anchor": "100% 50%"
+          },
+          "width": 99,
+          "x": 491.5,
+          "y": 141
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[USBMBEDGE01]PV_AutoScreen_GoodParts_CNT/NJ_SFM_0001_PV_AutoScreen_GoodParts_CNT/Present_Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#00e5ff",
+            "fontFamily": "monospace",
+            "fontSize": "36px",
+            "fontWeight": "700"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Machine Name_0"
+        },
+        "position": {
+          "height": 30,
+          "width": 103,
+          "x": 495,
+          "y": 73
+        },
+        "props": {
+          "style": {
+            "color": "#ffffff",
+            "fontSize": "22px",
+            "fontWeight": "700",
+            "letterSpacing": "2px",
+            "textAlign": "left",
+            "textTransform": "uppercase"
+          },
+          "text": "SFM2"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Uptime Label_0"
+        },
+        "position": {
+          "height": 32,
+          "width": 71,
+          "x": 499,
+          "y": 206
+        },
+        "props": {
+          "style": {
+            "color": "#666688",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "letterSpacing": "1.5",
+            "textTransform": "uppercase"
+          },
+          "text": "% UPTIME"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Progress Bar-Downtime_%_0"
+        },
+        "position": {
+          "height": 8,
+          "width": 64,
+          "x": 501,
+          "y": 318
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#ff3355",
+            "borderTopLeftRadius": "4px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Top Card_1"
+        },
+        "position": {
+          "height": 290,
+          "width": 267,
+          "x": 816,
+          "y": 54
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#1a1a2e",
+            "borderBottomLeftRadius": "16px",
+            "borderBottomRightRadius": "16px",
+            "borderRadius": "16px",
+            "borderStyle": "solid",
+            "borderTopLeftRadius": "16px",
+            "borderTopRightRadius": "16px",
+            "borderWidth": 4,
+            "boxShadow": "(0,0,0,0.9)"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Progress Bar-Downtime_1"
+        },
+        "position": {
+          "height": 8,
+          "width": 200,
+          "x": 843,
+          "y": 320
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#2e2e45",
+            "borderTopLeftRadius": "4px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Downtime % Value_2"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "anchor": "75% 50%"
+          },
+          "width": 62,
+          "x": 988,
+          "y": 285
+        },
+        "props": {
+          "style": {
+            "color": "#ff3355",
+            "fontFamily": "monospace",
+            "fontSize": 28,
+            "fontWeight": "700"
+          },
+          "text": "31.0"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Downtime Label_1"
+        },
+        "position": {
+          "height": 32,
+          "width": 86,
+          "x": 840.5,
+          "y": 282
+        },
+        "props": {
+          "style": {
+            "color": "#666688",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "letterSpacing": "1.5",
+            "textTransform": "uppercase"
+          },
+          "text": "% Downtime"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Progress Bar-Uptime_1"
+        },
+        "position": {
+          "height": 0,
+          "width": 191,
+          "x": 840,
+          "y": 245
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#2e2e45",
+            "borderTopLeftRadius": "4px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Uptime % Value_1"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "anchor": "75% 50%"
+          },
+          "width": 62,
+          "x": 985,
+          "y": 205
+        },
+        "props": {
+          "style": {
+            "color": "#00cc66",
+            "fontFamily": "monospace",
+            "fontSize": 28,
+            "fontWeight": "700"
+          },
+          "text": "69.0"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Progress Bar Uptime%_1"
+        },
+        "position": {
+          "height": 0,
+          "width": 122,
+          "x": 841.5,
+          "y": 245
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#00cc66",
+            "borderTopLeftRadius": "4px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Uptime Label_1"
+        },
+        "position": {
+          "height": 32,
+          "width": 71,
+          "x": 841,
+          "y": 208
+        },
+        "props": {
+          "style": {
+            "color": "#666688",
+            "fontSize": "11px",
+            "fontWeight": "600",
+            "letterSpacing": "1.5",
+            "textTransform": "uppercase"
+          },
+          "text": "% UPTIME"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Progress Bar-Downtime_%_1"
+        },
+        "position": {
+          "height": 8,
+          "width": 64,
+          "x": 843,
+          "y": 320
+        },
+        "props": {
+          "style": {
+            "backgroundColor": "#ff3355",
+            "borderTopLeftRadius": "4px"
+          }
+        },
+        "type": "ia.container.coord"
+      },
+      {
+        "meta": {
+          "name": "Gauge_1"
+        },
+        "position": {
+          "height": 79,
+          "width": 127,
+          "x": 945,
+          "y": 113.5
+        },
+        "props": {
+          "backgroundColor": "",
+          "innerAxis": {
+            "data": "secondaryValue",
+            "maxValue": 4005,
+            "needle": {
+              "origin": 100,
+              "reach": 4000
+            },
+            "percentRadius": 101,
+            "show": false,
+            "width": 1
+          },
+          "outerAxis": {
+            "data": "value",
+            "maxValue": 4005,
+            "percentRadius": 101,
+            "ranges": [
+              {
+                "color": "#77B6D8",
+                "end": 2500,
+                "start": 0,
+                "width": 8
+              },
+              {
+                "color": "#6E94D7",
+                "end": 3500,
+                "start": 2500,
+                "width": 12
+              },
+              {
+                "color": "#7A6BD5",
+                "end": 4000,
+                "start": 3500,
+                "width": 16
+              }
+            ],
+            "show": true,
+            "width": 1
+          },
+          "value": 3950
+        },
+        "type": "ia.chart.gauge"
+      },
+      {
+        "meta": {
+          "name": "Count_1"
+        },
+        "position": {
+          "height": 32,
+          "rotate": {
+            "anchor": "100% 50%"
+          },
+          "width": 99,
+          "x": 833.5,
+          "y": 143
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[USBMBEDGE01]PV_AutoScreen_GoodParts_CNT/NJ_SFM_0001_PV_AutoScreen_GoodParts_CNT/Present_Value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "style": {
+            "color": "#00e5ff",
+            "fontFamily": "monospace",
+            "fontSize": "36px",
+            "fontWeight": "700"
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Count Label_1"
+        },
+        "position": {
+          "height": 32,
+          "width": 142,
+          "x": 834,
+          "y": 111
+        },
+        "props": {
+          "style": {
+            "color": "#666688",
+            "fontSize": "12px",
+            "fontWeight": "600",
+            "letterSpacing": "1.5",
+            "textTransform": "uppercase"
+          },
+          "text": "Production Count"
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Machine Name_1"
+        },
+        "position": {
+          "height": 30,
+          "width": 103,
+          "x": 837,
+          "y": 75
+        },
+        "props": {
+          "style": {
+            "color": "#ffffff",
+            "fontSize": "22px",
+            "fontWeight": "700",
+            "letterSpacing": "2px",
+            "textAlign": "left",
+            "textTransform": "uppercase"
+          },
+          "text": "SFM2"
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "props": {
+      "style": {
+        "backgroundColor": "#0a0a0f"
+      }
+    },
+    "type": "ia.container.coord"
+  }
+}
